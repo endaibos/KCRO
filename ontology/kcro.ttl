@@ -29,9 +29,9 @@ literature grounding are the author's. Claude (Anthropic) was used as an assista
 and refactoring (the v0.3.0 meta-typing and existential bearer restrictions), for formalising and
 executing the competency-question SPARQL queries, and for documentation. All AI-assisted changes were reviewed by the author; OWL 2 DL consistency was verified by the author with HermiT in Protege."""@en ;
                          owl:versionIRI <https://w3id.org/kcro/0.5.0> ;
-                         owl:versionInfo "0.5.0-draft" ;
+                         owl:versionInfo "0.5.0" ;
                          dcterms:issued "2026-06-10"^^xsd:date ;
-                         dcterms:modified "2026-12-07"^^xsd:date ;
+                         dcterms:modified "2026-12-08"^^xsd:date ;
                          dcterms:description "An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 20 inter-resource relationship types reified as relators, with a COVER-style risk layer."@en ;
                          dcterms:publisher "University of Twente"@en ;
                          vann:preferredNamespacePrefix "kcro" ;

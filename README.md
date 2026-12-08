@@ -19,14 +19,14 @@ the corpus into machine-reasonable facts. **This repository is that layer.**
 
 | Version | Where | What it is |
 |---|---|---|
-| **0.3.0** | branch `main`, tag [`v0.3.0`](https://github.com/endaibos/KCRO/releases/tag/v0.3.0) | The released ontology (72 classes) and the knowledge graph built from KubeObjects (537,947 triples), as evaluated in the thesis (TScIT 45). |
+| 0.3.0 | tag [`v0.3.0`](https://github.com/endaibos/KCRO/releases/tag/v0.3.0) | The released ontology (72 classes) and the knowledge graph built from KubeObjects (537,947 triples), as evaluated in the thesis (TScIT 45). |
 | 0.4.0 | branch `v0.4.0-provenance` | Experimental. Adds instance-level provenance (source repository, namespace) and the graph explorer. Superseded by 0.5.0, which contains it. |
-| **0.5.0-draft** | branch `v0.5.0-custom-resources` (this branch) | Extends the ontology to Kubernetes custom resources (87 classes) and evaluates it on four corpora. Not released yet. |
+| **0.5.0** | branch `main`, tag [`v0.5.0`](https://github.com/endaibos/KCRO/releases/tag/v0.5.0) | Extends the ontology to Kubernetes custom resources (87 classes) and evaluates it on four corpora. The current release. |
 
-- Persistent ontology IRI: <https://w3id.org/kcro>. It resolves to `main`, so it serves 0.3.0 until 0.5.0 is released.
+- Persistent ontology IRI: <https://w3id.org/kcro>. It redirects to the repository; content negotiation is not yet in place.
 - Code and artefacts: <https://github.com/endaibos/KCRO>
 - Built on KubeObjects: <https://github.com/TheGrella/KubeObjects>
-- Licence: CC BY 4.0
+- Licence: CC BY 4.0 for the ontology and graphs, MIT for the code; see [`LICENSE.md`](LICENSE.md)
 
 ### What 0.5.0 adds
 
@@ -166,7 +166,7 @@ corpus:
 
 - **Ontology IRI:** <https://w3id.org/kcro>
 - **Author:** A. Dorneanu, University of Twente
-- **Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (ontology and graphs), MIT (code); see [`LICENSE.md`](LICENSE.md)
 
 ---
 

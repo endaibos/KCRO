@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use KCRO, please cite it as below, together with the KubeObjects corpus."
 title: "KCRO: Kubernetes Cybersecurity Research Ontology"
 type: dataset
-version: "0.5.0-draft"
-date-released: "2026-11-12"
+version: "0.5.0"
+date-released: "2026-12-08"
 authors:
   - family-names: Dorneanu
     given-names: Andrei
