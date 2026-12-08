@@ -54,6 +54,7 @@ def rows_at(fh, offsets):
 def docs_of(row):
     """Mirror load_jsonl's guards exactly, so partitioned == unpartitioned."""
     repo = row.get("repo") or row.get("repo_full_name") or "repo"
+    src = {"path": row.get("path"), "commit": row.get("commit")}
     try:
         docs = list(yaml.safe_load_all(row.get("content") or ""))
     except yaml.YAMLError:
@@ -67,7 +68,7 @@ def docs_of(row):
             if not all(v is None or isinstance(v, (str, int, float, bool))
                        for v in (ns, name)):
                 continue
-            yield repo, doc["kind"], ns, name, doc
+            yield repo, doc["kind"], ns, name, doc, src
 
 
 def main():
@@ -103,9 +104,9 @@ def main():
         kg = KCROGraph()
         rows = [r for repo in batch for r in rows_at(src, by_repo[repo])]
         parsed = [t for row in rows for t in docs_of(row)]
-        for repo, kind, ns, name, doc in parsed:          # pass 1
-            kg.ingest(repo, kind, ns, name, doc)
-        for repo, kind, ns, name, doc in parsed:          # label index
+        for repo, kind, ns, name, doc, prov in parsed:    # pass 1
+            kg.ingest(repo, kind, ns, name, doc, prov)
+        for repo, kind, ns, name, doc, _ in parsed:       # label index
             kg.index_pod_labels(repo, ns, kind, name, doc)
         kg.resolve()                                      # pass 2
         for t in header_triples:

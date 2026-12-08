@@ -41,7 +41,7 @@ ORIGINAL_RELATOR_CLASSES = tuple(c for c in RELATOR_CLASSES if c not in NEW_RELA
 
 # The non-sortal catch-alls. Both are counted: rdflib does no subclass reasoning, so
 # individuals typed kcro:CustomResource would not show up under KubernetesObject.
-OPEN_CLASSES = ("KubernetesObject", "CustomResource")
+OPEN_CLASSES = ("KubernetesObject", "CustomResource", "UnmodelledCustomResource")
 TBOX = ROOT / "ontology" / "kcro.ttl"
 
 
@@ -146,8 +146,11 @@ def jsonl_contents(path):
 
 def arrow_contents(path):
     from datasets import load_from_disk
-    for row in load_from_disk(path):
-        yield row.get("repo_full_name") or "repo", row["content"] or ""
+    from instantiate_kcro import arrow_repo_key
+    ds = load_from_disk(path)
+    repo_of = arrow_repo_key(ds)
+    for row in ds:
+        yield repo_of(row), row["content"] or ""
 
 
 # ------------------------------------------------------------------ abox side

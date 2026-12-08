@@ -31,7 +31,7 @@ executing the competency-question SPARQL queries, and for documentation. All AI-
                          owl:versionIRI <https://w3id.org/kcro/0.5.0> ;
                          owl:versionInfo "0.5.0-draft" ;
                          dcterms:issued "2026-06-10"^^xsd:date ;
-                         dcterms:modified "2026-11-12"^^xsd:date ;
+                         dcterms:modified "2026-12-07"^^xsd:date ;
                          dcterms:description "An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 20 inter-resource relationship types reified as relators, with a COVER-style risk layer."@en ;
                          dcterms:publisher "University of Twente"@en ;
                          vann:preferredNamespacePrefix "kcro" ;
@@ -176,6 +176,22 @@ kcro:namespace rdf:type owl:DatatypeProperty ;
                rdfs:range xsd:string ;
                rdfs:label "namespace"@en ;
                rdfs:comment "The Kubernetes namespace the object is declared in, as written in metadata.namespace, defaulting to 'default' where the manifest omits it. Scopes reference resolution: the mapper resolves inter-resource references within one (repository, namespace) pair. Domain is gufo:Endurant, not kcro:KubernetesObject: RoleBinding and ClusterRoleBinding are namespaced yet are modelled as kcro:KubernetesRelation (a gufo:Relator), and gUFO declares gufo:Aspect disjoint from gufo:Object, so the narrower domain would make every binding both an Object and an Aspect."@en .
+
+
+###  https://w3id.org/kcro#sourceCommit
+kcro:sourceCommit rdf:type owl:DatatypeProperty ;
+                  rdfs:domain gufo:Endurant ;
+                  rdfs:range xsd:string ;
+                  rdfs:label "source commit"@en ;
+                  rdfs:comment "The git commit of the repository from which the manifest declaring this individual was read. Together with kcro:sourcePath it locates the declaration exactly. Absent where the corpus records no commit (KubeObjects). Domain gufo:Endurant for the same reason as kcro:namespace."@en .
+
+
+###  https://w3id.org/kcro#sourcePath
+kcro:sourcePath rdf:type owl:DatatypeProperty ;
+                rdfs:domain gufo:Endurant ;
+                rdfs:range xsd:string ;
+                rdfs:label "source path"@en ;
+                rdfs:comment "The path, within its repository, of a manifest file that declares this individual. An object declared in several files of one repository is one individual with one value per file. Absent where the corpus records no file path (KubeObjects)."@en .
 
 
 ###  https://w3id.org/kcro#repoForks
@@ -373,6 +389,11 @@ kcro:CronJob rdf:type owl:Class ;
 ###  https://w3id.org/kcro#CustomResource
 kcro:CustomResource rdf:type owl:Class ;
                     rdfs:subClassOf kcro:KubernetesObject .
+
+
+###  https://w3id.org/kcro#UnmodelledCustomResource
+kcro:UnmodelledCustomResource rdf:type owl:Class ;
+                              rdfs:subClassOf kcro:CustomResource .
 
 
 ###  https://w3id.org/kcro#CustomResourceDefinition
@@ -904,6 +925,11 @@ kcro:CustomResource rdf:type owl:NamedIndividual ,
                               gufo:Category .
 
 
+###  https://w3id.org/kcro#UnmodelledCustomResource
+kcro:UnmodelledCustomResource rdf:type owl:NamedIndividual ,
+                                       gufo:Kind .
+
+
 ###  https://w3id.org/kcro#CustomResourceDefinition
 kcro:CustomResourceDefinition rdf:type owl:NamedIndividual ,
                                        gufo:Kind .
@@ -1386,7 +1412,11 @@ kcro:ContainerImage rdfs:comment "The software artifact a container runs. The br
 kcro:CronJob rdfs:label "CronJob"@en .
 
 
-kcro:CustomResource rdfs:comment "An instance of a resource type added to the Kubernetes API by a CustomResourceDefinition. A gufo:Category rather than a Kind: it is rigid, but spans hundreds of third-party kinds with different identity principles, so it supplies no identity principle of its own. Deliberately NOT disjoint from the five functional groupings, so a specific custom-resource kind may be refined into one of them later."@en ;
+kcro:UnmodelledCustomResource rdfs:comment "A custom resource of a type that KCRO does not model specifically: an instance of a resource type added to the Kubernetes API by a CustomResourceDefinition, other than the eight typed GitOps kinds. A gufo:Kind. Its identity principle is the one the Kubernetes API applies to every object: API group, kind, namespace and name. The type the manifest states is kept in kcro:apiGroup, kcro:apiVersion and kcro:resourceKind."@en ;
+                              rdfs:label "UnmodelledCustomResource"@en .
+
+
+kcro:CustomResource rdfs:comment "An instance of a resource type added to the Kubernetes API by a CustomResourceDefinition. A gufo:Category: it is rigid and groups kinds, the eight typed GitOps kinds and kcro:UnmodelledCustomResource. Every instance of it instantiates one of those kinds, as UFO requires. Deliberately NOT disjoint from the five functional groupings, so a specific custom-resource kind may be refined into one of them later."@en ;
                     rdfs:label "CustomResource"@en ;
                     skos:scopeNote "The open-category instantiation target for third-party kinds. Admission criterion: the manifest's apiVersion carries a DNS-style API group that is neither a native Kubernetes group nor a client-side-only group. Deliberately descoped native kinds (PersistentVolumeClaim, PodDisruptionBudget, Namespace) are not custom resources and are not typed here." .
 

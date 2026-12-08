@@ -52,9 +52,9 @@ def main():
     for i, repos in enumerate(parts, 1):
         kg = ik.KCROGraph()
         prs = [r for repo in repos for r in by_repo[repo]]
-        for repo, kind, ns, name, doc in prs:
-            kg.ingest(repo, kind, ns, name, doc)
-        for repo, kind, ns, name, doc in prs:
+        for repo, kind, ns, name, doc, src in prs:
+            kg.ingest(repo, kind, ns, name, doc, src)
+        for repo, kind, ns, name, doc, _ in prs:
             kg.index_pod_labels(repo, ns, kind, name, doc)
         kg.resolve()
         if meta:

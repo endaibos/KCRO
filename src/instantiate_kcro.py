@@ -102,9 +102,9 @@ GROUP_KIND_CLASS = {
     ("argoproj.io",                 "ApplicationSet"): "ArgoApplicationSet",
 }
 
-# Every class whose instances are custom resources: the open category and the eight
-# typed Flux / Argo CD kinds. All of them are checked against their defining CRD.
-CUSTOM_RESOURCE_CLASSES = ("CustomResource",) + tuple(
+# Every kind whose instances are custom resources: the kind for unmodelled types and
+# the eight typed Flux / Argo CD kinds (all under the category kcro:CustomResource). All of them are checked against their defining CRD.
+CUSTOM_RESOURCE_CLASSES = ("UnmodelledCustomResource",) + tuple(
     c for c in GROUP_KIND_CLASS.values() if c != "CustomResourceDefinition")
 
 # Flux source kinds a delivery resource can point at. Indexed per repository, so a
@@ -205,8 +205,20 @@ def kcro_class_for(kind, doc):
         return KIND_CLASS[kind]               # unchanged 17-kind behaviour
     if ENABLE_OPEN_CATEGORY and "." in g \
             and g not in NATIVE_GROUPS and g not in NON_CLUSTER_GROUPS:
-        return "CustomResource"
+        return "UnmodelledCustomResource"     # a gufo:Kind under the category CustomResource
     return None
+
+def pod_template(kind, spec):
+    """The pod template of a workload. A CronJob creates Jobs, and its pod template
+    sits one level deeper, under spec.jobTemplate.spec. Up to 0.5.0-draft the CronJob
+    template was read at spec.template, where there is none, so CronJob containers
+    were missed and every CronJob was taken to use the default ServiceAccount."""
+    def d(x):
+        return x if isinstance(x, dict) else {}
+    spec = d(spec)
+    if kind == "CronJob":
+        spec = d(d(spec.get("jobTemplate")).get("spec"))
+    return d(spec.get("template"))
 
 def child_iri(parent, suffix, *extra):
     return DATA[f"{suffix}-{_h(parent, suffix, *extra)}"]
@@ -273,7 +285,8 @@ class KCROGraph:
         return r
 
     # -- pass 1: objects + inhering aspects --------------------------------
-    def ingest(self, repo, kind, ns, name, doc):
+    def ingest(self, repo, kind, ns, name, doc, src=None):
+        """src: optional {"path": ..., "commit": ...} of the file the object was read from."""
         cls = kcro_class_for(kind, doc)
         if cls is None:
             return                                    # out of scope: see kcro_class_for
@@ -304,6 +317,11 @@ class KCROGraph:
         self.add_type(o, cls)
         self.g.add((o, RDFS.label, Literal(f"{kind}/{name}", lang="en")))
         self.provenance(o, repo, ns)              # source repo + namespace
+        if src:                                   # file and commit, where the corpus has them
+            if src.get("path"):
+                self.g.add((o, KCRO.sourcePath, Literal(src["path"])))
+            if src.get("commit"):
+                self.g.add((o, KCRO.sourceCommit, Literal(src["commit"])))
         self.g.add((o, KCRO.resourceKind, Literal(kind)))
         self.g.add((o, KCRO.apiGroup, Literal(group)))
         av = (doc or {}).get("apiVersion")
@@ -369,7 +387,7 @@ class KCROGraph:
     def _pod_spec(self, kind, spec):
         if kind == "Pod":
             return spec
-        return ((spec.get("template") or {}).get("spec")) or {}   # workload template
+        return pod_template(kind, spec).get("spec") or {}      # workload template
 
     def _workload(self, repo, ns, owner, kind, doc, spec):
         podspec = self._pod_spec(kind, spec)
@@ -538,7 +556,7 @@ class KCROGraph:
             return                        # same kind name, foreign API group: no pod here
         spec = (doc or {}).get("spec", {}) or {}
         labels = (doc.get("metadata") or {}).get("labels") if kind == "Pod" else \
-                 ((spec.get("template") or {}).get("metadata") or {}).get("labels")
+                 (pod_template(kind, spec).get("metadata") or {}).get("labels")
         if not labels:
             return
         pod = obj_iri(repo, kind, ns or "default", name) if kind == "Pod" \
@@ -642,6 +660,7 @@ def load_jsonl(path):
                 continue
             row = json.loads(line)
             repo = row.get("repo") or row.get("repo_full_name") or "repo"
+            src = {"path": row.get("path"), "commit": row.get("commit")}
             try:
                 docs = list(yaml.safe_load_all(row["content"]))
             except yaml.YAMLError:      # Helm templates etc.: not parseable as plain YAML
@@ -659,17 +678,37 @@ def load_jsonl(path):
                                for v in (ns, name)):
                         nonscalar += 1
                         continue
-                    yield repo, doc["kind"], ns, name, doc
+                    yield repo, doc["kind"], ns, name, doc, src
     if unparseable:
         print(f"skipped {unparseable} rows that are not parseable YAML", file=sys.stderr)
     if nonscalar:
         print(f"skipped {nonscalar} docs with non-scalar metadata name/namespace", file=sys.stderr)
 
+def arrow_repo_key(ds):
+    """Repository identifier for KubeObjects rows.
+
+    KubeObjects stores the repository NAME only (repo_full_name has no owner), so the
+    201 distinct repositories called "helm-charts" share one name. hash_author_repo
+    tells them apart. A name used by one repository is kept as it is, so its IRIs do
+    not change; a name shared by several gets the first 8 characters of the hash."""
+    names = ds.select_columns(["repo_full_name", "hash_author_repo"])
+    seen = {}
+    for n, h in zip(names["repo_full_name"], names["hash_author_repo"]):
+        seen.setdefault(n, set()).add(h)
+    shared = {n for n, hs in seen.items() if len(hs) > 1}
+
+    def key(row):
+        n = row.get("repo_full_name") or "repo"
+        return f"{n}~{(row.get('hash_author_repo') or '')[:8]}" if n in shared else n
+    return key
+
+
 def load_arrow(path):
     from datasets import load_from_disk          # pip install datasets
     unparseable = nonscalar = 0
     ds = load_from_disk(path)
-    for row in ds:                                # *** confirm these column names ***
+    repo_of = arrow_repo_key(ds)
+    for row in ds:
         try:
             docs = list(yaml.safe_load_all(row["content"]))
         except yaml.YAMLError:      # Helm templates etc.: not parseable as plain YAML
@@ -687,7 +726,8 @@ def load_arrow(path):
                            for v in (ns, name)):
                     nonscalar += 1
                     continue
-                yield row.get("repo_full_name", "repo"), doc["kind"], ns, name, doc
+                # KubeObjects records no file path or commit, only a flattened folder
+                yield repo_of(row), doc["kind"], ns, name, doc, None
     if unparseable:
         print(f"skipped {unparseable} rows that are not parseable YAML", file=sys.stderr)
     if nonscalar:
@@ -698,11 +738,12 @@ def load_repo_meta(path):
     Returns {repo_full_name: {stars, forks, lang}}."""
     from datasets import load_from_disk
     ds = load_from_disk(path)
-    cols = [c for c in ("repo_full_name", "gh_stars", "gh_forks", "gh_language")
-            if c in ds.column_names]
+    repo_of = arrow_repo_key(ds)
+    cols = [c for c in ("repo_full_name", "hash_author_repo", "gh_stars", "gh_forks",
+                        "gh_language") if c in ds.column_names]
     meta = {}
     for row in ds.select_columns(cols):
-        name = row.get("repo_full_name")
+        name = repo_of(row)
         if name and name not in meta:
             meta[name] = {"stars": row.get("gh_stars"), "forks": row.get("gh_forks"),
                           "lang": row.get("gh_language")}
@@ -719,9 +760,9 @@ def main():
 
     rows = list(load_jsonl(a.jsonl) if a.jsonl else load_arrow(a.arrow))
     kg = KCROGraph()
-    for repo, kind, ns, name, doc in rows:                 # pass 1
-        kg.ingest(repo, kind, ns, name, doc)
-    for repo, kind, ns, name, doc in rows:                 # index labels
+    for repo, kind, ns, name, doc, src in rows:            # pass 1
+        kg.ingest(repo, kind, ns, name, doc, src)
+    for repo, kind, ns, name, doc, _ in rows:              # index labels
         kg.index_pod_labels(repo, ns, kind, name, doc)
     kg.resolve()                                           # pass 2
     if kg.unnameable:
