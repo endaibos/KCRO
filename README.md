@@ -21,7 +21,7 @@ the corpus into machine-reasonable facts. **This repository is that layer.**
 |---|---|---|
 | **0.3.0** | branch `main`, tag [`v0.3.0`](https://github.com/endaibos/KCRO/releases/tag/v0.3.0) | The released ontology (72 classes) and the knowledge graph built from KubeObjects (537,947 triples), as evaluated in the thesis (TScIT 45). |
 | 0.4.0 | branch `v0.4.0-provenance` | Experimental. Adds instance-level provenance (source repository, namespace) and the graph explorer. Superseded by 0.5.0, which contains it. |
-| **0.5.0-draft** | branch `v0.5.0-custom-resources` (this branch) | Extends the ontology to Kubernetes custom resources (86 classes) and evaluates it on four corpora. Not released yet. |
+| **0.5.0-draft** | branch `v0.5.0-custom-resources` (this branch) | Extends the ontology to Kubernetes custom resources (87 classes) and evaluates it on four corpora. Not released yet. |
 
 - Persistent ontology IRI: <https://w3id.org/kcro>. It resolves to `main`, so it serves 0.3.0 until 0.5.0 is released.
 - Code and artefacts: <https://github.com/endaibos/KCRO>
@@ -48,10 +48,10 @@ graph `ontology/kcro-abox.ttl` is kept as released.
 
 | Corpus | Objects | Coverage, 0.3.0 | Coverage, 0.5.0 | Original relators resolved | Graph (triples) |
 |---|---:|---:|---:|---:|---:|
-| KubeObjects | 75,340 | 80.7% | 94.7% | 99.0% | 922,805 |
-| Rahman et al. | 2,697 | 69.1% | 84.8% | 98.7% | 26,110 |
-| the-stack-yaml-k8s | 276,520 | 84.1% | 87.0% | 96.9% | 4,224,527 |
-| GitOps repositories | 16,284 | 38.3% | 83.0% | 96.5% | 92,156 |
+| KubeObjects | 75,340 | 80.7% | 94.7% | 99.1% | 995,725 |
+| Rahman et al. | 2,697 | 69.1% | 84.8% | 98.7% | 30,576 |
+| the-stack-yaml-k8s | 276,520 | 84.1% | 87.0% | 97.0% | 4,735,931 |
+| GitOps repositories | 16,284 | 38.3% | 83.0% | 96.5% | 114,487 |
 
 Coverage is the share of objects that KCRO assigns a class. The full figures, with
 the gain of each step, the new relators and the consistency checks, are in
@@ -64,7 +64,7 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 
 | Path | Content |
 |---|---|
-| [`ontology/kcro.ttl`](ontology/kcro.ttl) | The ontology (OWL 2 DL, 86 classes, grounded in [gUFO](http://purl.org/nemo/gufo)). |
+| [`ontology/kcro.ttl`](ontology/kcro.ttl) | The ontology (OWL 2 DL, 87 classes, grounded in [gUFO](http://purl.org/nemo/gufo)). |
 | [`ontology/kcro-abox.ttl`](ontology/kcro-abox.ttl) | The released 0.3.0 knowledge graph (537,947 triples). |
 | `ontology/kcro-abox-*-v050.ttl` | The 0.5.0 graphs of the Rahman and GitOps corpora. The KubeObjects and Stack graphs are too large for the repository and are rebuilt (see below). |
 | [`src/`](src/) | The mapper and the evaluation scripts (table below). |

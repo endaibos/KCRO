@@ -1,0 +1,55 @@
+{
+  "source": "gitops/corpora/gitops.jsonl",
+  "answers": {
+    "CQ1": {
+      "per_declaration": 15,
+      "per_object": 15,
+      "graph": 15,
+      "per_object_cronjob_as_mapper": 13
+    },
+    "CQ2": {
+      "per_declaration": 913,
+      "per_object": 508,
+      "graph": 508,
+      "per_object_cronjob_as_mapper": 497
+    },
+    "CQ3": {
+      "per_declaration": 1021,
+      "per_object": 600,
+      "graph": 600,
+      "per_object_cronjob_as_mapper": 605
+    },
+    "CQ4": {
+      "per_declaration": 366,
+      "per_object": 210,
+      "graph": 210,
+      "per_object_cronjob_as_mapper": 206
+    },
+    "CQ5": {
+      "per_declaration": 917,
+      "per_object": 360,
+      "graph": 360,
+      "per_object_cronjob_as_mapper": null
+    },
+    "CQ6": {
+      "per_declaration": 77,
+      "per_object": 11,
+      "graph": 11,
+      "per_object_cronjob_as_mapper": null
+    },
+    "CQ7": {
+      "per_declaration": 158,
+      "per_object": 112,
+      "graph": 112,
+      "per_object_cronjob_as_mapper": null
+    },
+    "CQ8": {
+      "per_declaration": 72,
+      "per_object": 36,
+      "graph": 36,
+      "per_object_cronjob_as_mapper": null
+    }
+  },
+  "cronjobs": 18,
+  "unparseable_files": 0
+}

@@ -1,0 +1,28 @@
+{
+  "corpus": "kubeobjects",
+  "seed": 20261207,
+  "sampled": 40,
+  "resolved": {
+    "ServiceRouting": 13357,
+    "NetworkPolicyScope": 701,
+    "IdentityAssignment": 6726,
+    "VolumeMount": 6938,
+    "EnvReference": 1478,
+    "IngressBackend": 1011,
+    "RoleBinding": 1818,
+    "ClusterRoleBinding": 3272,
+    "SchemaConformance": 132,
+    "SourceReference": 47
+  },
+  "namespace_defaulted": {
+    "ServiceRouting": 7028,
+    "NetworkPolicyScope": 122,
+    "IdentityAssignment": 2371,
+    "VolumeMount": 2938,
+    "EnvReference": 864,
+    "IngressBackend": 661,
+    "RoleBinding": 331,
+    "ClusterRoleBinding": 589,
+    "SourceReference": 5
+  }
+}

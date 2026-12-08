@@ -1,0 +1,94 @@
+{
+  "abox": "ontology/kcro-abox-gitops-v050.ttl",
+  "store": "Oxigraph (pyoxigraph, in memory)",
+  "triples": 114487,
+  "load_seconds": 0.1,
+  "runs": 3,
+  "answers": {
+    "CQ1": {
+      "question": "privileged containers",
+      "count": 15,
+      "median_ms": 0.0,
+      "indexed": 15
+    },
+    "CQ2": {
+      "question": "containers without resource limits",
+      "count": 508,
+      "median_ms": 0.3,
+      "indexed": 508
+    },
+    "CQ3": {
+      "question": "pods on the default ServiceAccount",
+      "count": 600,
+      "median_ms": 0.3,
+      "indexed": 600
+    },
+    "CQ4": {
+      "question": "unpinned image tags",
+      "count": 210,
+      "median_ms": 0.1,
+      "indexed": 210
+    },
+    "CQ5": {
+      "question": "wildcard RBAC rules",
+      "count": 360,
+      "median_ms": 0.1,
+      "indexed": 360
+    },
+    "CQ6": {
+      "question": "bindings granting cluster-admin to a ServiceAccount",
+      "count": 11,
+      "median_ms": 0.0,
+      "indexed": 11
+    },
+    "CQ7": {
+      "question": "externally exposed Services",
+      "count": 112,
+      "median_ms": 0.1,
+      "indexed": 112
+    },
+    "CQ8": {
+      "question": "Ingresses without TLS",
+      "count": 36,
+      "median_ms": 0.0,
+      "indexed": 36
+    },
+    "CQ9": {
+      "question": "privileged containers behind an exposed Service",
+      "count": 0,
+      "median_ms": 0.3,
+      "indexed": 0
+    },
+    "CQ10": {
+      "question": "exposed pods that mount a Secret",
+      "count": 9,
+      "median_ms": 0.4,
+      "indexed": 9
+    },
+    "CQ11": {
+      "question": "ServiceAccounts of privileged pods bound to a wildcard role",
+      "count": 0,
+      "median_ms": 1.1,
+      "indexed": 0
+    },
+    "CQ12": {
+      "question": "repositories that host a privileged container",
+      "count": 4,
+      "median_ms": 0.0,
+      "indexed": 4
+    },
+    "CQ13": {
+      "question": "custom resources whose CRD is in the same repository",
+      "count": 1039,
+      "median_ms": 1.2,
+      "indexed": 1039
+    },
+    "CQ14": {
+      "question": "distinct sources that delivery resources pull from",
+      "count": 349,
+      "median_ms": 0.4,
+      "indexed": 349
+    }
+  },
+  "mismatches": []
+}

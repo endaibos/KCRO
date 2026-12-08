@@ -1,0 +1,23 @@
+{
+  "corpus": "rahman",
+  "seed": 20261207,
+  "sampled": 21,
+  "resolved": {
+    "ServiceRouting": 384,
+    "IdentityAssignment": 79,
+    "VolumeMount": 118,
+    "EnvReference": 32,
+    "IngressBackend": 4,
+    "RoleBinding": 31,
+    "ClusterRoleBinding": 37
+  },
+  "namespace_defaulted": {
+    "ServiceRouting": 288,
+    "IdentityAssignment": 21,
+    "VolumeMount": 58,
+    "EnvReference": 30,
+    "IngressBackend": 2,
+    "RoleBinding": 2,
+    "ClusterRoleBinding": 6
+  }
+}

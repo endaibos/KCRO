@@ -9,12 +9,16 @@ questions on the four corpora. Every figure in it comes from one of the files be
 | File | Produced by | Content |
 |---|---|---|
 | `portability-<corpus>-v050.json` | `src/portability_report.py` | Objects, coverage, relators (original and new, per class), custom resources and their CRDs, Flux source references. |
-| `cqs-<corpus>-v050.json` | `src/cq_runner.py --cqs --out` | Answers to the 14 competency questions. |
+| `cqs-<corpus>-v050.json` | `src/cq_runner.py --cqs --out` | Answers to the 14 competency questions (not run on Stack; its answers are in `sparql-stack-v050.json`). |
 | `cqs-kubeobjects-v030.json` | `src/cq_runner.py --cqs --out` | The same questions on the released 0.3.0 graph, for comparison. |
 | `consistency-<corpus>-v050.json` | `src/consistency_check.py` | HermiT verdict, reasoning time and unsatisfiable classes for the ontology with one graph. |
 | `consistency-tbox-only.json` | `src/consistency_check.py` | The same check for the ontology alone. |
-| `consistency-kubeobjects-v050-by-parts.json` | `src/consistency_by_parts.py` | KubeObjects checked in 46 groups of whole repositories. |
-| `consistency-kubeobjects.json` | `src/consistency_check.py` | KubeObjects as a single graph (the 0.4.0 build): no result after 2,700 s. Kept because the summary table reports it. |
+| `consistency-<corpus>-v050-by-parts.json` | `src/consistency_by_parts.py` | KubeObjects (50 parts) and Stack (175 parts) checked in groups of whole repositories. |
+| `consistency-kubeobjects-v050.json` | `src/consistency_check.py` | KubeObjects as a single graph: no result after 2,700 s. |
+| `sparql-<corpus>-v050.json` | `src/sparql_cqs.py` | The 14 questions as SPARQL on Oxigraph: answers, load time and query times, and a comparison with `cqs-<corpus>-v050.json`. |
+| `crosscheck-<corpus>-v050.json` | `src/crosscheck_cqs.py` | CQ1 to CQ8 recomputed from the raw manifests without the mapper, next to the graph's answers. |
+| `precision/relators-<corpus>.md`, `.json` | `src/sample_relators.py` | Random samples of relators, each with the two manifests it links, for judging by hand. |
+| `rebuild-v050-status.txt` | `src/rebuild_v050.sh` | One line per step of the last full rebuild, with its outcome and duration. |
 | `census-stack-v050.json` | `src/build_abox_partitioned.py` | Individuals per class in the Stack graph. |
 
 `<corpus>` is one of `kubeobjects`, `rahman`, `stack`, `gitops`. The GitOps corpus

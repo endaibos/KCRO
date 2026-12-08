@@ -1,0 +1,28 @@
+{
+  "corpus": "gitops",
+  "seed": 20261207,
+  "sampled": 30,
+  "resolved": {
+    "ServiceRouting": 479,
+    "NetworkPolicyScope": 33,
+    "IdentityAssignment": 223,
+    "VolumeMount": 186,
+    "EnvReference": 17,
+    "IngressBackend": 49,
+    "RoleBinding": 99,
+    "ClusterRoleBinding": 151,
+    "SchemaConformance": 1039,
+    "SourceReference": 544
+  },
+  "namespace_defaulted": {
+    "ServiceRouting": 232,
+    "NetworkPolicyScope": 21,
+    "IdentityAssignment": 78,
+    "VolumeMount": 72,
+    "EnvReference": 10,
+    "IngressBackend": 33,
+    "RoleBinding": 35,
+    "ClusterRoleBinding": 18,
+    "SourceReference": 238
+  }
+}

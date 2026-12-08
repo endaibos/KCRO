@@ -1,0 +1,55 @@
+{
+  "source": "rahman/corpora/rahman.jsonl",
+  "answers": {
+    "CQ1": {
+      "per_declaration": 31,
+      "per_object": 16,
+      "graph": 16,
+      "per_object_cronjob_as_mapper": 16
+    },
+    "CQ2": {
+      "per_declaration": 549,
+      "per_object": 376,
+      "graph": 376,
+      "per_object_cronjob_as_mapper": 366
+    },
+    "CQ3": {
+      "per_declaration": 544,
+      "per_object": 358,
+      "graph": 358,
+      "per_object_cronjob_as_mapper": 358
+    },
+    "CQ4": {
+      "per_declaration": 310,
+      "per_object": 233,
+      "graph": 233,
+      "per_object_cronjob_as_mapper": 232
+    },
+    "CQ5": {
+      "per_declaration": 65,
+      "per_object": 65,
+      "graph": 65,
+      "per_object_cronjob_as_mapper": null
+    },
+    "CQ6": {
+      "per_declaration": 8,
+      "per_object": 5,
+      "graph": 5,
+      "per_object_cronjob_as_mapper": null
+    },
+    "CQ7": {
+      "per_declaration": 154,
+      "per_object": 119,
+      "graph": 119,
+      "per_object_cronjob_as_mapper": null
+    },
+    "CQ8": {
+      "per_declaration": 61,
+      "per_object": 38,
+      "graph": 38,
+      "per_object_cronjob_as_mapper": null
+    }
+  },
+  "cronjobs": 10,
+  "unparseable_files": 16
+}

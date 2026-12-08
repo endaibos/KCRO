@@ -1,0 +1,216 @@
+# Relator precision sample: rahman
+
+Seed 20261207, at most 3 resolved relators per class. For each item, check that the target is the object the reference means, and fill in the verdict.
+
+## ServiceRouting (384 resolved in this corpus)
+
+### 1. ServiceRouting
+Repository `rahman/github/aditya43/microservices-applications`
+- source: Service `event-bus-svc` in namespace `default` (namespace not stated, defaulted), file `03-Kubernetes-Basic-Microservices-App/k8s/event-bus-srv-ClusterIP.yaml`
+  - spec.selector: `{"app": "event-bus"}`
+- target: Deployment `event-bus-depl` in namespace `default` (namespace not stated, defaulted), file `03-Kubernetes-Basic-Microservices-App/k8s/event-bus-depl.yaml`
+  - pod labels: `{"app": "event-bus"}`
+- verdict: correct / wrong / unclear
+- note:
+
+### 2. ServiceRouting
+Repository `rahman/github/xmlking/micro-apps`
+- source: Service `postgres-headless` in namespace `default` (namespace not stated, defaulted), file `config/base/postgres/service-headless.yaml`
+  - spec.selector: `{"app": "postgres"}`
+- target: StatefulSet `postgres` in namespace `default` (namespace not stated, defaulted), file `config/base/postgres/statefulset.yaml`
+  - pod labels: `{"app": "postgres"}`
+- verdict: correct / wrong / unclear
+- note:
+
+### 3. ServiceRouting
+Repository `rahman/gitlab/call518/OpenStack-on-Kubernetes`
+- source: Service `rabbitmq` in namespace `default` (namespace not stated, defaulted), file `src-queens/rabbitmq.yaml`
+  - spec.selector: `{"app": "rabbitmq"}`
+- target: StatefulSet `rabbitmq` in namespace `default` (namespace not stated, defaulted), file `src-queens/rabbitmq.yaml`
+  - pod labels: `{"app": "rabbitmq"}`
+- verdict: correct / wrong / unclear
+- note:
+
+## IdentityAssignment (79 resolved in this corpus)
+
+### 4. IdentityAssignment
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: Deployment `kubedb-operator` in namespace `infra`, file `manifests/infra/kubedb/kubedb.yaml`
+  - serviceAccountName: `"kubedb-operator"`
+- target: ServiceAccount `kubedb-operator` in namespace `infra`, file `manifests/infra/kubedb/kubedb.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 5. IdentityAssignment
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: Deployment `order-db-discovery` in namespace `order`, file `manifests/order/db.yaml`
+  - serviceAccountName: `"order-db-discovery"`
+- target: ServiceAccount `order-db-discovery` in namespace `order`, file `manifests/order/db.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 6. IdentityAssignment
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: StatefulSet `loki` in namespace `monitoring`, file `manifests/infra/loki/loki.yaml`
+  - serviceAccountName: `"loki"`
+- target: ServiceAccount `loki` in namespace `monitoring`, file `manifests/infra/loki/loki.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+## VolumeMount (118 resolved in this corpus)
+
+### 7. VolumeMount
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: Deployment `grafana` in namespace `monitoring`, file `manifests/infra/prometheus-operator/instance.yaml`
+  - volumes: `[{"name": "grafana-datasources", "secret": {"secretName": "grafana-datasources"}}, {"configMap": {"name": "grafana-dashboards"}, "name": "grafana-dashboards"}, {"configMap": {"name": "grafana-dashboard-apiserver"}, "name": "grafana-dashboard-apiserver"}, {"configMap": {"name": "grafana-dashboard-cluster-total"}, "name": "grafana-dashboard-cluster-total"}, {"configMap": {"name": "grafana-dashboard-`
+- target: ConfigMap `grafana-dashboard-node-rsrc-use` in namespace `monitoring`, file `manifests/infra/prometheus-operator/instance.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 8. VolumeMount
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: Deployment `registry-harbor-registry` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/harbor/harbor.yaml`
+  - volumes: `[{"name": "registry-root-certificate", "secret": {"secretName": "registry-harbor-core"}}, {"name": "registry-config", "configMap": {"name": "registry-harbor-registry"}}]`
+- target: Secret `registry-harbor-core` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/harbor/harbor.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 9. VolumeMount
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: Deployment `registry-harbor-core` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/harbor/harbor.yaml`
+  - volumes: `[{"name": "config", "configMap": {"name": "registry-harbor-core", "items": [{"key": "app.conf", "path": "app.conf"}]}}, {"name": "secret-key", "secret": {"secretName": "registry-harbor-core", "items": [{"key": "secretKey", "path": "key"}]}}, {"name": "token-service-private-key", "secret": {"secretName": "registry-harbor-core"}}, {"name": "ca-download", "secret": {"secretName": "registry-harbor-ngi`
+- target: Secret `registry-harbor-nginx` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/harbor/harbor.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+## EnvReference (32 resolved in this corpus)
+
+### 10. EnvReference
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: StatefulSet `registry-harbor-database` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/harbor/harbor.yaml`
+  - envFrom: `[{"secretRef": {"name": "registry-harbor-database"}}]`
+- target: Secret `registry-harbor-database` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/harbor/harbor.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 11. EnvReference
+Repository `rahman/gitlab/call518/OpenStack-on-Kubernetes`
+- source: StatefulSet `glance` in namespace `default` (namespace not stated, defaulted), file `src-pike/glance.yaml`
+  - envFrom: `[{"configMapRef": {"name": "env-common"}}]`
+- target: ConfigMap `env-common` in namespace `default` (namespace not stated, defaulted), file `src-queens/configMap-env-common.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 12. EnvReference
+Repository `rahman/github/vany0114/microservices-dotnetcore-docker-sf-k8s`
+- source: Deployment `frontend` in namespace `default` (namespace not stated, defaulted), file `deploy/k8s/gke/website/website-deployment.yaml`
+  - envFrom: `[{"configMapRef": {"name": "env-config"}}]`
+- target: ConfigMap `env-config` in namespace `default` (namespace not stated, defaulted), file `deploy/k8s/gke/env-config.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+## IngressBackend (4 resolved in this corpus)
+
+### 13. IngressBackend
+Repository `rahman/github/patrikduch/netcore-microservices`
+- source: Ingress `hello-world-ingress-static` in namespace `ingress-basic`, file `deployment/aks/examples/ingress-controller/with-cors/Test-ingress.yaml`
+  - spec.rules: `[{"http": {"paths": [{"path": "/static(/|$)(.*)", "pathType": "Prefix", "backend": {"service": {"name": "aks-helloworld-one", "port": {"number": 80}}}}]}}]`
+  - spec.backend: `null`
+- target: Service `aks-helloworld-one` in namespace `ingress-basic`, file `deployment/aks/examples/ingress-controller/without-cors/Test.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 14. IngressBackend
+Repository `rahman/github/patrikduch/netcore-microservices`
+- source: Ingress `hello-world-ingress` in namespace `ingress-basic`, file `deployment/aks/examples/ingress-controller/with-cors/Test-ingress.yaml`
+  - spec.rules: `[{"http": {"paths": [{"path": "/(.*)", "pathType": "Prefix", "backend": {"service": {"name": "aks-helloworld-one", "port": {"number": 80}}}}]}}]`
+  - spec.backend: `null`
+- target: Service `aks-helloworld-one` in namespace `ingress-basic`, file `deployment/aks/examples/ingress-controller/without-cors/Test.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 15. IngressBackend
+Repository `rahman/github/dotnet/tye`
+- source: Ingress `ingress` in namespace `default` (namespace not stated, defaulted), file `test/E2ETest/testassets/generate/apps-with-ingress.1.18.yaml`
+  - spec.rules: `[{"http": {"paths": [{"backend": {"serviceName": "appa", "servicePort": 80}, "path": "/A(/|$)(.*)"}, {"backend": {"serviceName": "appb", "servicePort": 80}, "path": "/B(/|$)(.*)"}]}}, {"host": "a.example.com", "http": {"paths": [{"backend": {"serviceName": "appa", "servicePort": 80}, "path": "/()(.*)"}]}}, {"host": "b.example.com", "http": {"paths": [{"backend": {"serviceName": "appb", "servicePor`
+  - spec.backend: `null`
+- target: Service `appa` in namespace `default` (namespace not stated, defaulted), file `test/E2ETest/testassets/generate/apps-with-ingress.1.18.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+## RoleBinding (31 resolved in this corpus)
+
+### 16. RoleBinding
+Repository `rahman/github/spring-cloud/spring-cloud-dataflow`
+- source: RoleBinding `scdf-rb` in namespace `default` (namespace not stated, defaulted), file `src/templates/kubernetes/server/server-rolebinding.yaml`
+  - roleRef: `{"kind": "Role", "name": "scdf-role", "apiGroup": "rbac.authorization.k8s.io"}`
+  - subjects: `[{"kind": "ServiceAccount", "name": "scdf-sa"}]`
+- target: Role `scdf-role` in namespace `default` (namespace not stated, defaulted), file `src/templates/kubernetes/server/server-roles.yaml`
+- target: ServiceAccount `scdf-sa` in namespace `default` (namespace not stated, defaulted), file `src/templates/kubernetes/server/service-account.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 17. RoleBinding
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: RoleBinding `loki` in namespace `monitoring`, file `manifests/infra/loki/loki.yaml`
+  - roleRef: `{"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "loki"}`
+  - subjects: `[{"kind": "ServiceAccount", "name": "loki"}]`
+- target: Role `loki` in namespace `monitoring`, file `manifests/infra/loki/loki.yaml`
+- target: ServiceAccount `loki` in namespace `monitoring`, file `manifests/infra/loki/loki.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 18. RoleBinding
+Repository `rahman/github/patrikduch/netcore-microservices`
+- source: RoleBinding `ingress-nginx` in namespace `ingress-nginx`, file `deployment/aks/extensions/ingress-setup.yaml`
+  - roleRef: `{"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "ingress-nginx"}`
+  - subjects: `[{"kind": "ServiceAccount", "name": "ingress-nginx", "namespace": "ingress-nginx"}]`
+- target: Role `ingress-nginx` in namespace `ingress-nginx`, file `deployment/aks/extensions/ingress-setup.yaml`
+- target: ServiceAccount `ingress-nginx` in namespace `ingress-nginx`, file `deployment/aks/extensions/ingress-setup.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+## ClusterRoleBinding (37 resolved in this corpus)
+
+### 19. ClusterRoleBinding
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: ClusterRoleBinding `node-exporter` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/prometheus-operator/instance.yaml`
+  - roleRef: `{"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "node-exporter"}`
+  - subjects: `[{"kind": "ServiceAccount", "name": "node-exporter", "namespace": "monitoring"}]`
+- target: ClusterRole `node-exporter` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/prometheus-operator/instance.yaml`
+- target: ServiceAccount `node-exporter` in namespace `monitoring`, file `manifests/infra/prometheus-operator/instance.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 20. ClusterRoleBinding
+Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
+- source: ClusterRoleBinding `prometheus-k8s` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/prometheus-operator/instance.yaml`
+  - roleRef: `{"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "prometheus-k8s"}`
+  - subjects: `[{"kind": "ServiceAccount", "name": "prometheus-k8s", "namespace": "monitoring"}]`
+- target: ClusterRole `prometheus-k8s` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/prometheus-operator/instance.yaml`
+- target: ServiceAccount `prometheus-k8s` in namespace `monitoring`, file `manifests/infra/prometheus-operator/instance.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+### 21. ClusterRoleBinding
+Repository `rahman/github/agxp/CloudFlix`
+- source: ClusterRoleBinding `prometheus` in namespace `default` (namespace not stated, defaulted), file `monitor/kubernetes-prometheus/manifests-all.yaml`
+  - roleRef: `{"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "prometheus"}`
+  - subjects: `[{"kind": "ServiceAccount", "name": "prometheus-k8s", "namespace": "monitoring"}]`
+- target: ClusterRole `prometheus` in namespace `default` (namespace not stated, defaulted), file `monitor/kubernetes-prometheus/manifests-all.yaml`
+- target: ServiceAccount `prometheus-k8s` in namespace `monitoring`, file `monitor/kubernetes-prometheus/manifests-all.yaml`
+- verdict: correct / wrong / unclear
+- note:
+
+## Namespace assumption, all resolved relators
+
+| class | resolved | neither manifest states a namespace |
+|---|---:|---:|
+| ServiceRouting | 384 | 288 (75.0%) |
+| IdentityAssignment | 79 | 21 (26.6%) |
+| VolumeMount | 118 | 58 (49.2%) |
+| EnvReference | 32 | 30 (93.8%) |
+| IngressBackend | 4 | 2 (50.0%) |
+| RoleBinding | 31 | 2 (6.5%) |
+| ClusterRoleBinding | 37 | 6 (16.2%) |
+| all | 685 | 407 (59.4%) |

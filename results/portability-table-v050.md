@@ -53,17 +53,22 @@ a client-side tool. What remains outside on gitops:
 
 ### Original relators (the ten classes of v0.3.0)
 
-| corpus | relators, v0.3.0 kinds only | unresolved | relators, v0.5.0 | unresolved |
-|---|---:|---:|---:|---:|
-| gitops | 3,054 | 108 | 3,054 | 108 |
-| rahman | 1,641 | 22 | 1,641 | 22 |
-| kubeobjects | 61,158 | 599 | 61,156 | 597 |
+| corpus | relators | unresolved | resolved |
+|---|---:|---:|---:|
+| gitops | 3,078 | 108 | 96.5% |
+| rahman | 1,660 | 22 | 98.7% |
+| kubeobjects | 66,134 | 620 | 99.1% |
+| stack | 236,923 | 7,130 | 97.0% |
 
 "Unresolved" = mediates fewer than two entities. Every unresolved relator, in every
 corpus, is a `ClusterRoleBinding` or `RoleBinding` whose role or subject is not in the
-corpus. The extension leaves these figures unchanged on gitops and rahman. On
-kubeobjects, correction 1b removes two bindings that belong to third-party APIs
-(`authorization.openshift.io`), both of them unresolved.
+corpus.
+
+These counts are higher than in the first 0.5.0 run for two reasons. The mapper now
+reads the pod template of a `CronJob` at `spec.jobTemplate.spec.template`; before,
+the containers of CronJobs were missed, with their image, volume and environment
+relators. And on kubeobjects, repositories that share a name (201 are called
+`helm-charts`) are now kept apart, so their objects no longer merge.
 
 ### New relators (v0.5.0)
 
@@ -76,80 +81,94 @@ them. Their quality is the share of references that find a target, which can fai
 | gitops, repositories with Flux / Argo resources (30) | 3,558 | 205 (5.8%) | 825 (23.2%) | 1,017 | 556 (54.7%) |
 | gitops, other repositories (27) | 2,217 | 1,156 (52.1%) | 1,275 (57.5%) | 0 | |
 | rahman | 424 | 0 (0.0%) | 0 (0.0%) | 0 | |
-| kubeobjects | 9,341 | 199 (2.1%) | 6,768 (72.5%) | 50 | 47 (94.0%) |
+| kubeobjects | 9,341 | 132 (1.4%) | 6,768 (72.5%) | 50 | 47 (94.0%) |
+| stack | 17 | 0 (0.0%) | 0 (0.0%) | 0 | |
 
 Custom resources include the eight typed Flux / Argo kinds. The ABox links a custom
 resource to a CRD (`kcro:SchemaConformance`) only within one repository; the
 "anywhere in the corpus" column is a measurement, not a set of links. Flux source
 references are read from `spec.sourceRef`, `spec.chart.spec.sourceRef` and
-`spec.chartRef`.
+`spec.chartRef`. Custom resources of types KCRO does not model are typed
+`kcro:UnmodelledCustomResource`, a kind under the category `kcro:CustomResource`.
 
 ## 3. ABoxes
 
 | corpus | triples |
 |---|---:|
-| kubeobjects | 922,805 |
-| gitops | 92,156 |
-| gitops, repositories with Flux / Argo resources | 51,575 |
-| gitops, other repositories | 40,609 |
-| rahman | 26,110 |
+| stack | 4,735,931 |
+| kubeobjects | 995,725 |
+| gitops | 114,487 |
+| gitops, repositories with Flux / Argo resources | 63,465 |
+| gitops, other repositories | 51,050 |
+| rahman | 30,576 |
+
+Every object carries the file it was declared in (`kcro:sourcePath`) and the commit
+(`kcro:sourceCommit`) where the corpus records them: gitops, rahman and stack. The
+KubeObjects dataset records neither, so its objects point only to the repository.
 
 The v0.3.0 ABox `ontology/kcro-abox.ttl` (537,947 triples) is unchanged. The
 kubeobjects and stack v0.5.0 ABoxes are too large for the repository and are rebuilt
-with `src/instantiate_kcro.py` and `src/build_abox_partitioned.py`.
+with `src/rebuild_v050.sh`.
 
 ## 4. Consistency (HermiT, 24 GB heap, TBox with gUFO inlined)
 
 | input | ABox triples | result | reasoning time |
 |---|---:|---|---:|
-| TBox alone (86 classes) | 0 | consistent, no unsatisfiable class | 0.5 s |
-| rahman | 26,110 | consistent | 11.0 s |
-| gitops, other repositories | 40,609 | consistent | 23.9 s |
-| gitops, repositories with Flux / Argo resources | 51,575 | consistent | 20.6 s |
-| gitops | 92,156 | consistent | 65.6 s |
-| kubeobjects v0.5.0, in 46 parts of whole repositories | 929,241 in total | all 46 parts consistent | 382.5 s in total |
-| kubeobjects (v0.4.0 build), as one ABox | 680,035 | no result after 2,700 s | |
+| TBox alone (87 classes) | 0 | consistent, no unsatisfiable class | 0.5 s |
+| rahman | 30,576 | consistent | 11.1 s |
+| gitops, other repositories | 51,050 | consistent | 27.8 s |
+| gitops, repositories with Flux / Argo resources | 63,465 | consistent | 21.1 s |
+| gitops | 114,487 | consistent | 82.0 s |
+| kubeobjects, in 50 parts of whole repositories | 1,003,021 in total | all 50 parts consistent | 386.5 s in total |
+| kubeobjects, as one ABox | 995,725 | no result after 2,700 s | |
+| stack, in 175 parts of whole repositories | 4,790,421 in total | all 175 parts consistent | 2,245 s in total |
 
 HermiT does not finish on kubeobjects as a single ABox; the limit is its size, since
 the TBox alone reasons in half a second. Reference resolution never crosses a
-repository, so the corpus was split into 46 groups of whole repositories
+repository, so each corpus was split into groups of whole repositories
 (`src/consistency_by_parts.py`), each built with the normal mapper and checked on its
-own. All 46 are consistent; the largest has 51,289 triples and took 46 s. This is a
-per-part result, not a proof for the union: container images are shared individuals
-across parts, which is also why the parts sum to more triples than the single ABox.
-The stack ABox was not checked.
+own. This is a per-part result, not a proof for the union: container images are
+shared individuals across parts, which is also why the parts sum to more triples than
+the single ABox. The largest kubeobjects part has 23,008 triples (9.8 s); the largest
+stack part has 313,172 triples (757 s).
 
 Declaring `kcro:namespace` with domain `kcro:KubernetesObject` made the rahman ABox
 inconsistent: bindings are relators, relators are aspects in gUFO, and gUFO declares
-`Aspect` and `Object` disjoint, while 90 bindings in rahman carry a namespace. The four
+`Aspect` and `Object` disjoint, while 90 bindings in rahman carry a namespace. The
 manifest-level properties therefore have domain `gufo:Endurant`. Consistency results
 obtained before the property was declared did not test this.
 
 ## 5. Competency questions
 
-Answers from `src/cq_runner.py`; per-corpus files are `results/cqs-<corpus>.json`.
+Answers from `src/cq_runner.py` (in-memory index) and `src/sparql_cqs.py` (the same 14
+questions as SPARQL on Oxigraph); both give the same answers. Per-corpus files are
+`results/cqs-<corpus>-v050.json` and `results/sparql-<corpus>-v050.json`.
 
-| | question | kubeobjects v0.3.0 | kubeobjects v0.5.0 | rahman | gitops |
-|---|---|---:|---:|---:|---:|
-| CQ1 | privileged containers | 284 | 284 | 16 | 13 |
-| CQ2 | containers without resource limits | 10,726 | 10,726 | 366 | 497 |
-| CQ3 | pods on the default ServiceAccount | 7,485 | 7,485 | 358 | 605 |
-| CQ4 | unpinned image tags | 3,687 | 3,687 | 232 | 206 |
-| CQ5 | wildcard RBAC rules | 2,425 | 2,420 | 65 | 360 |
-| CQ6 | cluster-admin bindings to a ServiceAccount | 74 | 74 | 5 | 11 |
-| CQ7 | externally exposed services | 1,156 | 1,156 | 119 | 112 |
-| CQ8 | ingresses without TLS | 592 | 591 | 38 | 36 |
-| CQ9 | privileged and externally reachable containers | 6 | 6 | 2 | 0 |
-| CQ10 | secret-mounting pods behind exposed services | 90 | 90 | 12 | 9 |
-| CQ11 | ServiceAccounts of privileged pods with wildcard roles | 34 | 34 | 0 | 0 |
-| CQ12 | source repositories hosting a privileged container | not answerable | 140 | 4 | 4 |
-| CQ13 | custom resources whose CRD is in the same repository | | 199 | 0 | 1,039 |
-| CQ14 | distinct sources that Flux delivery resources pull from | | 41 | 0 | 349 |
+| | question | kubeobjects v0.3.0 | kubeobjects | rahman | gitops | stack |
+|---|---|---:|---:|---:|---:|---:|
+| CQ1 | privileged containers | 284 | 296 | 16 | 15 | 3,879 |
+| CQ2 | containers without resource limits | 10,726 | 11,755 | 376 | 508 | 87,260 |
+| CQ3 | pods on the default ServiceAccount | 7,485 | 8,130 | 358 | 600 | 75,732 |
+| CQ4 | unpinned image tags | 3,687 | 4,054 | 233 | 210 | 50,042 |
+| CQ5 | wildcard RBAC rules | 2,425 | 2,535 | 65 | 360 | 9,624 |
+| CQ6 | cluster-admin bindings to a ServiceAccount | 74 | 79 | 5 | 11 | 295 |
+| CQ7 | externally exposed services | 1,156 | 1,210 | 119 | 112 | 15,768 |
+| CQ8 | ingresses without TLS | 592 | 607 | 38 | 36 | 3,196 |
+| CQ9 | privileged and externally reachable containers | 6 | 6 | 2 | 0 | 83 |
+| CQ10 | secret-mounting pods behind exposed services | 90 | 78 | 12 | 9 | 83 |
+| CQ11 | ServiceAccounts of privileged pods with wildcard roles | 34 | 39 | 0 | 0 | 10 |
+| CQ12 | source repositories hosting a privileged container | not answerable | 179 | 4 | 4 | 2,501 |
+| CQ13 | custom resources whose CRD is in the same repository | | 132 | 0 | 1,039 | 0 |
+| CQ14 | distinct sources that Flux delivery resources pull from | | 41 | 0 | 349 | 0 |
 
-CQ1 to CQ11 give the same answers on the v0.5.0 graph as in the thesis, except CQ5 and
-CQ8: five `Role` objects of cloud IAM APIs (`iam.aws.upbound.io`,
-`iam.services.k8s.aws`) and one `voyager.appscode.com` Ingress are no longer typed as
-the native kinds. CQ12 needs the provenance links and is answerable from v0.4.0 on;
-all 140 repositories carry star counts. CQ13 and CQ14 are new in v0.5.0 and use the
-new relators. CQ9 remains a lower bound: it counts only exposure paths whose Service
-selector resolves to a pod in the same repository.
+The kubeobjects answers differ from v0.3.0 for three reasons. (1) The CronJob fix
+above adds containers. (2) Repositories that share a name are kept apart, so objects
+that v0.3.0 merged are now counted once per repository; this raises most counts and
+lowers CQ10, where merged objects had joined Services and pods of different
+repositories. (3) Correction 1b removes five `Role` objects of cloud IAM APIs and one
+`voyager.appscode.com` Ingress from the native kinds.
+
+`src/crosscheck_cqs.py` recomputes CQ1 to CQ8 from the raw manifests without the
+mapper; on rahman, gitops and kubeobjects it gives the same 24 answers as the graph.
+CQ9 remains a lower bound: it counts only exposure paths whose Service selector
+resolves to a pod in the same repository.

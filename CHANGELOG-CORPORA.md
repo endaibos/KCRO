@@ -306,7 +306,7 @@ Design points worth knowing before changing any of it:
 
 **Consistency.** No unsatisfiable class among the 86. Rahman, GitOps and both GitOps
 sub-corpora are consistent on the v0.5.0 builds. KubeObjects does not finish as one
-ABox (45 minutes, 24 GB heap), but split into 46 groups of whole repositories every
+ABox (45 minutes, 24 GB heap), but split into 46 groups (50 after section 7a) of whole repositories every
 group is consistent (`src/consistency_by_parts.py`).
 
 **Competency questions.** CQ12 is answered (140 repositories on KubeObjects); it had
@@ -314,12 +314,41 @@ stayed a placeholder after the provenance merge. CQ13 and CQ14 query the new rel
 CQ1 to CQ11 are unchanged on KubeObjects apart from six third-party objects no longer
 typed as native kinds.
 
+## 7a. Third round: fixes after review (2026-12-07)
+
+A review and an independent cross-check led to four changes, after which every graph
+and result file was rebuilt with `src/rebuild_v050.sh`.
+
+- **CronJob pod template.** The mapper read the pod template of every workload at
+  `spec.template`. A `CronJob` keeps it at `spec.jobTemplate.spec.template`, so the
+  containers of CronJobs were missed. Found by `src/crosscheck_cqs.py`, which
+  recomputes CQ1 to CQ8 from the raw manifests; after the fix the graph and the
+  cross-check give the same 24 answers on rahman, gitops and kubeobjects. This also
+  affects the 0.3.0 figures, which are kept as released.
+- **KubeObjects repository identity.** `repo_full_name` holds only the repository
+  name, without the owner: 3,006 names for 3,576 repositories. 154 names are shared,
+  for example 201 repositories called `helm-charts`, and their objects were merged.
+  `arrow_repo_key` now adds a short hash to a shared name; unique names keep their
+  identifiers. This raises the kubeobjects answers and the graph to 995,725 triples.
+- **File and commit.** `kcro:sourcePath` and `kcro:sourceCommit` record where each
+  object was declared, on the corpora that have this information (gitops, rahman,
+  stack).
+- **A kind for custom resources.** `kcro:CustomResource` is a gUFO Category, and every
+  instance of a category must instantiate a kind. Custom resources of types KCRO does
+  not model are now typed `kcro:UnmodelledCustomResource`, a new kind under it (87
+  classes).
+
+Stack was also checked by parts: all 175 parts are consistent.
+
+The released graph `ontology/kcro-abox.ttl` is untouched (537,947 triples, checked with
+`src/verify_counts.py`). Since the first two fixes change the mapper, it is rebuilt
+exactly only from tag `v0.3.0`.
+
 ## 7b. Known gaps
 
 - **Not released.** Version metadata says `0.5.0-draft`; nothing is pushed, tagged or
   deposited. The w3id still resolves to `main` (v0.3.0) without content negotiation.
-- **No single-ABox consistency result** for KubeObjects (per-part only) and none for
-  stack.
+- **No single-ABox consistency result** for KubeObjects or stack (per-part only).
 - **CQ9 is a lower bound**, and KubeObjects is deduplicated within repositories, not
   across them. Both are properties of the corpus and are left as stated limitations.
 - **No alignment axioms** to UCO, STIX or CWE, no public SPARQL endpoint, no content

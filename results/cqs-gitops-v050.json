@@ -1,11 +1,11 @@
 {
   "abox": "ontology/kcro-abox-gitops-v050.ttl",
-  "triples": 92156,
+  "triples": 114487,
   "answers": {
-    "CQ1": 13,
-    "CQ2": 497,
-    "CQ3": 605,
-    "CQ4": 206,
+    "CQ1": 15,
+    "CQ2": 508,
+    "CQ3": 600,
+    "CQ4": 210,
     "CQ5": 360,
     "CQ6": 11,
     "CQ7": 112,
