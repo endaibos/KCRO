@@ -4,6 +4,14 @@ title: "KCRO: Kubernetes Cybersecurity Research Ontology"
 type: dataset
 version: "0.5.0"
 date-released: "2026-12-08"
+doi: "10.5281/zenodo.24981012"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24981012"
+    description: "This version (0.5.0)"
+  - type: doi
+    value: "10.5281/zenodo.24981011"
+    description: "All versions; resolves to the latest"
 authors:
   - family-names: Dorneanu
     given-names: Andrei
