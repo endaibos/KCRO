@@ -35,27 +35,27 @@ Repository `gitops/skyhook-io/radar`
 
 ### 4. NetworkPolicyScope
 Repository `gitops/argoproj/argo-cd`
-- source: NetworkPolicy `argocd-redis-ha-proxy-network-policy` in namespace `default` (namespace not stated, defaulted), file `manifests/ha/namespace-install-with-hydrator.yaml`
+- source: NetworkPolicy `argocd-redis-ha-proxy-network-policy` in namespace `default` (namespace not stated, defaulted), declared in 3 files: `manifests/ha/base/redis-ha/argocd-redis-ha-proxy-network-policy.yaml`, `manifests/ha/namespace-install-with-hydrator.yaml`, `manifests/ha/namespace-install.yaml`
   - spec.podSelector: `{"matchLabels": {"app.kubernetes.io/name": "argocd-redis-ha-haproxy"}}`
-- target: Deployment `argocd-redis-ha-haproxy` in namespace `default` (namespace not stated, defaulted), file `manifests/ha/namespace-install-with-hydrator.yaml`
+- target: Deployment `argocd-redis-ha-haproxy` in namespace `default` (namespace not stated, defaulted), declared in 2 files: `manifests/ha/namespace-install-with-hydrator.yaml`, `manifests/ha/namespace-install.yaml`
   - pod labels: `{"app.kubernetes.io/name": "argocd-redis-ha-haproxy"}`
 - verdict: correct / wrong / unclear
 - note:
 
 ### 5. NetworkPolicyScope
 Repository `gitops/controlplaneio-fluxcd/flux-operator`
-- source: NetworkPolicy `allow-webhooks` in namespace `default` (namespace not stated, defaulted), file `config/data/flux/v2.3.0/policies.yaml`
+- source: NetworkPolicy `allow-webhooks` in namespace `default` (namespace not stated, defaulted), declared in 30 files: `config/data/flux/v2.2.3/policies.yaml`, `config/data/flux/v2.3.0/policies.yaml`, `config/data/flux/v2.4.0/policies.yaml`, `config/data/flux/v2.5.0/policies.yaml`, `config/data/flux/v2.5.1/policies.yaml`, `config/data/flux/v2.6.0/policies.yaml`, `config/data/flux/v2.6.1/policies.yaml`, `config/data/flux/v2.6.2/policies.yaml`, `config/data/flux/v2.6.3/policies.yaml`, `config/data/flux/v2.6.4/policies.yaml`, `config/data/flux/v2.7.0/policies.yaml`, `config/data/flux/v2.7.1/policies.yaml`, `config/data/flux/v2.7.2/policies.yaml`, `config/data/flux/v2.7.3/policies.yaml`, `config/data/flux/v2.7.4/policies.yaml`, `config/data/flux/v2.7.5/policies.yaml`, `config/data/flux/v2.8.0/policies.yaml`, `config/data/flux/v2.8.1/policies.yaml`, `config/data/flux/v2.8.2/policies.yaml`, `config/data/flux/v2.8.3/policies.yaml`, `config/data/flux/v2.8.5/policies.yaml`, `config/data/flux/v2.8.6/policies.yaml`, `config/data/flux/v2.8.7/policies.yaml`, `config/data/flux/v2.8.8/policies.yaml`, `config/data/flux/v2.9.0/policies.yaml`, `config/data/flux/v2.9.1/policies.yaml`, `config/data/flux/v2.9.2/policies.yaml`, `config/data/flux/v2.9.3/policies.yaml`, `config/data/flux/v2.9.4/policies.yaml`, `config/data/flux/v2.9.5/policies.yaml`
   - spec.podSelector: `{"matchLabels": {"app": "notification-controller"}}`
-- target: Deployment `notification-controller` in namespace `default` (namespace not stated, defaulted), file `config/data/flux/v2.3.0/notification-controller.yaml`
+- target: Deployment `notification-controller` in namespace `default` (namespace not stated, defaulted), declared in 30 files: `config/data/flux/v2.2.3/notification-controller.yaml`, `config/data/flux/v2.3.0/notification-controller.yaml`, `config/data/flux/v2.4.0/notification-controller.yaml`, `config/data/flux/v2.5.0/notification-controller.yaml`, `config/data/flux/v2.5.1/notification-controller.yaml`, `config/data/flux/v2.6.0/notification-controller.yaml`, `config/data/flux/v2.6.1/notification-controller.yaml`, `config/data/flux/v2.6.2/notification-controller.yaml`, `config/data/flux/v2.6.3/notification-controller.yaml`, `config/data/flux/v2.6.4/notification-controller.yaml`, `config/data/flux/v2.7.0/notification-controller.yaml`, `config/data/flux/v2.7.1/notification-controller.yaml`, `config/data/flux/v2.7.2/notification-controller.yaml`, `config/data/flux/v2.7.3/notification-controller.yaml`, `config/data/flux/v2.7.4/notification-controller.yaml`, `config/data/flux/v2.7.5/notification-controller.yaml`, `config/data/flux/v2.8.0/notification-controller.yaml`, `config/data/flux/v2.8.1/notification-controller.yaml`, `config/data/flux/v2.8.2/notification-controller.yaml`, `config/data/flux/v2.8.3/notification-controller.yaml`, `config/data/flux/v2.8.5/notification-controller.yaml`, `config/data/flux/v2.8.6/notification-controller.yaml`, `config/data/flux/v2.8.7/notification-controller.yaml`, `config/data/flux/v2.8.8/notification-controller.yaml`, `config/data/flux/v2.9.0/notification-controller.yaml`, `config/data/flux/v2.9.1/notification-controller.yaml`, `config/data/flux/v2.9.2/notification-controller.yaml`, `config/data/flux/v2.9.3/notification-controller.yaml`, `config/data/flux/v2.9.4/notification-controller.yaml`, `config/data/flux/v2.9.5/notification-controller.yaml`
   - pod labels: `{"app": "notification-controller"}`
 - verdict: correct / wrong / unclear
 - note:
 
 ### 6. NetworkPolicyScope
 Repository `gitops/carvel-dev/kapp`
-- source: NetworkPolicy `ingressgateway-network-policy-pilot` in namespace `istio-system`, file `pkg/kapp/diffgraph/assets/cf-for-k8s.yml`
+- source: NetworkPolicy `ingressgateway-network-policy-pilot` in namespace `istio-system`, declared in 2 files: `examples/cf-for-k8s-v0.2.0-custom/config.yml`, `pkg/kapp/diffgraph/assets/cf-for-k8s.yml`
   - spec.podSelector: `{"matchLabels": {"app": "istio-ingressgateway"}}`
-- target: DaemonSet `istio-ingressgateway` in namespace `istio-system`, file `pkg/kapp/diffgraph/assets/cf-for-k8s.yml`
+- target: DaemonSet `istio-ingressgateway` in namespace `istio-system`, declared in 2 files: `examples/cf-for-k8s-v0.2.0-custom/config.yml`, `pkg/kapp/diffgraph/assets/cf-for-k8s.yml`
   - pod labels: `{"app": "istio-ingressgateway", "chart": "gateways", "heritage": "Tiller", "istio": "ingressgateway", "release": "istio"}`
 - verdict: correct / wrong / unclear
 - note:
@@ -64,9 +64,9 @@ Repository `gitops/carvel-dev/kapp`
 
 ### 7. IdentityAssignment
 Repository `gitops/carvel-dev/kapp`
-- source: Deployment `istio-pilot` in namespace `istio-system`, file `pkg/kapp/diffgraph/assets/cf-for-k8s.yml`
+- source: Deployment `istio-pilot` in namespace `istio-system`, declared in 2 files: `examples/cf-for-k8s-v0.2.0-custom/config.yml`, `pkg/kapp/diffgraph/assets/cf-for-k8s.yml`
   - serviceAccountName: `"istio-pilot-service-account"`
-- target: ServiceAccount `istio-pilot-service-account` in namespace `istio-system`, file `pkg/kapp/diffgraph/assets/cf-for-k8s.yml`
+- target: ServiceAccount `istio-pilot-service-account` in namespace `istio-system`, declared in 2 files: `examples/cf-for-k8s-v0.2.0-custom/config.yml`, `pkg/kapp/diffgraph/assets/cf-for-k8s.yml`
 - verdict: correct / wrong / unclear
 - note:
 
@@ -80,9 +80,9 @@ Repository `gitops/stefanprodan/podinfo`
 
 ### 9. IdentityAssignment
 Repository `gitops/argoproj/argo-cd`
-- source: Deployment `argocd-server` in namespace `default` (namespace not stated, defaulted), file `manifests/namespace-install-with-hydrator.yaml`
+- source: Deployment `argocd-server` in namespace `default` (namespace not stated, defaulted), declared in 8 files: `examples/known-hosts/argocd-known-hosts-mounts.yaml`, `manifests/base/server/argocd-server-deployment.yaml`, `manifests/ha/base/controller-deployment/argocd-server-deployment.yaml`, `manifests/ha/base/overlays/argocd-server-deployment.yaml`, `manifests/ha/namespace-install-with-hydrator.yaml`, `manifests/ha/namespace-install.yaml`, `manifests/namespace-install-with-hydrator.yaml`, `manifests/namespace-install.yaml`
   - serviceAccountName: `"argocd-server"`
-- target: ServiceAccount `argocd-server` in namespace `default` (namespace not stated, defaulted), file `manifests/namespace-install-with-hydrator.yaml`
+- target: ServiceAccount `argocd-server` in namespace `default` (namespace not stated, defaulted), declared in 5 files: `manifests/base/server/argocd-server-sa.yaml`, `manifests/ha/namespace-install-with-hydrator.yaml`, `manifests/ha/namespace-install.yaml`, `manifests/namespace-install-with-hydrator.yaml`, `manifests/namespace-install.yaml`
 - verdict: correct / wrong / unclear
 - note:
 
@@ -171,32 +171,32 @@ Repository `gitops/argoproj/argo-rollouts`
 
 ### 19. RoleBinding
 Repository `gitops/argoproj/argo-cd`
-- source: RoleBinding `argocd-applicationset-controller` in namespace `default` (namespace not stated, defaulted), file `manifests/namespace-install-with-hydrator.yaml`
+- source: RoleBinding `argocd-applicationset-controller` in namespace `default` (namespace not stated, defaulted), declared in 7 files: `manifests/base/applicationset-controller/argocd-applicationset-controller-rolebinding.yaml`, `manifests/core-install-with-hydrator.yaml`, `manifests/core-install.yaml`, `manifests/ha/namespace-install-with-hydrator.yaml`, `manifests/ha/namespace-install.yaml`, `manifests/namespace-install-with-hydrator.yaml`, `manifests/namespace-install.yaml`
   - roleRef: `{"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "argocd-applicationset-controller"}`
   - subjects: `[{"kind": "ServiceAccount", "name": "argocd-applicationset-controller"}]`
-- target: Role `argocd-applicationset-controller` in namespace `default` (namespace not stated, defaulted), file `manifests/namespace-install-with-hydrator.yaml`
-- target: ServiceAccount `argocd-applicationset-controller` in namespace `default` (namespace not stated, defaulted), file `manifests/namespace-install-with-hydrator.yaml`
+- target: Role `argocd-applicationset-controller` in namespace `default` (namespace not stated, defaulted), declared in 7 files: `manifests/base/applicationset-controller/argocd-applicationset-controller-role.yaml`, `manifests/core-install-with-hydrator.yaml`, `manifests/core-install.yaml`, `manifests/ha/namespace-install-with-hydrator.yaml`, `manifests/ha/namespace-install.yaml`, `manifests/namespace-install-with-hydrator.yaml`, `manifests/namespace-install.yaml`
+- target: ServiceAccount `argocd-applicationset-controller` in namespace `default` (namespace not stated, defaulted), declared in 7 files: `manifests/base/applicationset-controller/argocd-applicationset-controller-sa.yaml`, `manifests/core-install-with-hydrator.yaml`, `manifests/core-install.yaml`, `manifests/ha/namespace-install-with-hydrator.yaml`, `manifests/ha/namespace-install.yaml`, `manifests/namespace-install-with-hydrator.yaml`, `manifests/namespace-install.yaml`
 - verdict: correct / wrong / unclear
 - note:
 
 ### 20. RoleBinding
 Repository `gitops/sysnet4admin/_Book_k8sInfra`
-- source: RoleBinding `config-watcher` in namespace `metallb-system`, file `ch5/5.2.2/metallb.yaml`
+- source: RoleBinding `config-watcher` in namespace `metallb-system`, declared in 2 files: `ch3/3.3.4/metallb.yaml`, `ch5/5.2.2/metallb.yaml`
   - roleRef: `{"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "config-watcher"}`
   - subjects: `[{"kind": "ServiceAccount", "name": "controller"}, {"kind": "ServiceAccount", "name": "speaker"}]`
-- target: Role `config-watcher` in namespace `metallb-system`, file `ch5/5.2.2/metallb.yaml`
-- target: ServiceAccount `speaker` in namespace `metallb-system`, file `ch5/5.2.2/metallb.yaml`
-- target: ServiceAccount `controller` in namespace `metallb-system`, file `ch5/5.2.2/metallb.yaml`
+- target: Role `config-watcher` in namespace `metallb-system`, declared in 2 files: `ch3/3.3.4/metallb.yaml`, `ch5/5.2.2/metallb.yaml`
+- target: ServiceAccount `speaker` in namespace `metallb-system`, declared in 2 files: `ch3/3.3.4/metallb.yaml`, `ch5/5.2.2/metallb.yaml`
+- target: ServiceAccount `controller` in namespace `metallb-system`, declared in 2 files: `ch3/3.3.4/metallb.yaml`, `ch5/5.2.2/metallb.yaml`
 - verdict: correct / wrong / unclear
 - note:
 
 ### 21. RoleBinding
 Repository `gitops/kapicorp/kapitan`
-- source: RoleBinding `minikube-nginx-helm-ingress-nginx` in namespace `minikube-nginx-helm`, file `examples/kubernetes/compiled/minikube-nginx-helm/ingress-nginx/templates/controller-rolebinding.yaml`
+- source: RoleBinding `minikube-nginx-helm-ingress-nginx` in namespace `minikube-nginx-helm`, declared in 2 files: `examples/kubernetes/compiled/minikube-nginx-helm/ingress-nginx/templates/controller-rolebinding.yaml`, `tests/test_kubernetes_compiled/minikube-nginx-helm/ingress-nginx/templates/controller-rolebinding.yaml`
   - roleRef: `{"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "minikube-nginx-helm-ingress-nginx"}`
   - subjects: `[{"kind": "ServiceAccount", "name": "minikube-nginx-helm-ingress-nginx", "namespace": "minikube-nginx-helm"}]`
-- target: Role `minikube-nginx-helm-ingress-nginx` in namespace `minikube-nginx-helm`, file `examples/kubernetes/compiled/minikube-nginx-helm/ingress-nginx/templates/controller-role.yaml`
-- target: ServiceAccount `minikube-nginx-helm-ingress-nginx` in namespace `minikube-nginx-helm`, file `examples/kubernetes/compiled/minikube-nginx-helm/ingress-nginx/templates/controller-serviceaccount.yaml`
+- target: Role `minikube-nginx-helm-ingress-nginx` in namespace `minikube-nginx-helm`, declared in 2 files: `examples/kubernetes/compiled/minikube-nginx-helm/ingress-nginx/templates/controller-role.yaml`, `tests/test_kubernetes_compiled/minikube-nginx-helm/ingress-nginx/templates/controller-role.yaml`
+- target: ServiceAccount `minikube-nginx-helm-ingress-nginx` in namespace `minikube-nginx-helm`, declared in 2 files: `examples/kubernetes/compiled/minikube-nginx-helm/ingress-nginx/templates/controller-serviceaccount.yaml`, `tests/test_kubernetes_compiled/minikube-nginx-helm/ingress-nginx/templates/controller-serviceaccount.yaml`
 - verdict: correct / wrong / unclear
 - note:
 
@@ -224,11 +224,11 @@ Repository `gitops/bex-co/bex`
 
 ### 24. ClusterRoleBinding
 Repository `gitops/gimlet-io/capacitor`
-- source: ClusterRoleBinding `capacitor-next-preset-clusteradmin` in namespace `default` (namespace not stated, defaulted), file `self-host/yaml/capacitor-next-agent/rbac-preset-clusteradmin.yaml`
+- source: ClusterRoleBinding `capacitor-next-preset-clusteradmin` in namespace `default` (namespace not stated, defaulted), declared in 2 files: `self-host/yaml/capacitor-next-agent/rbac-preset-clusteradmin.yaml`, `self-host/yaml/capacitor-next/rbac-preset-clusteradmin.yaml`
   - roleRef: `{"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "capacitor-next-preset-clusteradmin"}`
   - subjects: `[{"kind": "ServiceAccount", "name": "capacitor-next-preset-clusteradmin", "namespace": "flux-system"}]`
-- target: ClusterRole `capacitor-next-preset-clusteradmin` in namespace `default` (namespace not stated, defaulted), file `self-host/yaml/capacitor-next-agent/rbac-preset-clusteradmin.yaml`
-- target: ServiceAccount `capacitor-next-preset-clusteradmin` in namespace `flux-system`, file `self-host/yaml/capacitor-next-agent/rbac-preset-clusteradmin.yaml`
+- target: ClusterRole `capacitor-next-preset-clusteradmin` in namespace `default` (namespace not stated, defaulted), declared in 2 files: `self-host/yaml/capacitor-next-agent/rbac-preset-clusteradmin.yaml`, `self-host/yaml/capacitor-next/rbac-preset-clusteradmin.yaml`
+- target: ServiceAccount `capacitor-next-preset-clusteradmin` in namespace `flux-system`, declared in 2 files: `self-host/yaml/capacitor-next-agent/rbac-preset-clusteradmin.yaml`, `self-host/yaml/capacitor-next/rbac-preset-clusteradmin.yaml`
 - verdict: correct / wrong / unclear
 - note:
 
@@ -268,7 +268,7 @@ Repository `gitops/linode/apl-core`
 
 ### 28. SourceReference
 Repository `gitops/ricsanfre/pi-cluster`
-- source: Kustomization `metrics-server-app` in namespace `flux-system`, file `kubernetes/clusters/dev/infra/metrics-server-app.yaml`
+- source: Kustomization `metrics-server-app` in namespace `flux-system`, declared in 2 files: `kubernetes/clusters/dev/infra/metrics-server-app.yaml`, `kubernetes/clusters/prod/infra/metrics-server-app.yaml`
   - spec.sourceRef: `{"kind": "GitRepository", "name": "flux-system"}`
 - target: GitRepository `flux-system` in namespace `flux-system`, file `kubernetes/clusters/dev/config/cluster.yaml`
 - verdict: correct / wrong / unclear

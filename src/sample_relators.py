@@ -51,9 +51,24 @@ class Recording(ik.KCROGraph):
             self._cur = None
 
     def add_type(self, iri, cls):
-        if self._cur is not None and iri not in self.rec:
-            self.rec[iri] = self._cur
+        if self._cur is not None:
+            if iri not in self.rec:
+                self.rec[iri] = dict(self._cur, paths=[self._cur["path"]])
+            elif self._cur["path"] not in self.rec[iri]["paths"]:
+                # same repository, kind, namespace and name: one individual
+                self.rec[iri]["paths"].append(self._cur["path"])
         return super().add_type(iri, cls)
+
+
+def files(x):
+    """The file(s) an object is declared in. An object declared in several files of
+    one repository (same kind, namespace and name) is one individual: list them all."""
+    ps = [q for q in x.get("paths", [x["path"]]) if q]
+    if not ps:
+        return ""
+    if len(ps) == 1:
+        return f", file `{ps[0]}`"
+    return f", declared in {len(ps)} files: " + ", ".join(f"`{q}`" for q in sorted(ps))
 
 
 def rows(a):
@@ -216,7 +231,7 @@ def main():
             for i, (e, x) in enumerate(zip(ends, recs)):
                 role = "source" if i == 0 else "target"
                 f = fields(cls, i, x["doc"])
-                lines.append(f"- {role}: {describe(x)}" + (f", file `{x['path']}`" if x["path"] else ""))
+                lines.append(f"- {role}: {describe(x)}" + files(x))
                 for k, v in f.items():
                     lines.append(f"  - {k}: `{json.dumps(v, default=str)[:400]}`")
             lines += ["- verdict: correct / wrong / unclear", "- note:", ""]
