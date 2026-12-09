@@ -10,7 +10,7 @@ Repository `rahman/github/aditya43/microservices-applications`
   - spec.selector: `{"app": "event-bus"}`
 - target: Deployment `event-bus-depl` in namespace `default` (namespace not stated, defaulted), file `03-Kubernetes-Basic-Microservices-App/k8s/event-bus-depl.yaml`
   - pod labels: `{"app": "event-bus"}`
-- verdict: correct / wrong / unclear
+- verdict: correct
 - note:
 
 ### 2. ServiceRouting
@@ -19,7 +19,7 @@ Repository `rahman/github/xmlking/micro-apps`
   - spec.selector: `{"app": "postgres"}`
 - target: StatefulSet `postgres` in namespace `default` (namespace not stated, defaulted), file `config/base/postgres/statefulset.yaml`
   - pod labels: `{"app": "postgres"}`
-- verdict: correct / wrong / unclear
+- verdict: correct
 - note:
 
 ### 3. ServiceRouting
@@ -28,7 +28,7 @@ Repository `rahman/gitlab/call518/OpenStack-on-Kubernetes`
   - spec.selector: `{"app": "rabbitmq"}`
 - target: StatefulSet `rabbitmq` in namespace `default` (namespace not stated, defaulted), declared in 4 files: `src-newton/rabbitmq.yaml`, `src-ocata/rabbitmq.yaml`, `src-pike/rabbitmq.yaml`, `src-queens/rabbitmq.yaml`
   - pod labels: `{"app": "rabbitmq"}`
-- verdict: correct / wrong / unclear
+- verdict: correct
 - note:
 
 ## IdentityAssignment (79 resolved in this corpus)
@@ -38,7 +38,7 @@ Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
 - source: Deployment `kubedb-operator` in namespace `infra`, file `manifests/infra/kubedb/kubedb.yaml`
   - serviceAccountName: `"kubedb-operator"`
 - target: ServiceAccount `kubedb-operator` in namespace `infra`, file `manifests/infra/kubedb/kubedb.yaml`
-- verdict: correct / wrong / unclear
+- verdict: correct
 - note:
 
 ### 5. IdentityAssignment
@@ -46,7 +46,7 @@ Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
 - source: Deployment `order-db-discovery` in namespace `order`, file `manifests/order/db.yaml`
   - serviceAccountName: `"order-db-discovery"`
 - target: ServiceAccount `order-db-discovery` in namespace `order`, file `manifests/order/db.yaml`
-- verdict: correct / wrong / unclear
+- verdict: correct
 - note:
 
 ### 6. IdentityAssignment
@@ -54,7 +54,7 @@ Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
 - source: StatefulSet `loki` in namespace `monitoring`, file `manifests/infra/loki/loki.yaml`
   - serviceAccountName: `"loki"`
 - target: ServiceAccount `loki` in namespace `monitoring`, file `manifests/infra/loki/loki.yaml`
-- verdict: correct / wrong / unclear
+- verdict: correct
 - note:
 
 ## VolumeMount (118 resolved in this corpus)
@@ -62,7 +62,8 @@ Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
 ### 7. VolumeMount
 Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
 - source: Deployment `grafana` in namespace `monitoring`, file `manifests/infra/prometheus-operator/instance.yaml`
-  - volumes: `[{"name": "grafana-datasources", "secret": {"secretName": "grafana-datasources"}}, {"configMap": {"name": "grafana-dashboards"}, "name": "grafana-dashboards"}, {"configMap": {"name": "grafana-dashboard-apiserver"}, "name": "grafana-dashboard-apiserver"}, {"configMap": {"name": "grafana-dashboard-cluster-total"}, "name": "grafana-dashboard-cluster-total"}, {"configMap": {"name": "grafana-dashboard-`
+  - volumes (first 400 characters): `[{"name": "grafana-datasources", "secret": {"secretName": "grafana-datasources"}}, {"configMap": {"name": "grafana-dashboards"}, "name": "grafana-dashboards"}, {"configMap": {"name": "grafana-dashboard-apiserver"}, "name": "grafana-dashboard-apiserver"}, {"configMap": {"name": "grafana-dashboard-cluster-total"}, "name": "grafana-dashboard-cluster-total"}, {"configMap": {"name": "grafana-dashboard-`
+  - volumes, entry naming `grafana-dashboard-node-rsrc-use` (one of 26 entries): `{"configMap": {"name": "grafana-dashboard-node-rsrc-use"}, "name": "grafana-dashboard-node-rsrc-use"}`
 - target: ConfigMap `grafana-dashboard-node-rsrc-use` in namespace `monitoring`, file `manifests/infra/prometheus-operator/instance.yaml`
 - verdict: correct / wrong / unclear
 - note:
@@ -78,7 +79,8 @@ Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
 ### 9. VolumeMount
 Repository `rahman/github/kubernetes-native-testbed/kubernetes-native-testbed`
 - source: Deployment `registry-harbor-core` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/harbor/harbor.yaml`
-  - volumes: `[{"name": "config", "configMap": {"name": "registry-harbor-core", "items": [{"key": "app.conf", "path": "app.conf"}]}}, {"name": "secret-key", "secret": {"secretName": "registry-harbor-core", "items": [{"key": "secretKey", "path": "key"}]}}, {"name": "token-service-private-key", "secret": {"secretName": "registry-harbor-core"}}, {"name": "ca-download", "secret": {"secretName": "registry-harbor-ngi`
+  - volumes (first 400 characters): `[{"name": "config", "configMap": {"name": "registry-harbor-core", "items": [{"key": "app.conf", "path": "app.conf"}]}}, {"name": "secret-key", "secret": {"secretName": "registry-harbor-core", "items": [{"key": "secretKey", "path": "key"}]}}, {"name": "token-service-private-key", "secret": {"secretName": "registry-harbor-core"}}, {"name": "ca-download", "secret": {"secretName": "registry-harbor-ngi`
+  - volumes, entry naming `registry-harbor-nginx` (one of 4 entries): `{"name": "ca-download", "secret": {"secretName": "registry-harbor-nginx"}}`
 - target: Secret `registry-harbor-nginx` in namespace `default` (namespace not stated, defaulted), file `manifests/infra/harbor/harbor.yaml`
 - verdict: correct / wrong / unclear
 - note:
@@ -132,7 +134,9 @@ Repository `rahman/github/patrikduch/netcore-microservices`
 ### 15. IngressBackend
 Repository `rahman/github/dotnet/tye`
 - source: Ingress `ingress` in namespace `default` (namespace not stated, defaulted), declared in 2 files: `test/E2ETest/testassets/generate/apps-with-ingress.1.18.yaml`, `test/E2ETest/testassets/generate/apps-with-ingress.1.19.yaml`
-  - spec.rules: `[{"http": {"paths": [{"backend": {"serviceName": "appa", "servicePort": 80}, "path": "/A(/|$)(.*)"}, {"backend": {"serviceName": "appb", "servicePort": 80}, "path": "/B(/|$)(.*)"}]}}, {"host": "a.example.com", "http": {"paths": [{"backend": {"serviceName": "appa", "servicePort": 80}, "path": "/()(.*)"}]}}, {"host": "b.example.com", "http": {"paths": [{"backend": {"serviceName": "appb", "servicePor`
+  - spec.rules (first 400 characters): `[{"http": {"paths": [{"backend": {"serviceName": "appa", "servicePort": 80}, "path": "/A(/|$)(.*)"}, {"backend": {"serviceName": "appb", "servicePort": 80}, "path": "/B(/|$)(.*)"}]}}, {"host": "a.example.com", "http": {"paths": [{"backend": {"serviceName": "appa", "servicePort": 80}, "path": "/()(.*)"}]}}, {"host": "b.example.com", "http": {"paths": [{"backend": {"serviceName": "appb", "servicePor`
+  - spec.rules, entry naming `appa` (one of 3 entries): `{"http": {"paths": [{"backend": {"serviceName": "appa", "servicePort": 80}, "path": "/A(/|$)(.*)"}, {"backend": {"serviceName": "appb", "servicePort": 80}, "path": "/B(/|$)(.*)"}]}}`
+  - spec.rules, entry naming `appa` (one of 3 entries): `{"host": "a.example.com", "http": {"paths": [{"backend": {"serviceName": "appa", "servicePort": 80}, "path": "/()(.*)"}]}}`
   - spec.backend: `null`
 - target: Service `appa` in namespace `default` (namespace not stated, defaulted), declared in 2 files: `test/E2ETest/testassets/generate/apps-with-ingress.1.18.yaml`, `test/E2ETest/testassets/generate/apps-with-ingress.1.19.yaml`
 - verdict: correct / wrong / unclear

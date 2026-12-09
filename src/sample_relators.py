@@ -233,7 +233,19 @@ def main():
                 f = fields(cls, i, x["doc"])
                 lines.append(f"- {role}: {describe(x)}" + files(x))
                 for k, v in f.items():
-                    lines.append(f"  - {k}: `{json.dumps(v, default=str)[:400]}`")
+                    shown = json.dumps(v, default=str)
+                    if len(shown) <= 400:
+                        lines.append(f"  - {k}: `{shown}`")
+                        continue
+                    lines.append(f"  - {k} (first 400 characters): `{shown[:400]}`")
+                    # a long list hides the entry that matters: show the one(s)
+                    # naming the other end
+                    other = str(recs[1 - i]["name"])
+                    hits = [e for e in (v if isinstance(v, list) else [])
+                            if other in json.dumps(e, default=str)]
+                    for e in hits:
+                        lines.append(f"  - {k}, entry naming `{other}` "
+                                     f"(one of {len(v)} entries): `{json.dumps(e, default=str)}`")
             lines += ["- verdict: correct / wrong / unclear", "- note:", ""]
 
     lines += ["## Namespace assumption, all resolved relators", "",

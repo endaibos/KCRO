@@ -141,7 +141,8 @@ Repository `athena`
 ### 16. VolumeMount
 Repository `issassist.helm`
 - source: Deployment `api` in namespace `default` (namespace not stated, defaulted)
-  - volumes: `[{"configMap": {"name": "api-config"}, "name": "api-config"}, {"name": "api-cert", "secret": {"secretName": "api-cert"}}, {"name": "issassist-ca-cert", "secret": {"secretName": "issassist-ca-cert"}}, {"name": "api-postgres-auth", "secret": {"secretName": "api-postgres-auth"}}, {"name": "api-valkey-auth", "secret": {"secretName": "api-valkey-auth"}}, {"name": "admin-auth", "secret": {"secretName": `
+  - volumes (first 400 characters): `[{"configMap": {"name": "api-config"}, "name": "api-config"}, {"name": "api-cert", "secret": {"secretName": "api-cert"}}, {"name": "issassist-ca-cert", "secret": {"secretName": "issassist-ca-cert"}}, {"name": "api-postgres-auth", "secret": {"secretName": "api-postgres-auth"}}, {"name": "api-valkey-auth", "secret": {"secretName": "api-valkey-auth"}}, {"name": "admin-auth", "secret": {"secretName": `
+  - volumes, entry naming `api-jwt-secret-key` (one of 8 entries): `{"name": "api-jwt-secret-key", "secret": {"secretName": "api-jwt-secret-key"}}`
 - target: Secret `api-jwt-secret-key` in namespace `default` (namespace not stated, defaulted)
 - verdict: correct / wrong / unclear
 - note:
@@ -194,7 +195,8 @@ Repository `jans`
 ### 22. IngressBackend
 Repository `BasicMicroSocial`
 - source: Ingress `ingress-srv` in namespace `default` (namespace not stated, defaulted)
-  - spec.rules: `[{"host": "posts.com", "http": {"paths": [{"backend": {"service": {"name": "posts-clusterip-srv", "port": {"number": 4000}}}, "path": "/posts/create", "pathType": "Prefix"}, {"backend": {"service": {"name": "query-srv", "port": {"number": 4002}}}, "path": "/posts", "pathType": "Prefix"}, {"backend": {"service": {"name": "comments-srv", "port": {"number": 4001}}}, "path": "/posts/?(.*)/comments", "`
+  - spec.rules (first 400 characters): `[{"host": "posts.com", "http": {"paths": [{"backend": {"service": {"name": "posts-clusterip-srv", "port": {"number": 4000}}}, "path": "/posts/create", "pathType": "Prefix"}, {"backend": {"service": {"name": "query-srv", "port": {"number": 4002}}}, "path": "/posts", "pathType": "Prefix"}, {"backend": {"service": {"name": "comments-srv", "port": {"number": 4001}}}, "path": "/posts/?(.*)/comments", "`
+  - spec.rules, entry naming `query-srv` (one of 1 entries): `{"host": "posts.com", "http": {"paths": [{"backend": {"service": {"name": "posts-clusterip-srv", "port": {"number": 4000}}}, "path": "/posts/create", "pathType": "Prefix"}, {"backend": {"service": {"name": "query-srv", "port": {"number": 4002}}}, "path": "/posts", "pathType": "Prefix"}, {"backend": {"service": {"name": "comments-srv", "port": {"number": 4001}}}, "path": "/posts/?(.*)/comments", "pathType": "Prefix"}, {"backend": {"service": {"name": "client-srv", "port": {"number": 3000}}}, "path": "/?(.*)", "pathType": "Prefix"}]}}`
   - spec.backend: `null`
 - target: Service `query-srv` in namespace `default` (namespace not stated, defaulted)
 - verdict: correct / wrong / unclear
@@ -203,7 +205,8 @@ Repository `BasicMicroSocial`
 ### 23. IngressBackend
 Repository `installer~a9bd5039`
 - source: Ingress `deltafi-ui-ingress` in namespace `default` (namespace not stated, defaulted), file `charts_deltafi`
-  - spec.rules: `[{"host": "local.deltafi.org", "http": {"paths": [{"backend": {"service": {"name": "deltafi-ui-service", "port": {"number": 80}}}, "path": "/(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-api-service", "port": {"number": 80}}}, "path": "/(api.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-core-service", "port": {"number": 80}}}, "path": "/(graphql)-c`
+  - spec.rules (first 400 characters): `[{"host": "local.deltafi.org", "http": {"paths": [{"backend": {"service": {"name": "deltafi-ui-service", "port": {"number": 80}}}, "path": "/(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-api-service", "port": {"number": 80}}}, "path": "/(api.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-core-service", "port": {"number": 80}}}, "path": "/(graphql)-c`
+  - spec.rules, entry naming `deltafi-ui-service` (one of 1 entries): `{"host": "local.deltafi.org", "http": {"paths": [{"backend": {"service": {"name": "deltafi-ui-service", "port": {"number": 80}}}, "path": "/(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-api-service", "port": {"number": 80}}}, "path": "/(api.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-core-service", "port": {"number": 80}}}, "path": "/(graphql)-core", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-ingress-service", "port": {"number": 80}}}, "path": "/(deltafile/ingress)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-ingress-service", "port": {"number": 80}}}, "path": "/(survey)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-core-service", "port": {"number": 80}}}, "path": "/(deltafile/annotate/.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-docs-service", "port": {"number": 80}}}, "path": "/(docs.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "deltafi-grafana", "port": {"number": 3000}}}, "path": "/(visualization.*)", "pathType": "Prefix"}]}}`
   - spec.backend: `null`
 - target: Service `deltafi-ui-service` in namespace `default` (namespace not stated, defaulted), file `charts_deltafi`
 - verdict: correct / wrong / unclear
@@ -212,7 +215,8 @@ Repository `installer~a9bd5039`
 ### 24. IngressBackend
 Repository `Microservices~c4ab714b`
 - source: Ingress `ingress-service` in namespace `default` (namespace not stated, defaulted)
-  - spec.rules: `[{"host": "ticketing.dev", "http": {"paths": [{"backend": {"service": {"name": "payments-srv", "port": {"number": 3000}}}, "path": "/api/payments/?(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "auth-srv", "port": {"number": 3000}}}, "path": "/api/users/?(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "tickets-srv", "port": {"number": 3000}}}, "path": "/api/tickets/?`
+  - spec.rules (first 400 characters): `[{"host": "ticketing.dev", "http": {"paths": [{"backend": {"service": {"name": "payments-srv", "port": {"number": 3000}}}, "path": "/api/payments/?(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "auth-srv", "port": {"number": 3000}}}, "path": "/api/users/?(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "tickets-srv", "port": {"number": 3000}}}, "path": "/api/tickets/?`
+  - spec.rules, entry naming `payments-srv` (one of 1 entries): `{"host": "ticketing.dev", "http": {"paths": [{"backend": {"service": {"name": "payments-srv", "port": {"number": 3000}}}, "path": "/api/payments/?(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "auth-srv", "port": {"number": 3000}}}, "path": "/api/users/?(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "tickets-srv", "port": {"number": 3000}}}, "path": "/api/tickets/?(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "orders-srv", "port": {"number": 3000}}}, "path": "/api/orders/?(.*)", "pathType": "Prefix"}, {"backend": {"service": {"name": "client-srv", "port": {"number": 3000}}}, "path": "/?(.*)", "pathType": "Prefix"}]}}`
   - spec.backend: `null`
 - target: Service `payments-srv` in namespace `default` (namespace not stated, defaulted)
 - verdict: correct / wrong / unclear
