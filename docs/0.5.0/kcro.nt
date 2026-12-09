@@ -1,0 +1,901 @@
+<https://w3id.org/kcro#StatefulSet> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#WorkloadResource> .
+<https://w3id.org/kcro> <http://purl.org/dc/terms/title> "KCRO: Kubernetes Cybersecurity Research Ontology"@en .
+<https://w3id.org/kcro#sourcePath> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/kcro#ClusterIPExposure> <https://w3id.org/kcro#datasetKey> "service.type=ClusterIP" .
+<https://w3id.org/kcro#Secret> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#InformationObject> <http://www.w3.org/2000/01/rdf-schema#label> "Information Object"@en .
+<https://w3id.org/kcro#KubernetesRelation> <http://www.w3.org/2000/01/rdf-schema#comment> "Top category of relators reifying the 18 inter-resource relationship types catalogued in the corpus."@en .
+<https://w3id.org/kcro#NetworkPolicyScope> <http://www.w3.org/2000/01/rdf-schema#label> "Network Policy Scope"@en .
+<https://w3id.org/kcro#AbsentResourceLimit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#StatefulSet> <http://www.w3.org/2000/01/rdf-schema#label> "StatefulSet"@en .
+<https://w3id.org/kcro#exampleContainer> <http://purl.org/nemo/gufo#isProperPartOf> <https://w3id.org/kcro#examplePod> .
+<https://w3id.org/kcro#cweId> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/kcro#Vulnerability> .
+<https://w3id.org/kcro#ImageTagMissing> <https://w3id.org/kcro#datasetKey> "container.image.tag=missing" .
+<https://w3id.org/kcro#HostNetworkPod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#StatefulSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#WildcardResources> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#LoadBalancerExposure> <http://www.w3.org/2000/01/rdf-schema#comment> "The exposure quality of a Service of type LoadBalancer, provisioned with an external load balancer and reachable from outside the cluster. A value-neutral fact, not a vulnerability."@en .
+<https://w3id.org/kcro#examplePrivileged> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#PrivilegedContainer> .
+<https://w3id.org/kcro#WildcardResources> <https://w3id.org/kcro#corpusCount> "566"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#exampleSA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#ServiceAccount> .
+<https://w3id.org/kcro#RoleBinding> <http://www.w3.org/2000/01/rdf-schema#label> "RoleBinding"@en .
+<https://w3id.org/kcro#corpusCount> <http://www.w3.org/2000/01/rdf-schema#label> "corpus count"@en .
+<https://w3id.org/kcro#groundingNote> <http://www.w3.org/2000/01/rdf-schema#comment> "Honest record of which cited source supports this field. Where a field is NOT explicitly enumerated in a source, this is stated so the claim is not overstated."@en .
+<https://w3id.org/kcro#Role> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#PermissionResource> .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b16 .
+<https://w3id.org/kcro#WorkloadManagement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ContainerImage> <http://www.w3.org/2000/01/rdf-schema#comment> "The software artifact a container runs. The bridge to the supply-chain / vulnerability world."@en .
+<https://w3id.org/kcro#FluxKustomization> <http://www.w3.org/2000/01/rdf-schema#comment> "A Flux Kustomization: a cluster resource instructing the kustomize-controller to build and apply a path from a declared source. Named FluxKustomization because kustomize.config.k8s.io/Kustomization is a client-side build file, never submitted to an API server, and is out of scope."@en .
+<https://w3id.org/kcro#NetworkResource> <http://www.w3.org/2000/01/rdf-schema#comment> "Abstract grouping of Kubernetes kinds that govern network exposure and connectivity, such as Service, Ingress, and NetworkPolicy."@en .
+<https://w3id.org/kcro#Service> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#HostNetworkPod> <http://www.w3.org/2000/01/rdf-schema#comment> "A pod that sets hostNetwork to true and so shares the host's network namespace."@en .
+<https://w3id.org/kcro#WildcardAPIGroups> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b18 .
+<https://w3id.org/kcro#apiVersion> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.org/nemo/gufo#Endurant> .
+<https://w3id.org/kcro#InformationObject> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#Object> .
+<https://w3id.org/kcro#VulnerabilityByOmission> <http://www.w3.org/2000/01/rdf-schema#comment> "Grounded by the ABSENCE of a protective setting, leaving the insecure-by-default state in place (e.g. resources.limits missing). An upper bound on potential exposure rather than a confirmed exploit."@en .
+<https://w3id.org/kcro#WildcardVerbs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ClusterRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#InformationObject> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b4 .
+<https://w3id.org/kcro#SourceReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#Job> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#WorkloadResource> .
+<https://w3id.org/kcro#CustomResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#HostPIDPod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#NodePortExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#WildcardVerbs> <https://w3id.org/kcro#datasetKey> "rbac.rule.verbs=wildcard" .
+<https://w3id.org/kcro#Container> <http://www.w3.org/2000/01/rdf-schema#comment> "Bearer of container-level security aspects. Distinct bearer from its Pod: pod-level and container-level settings inhere in different individuals."@en .
+<https://w3id.org/kcro#CustomResource> <http://www.w3.org/2000/01/rdf-schema#comment> "An instance of a resource type added to the Kubernetes API by a CustomResourceDefinition. A gufo:Category: it is rigid and groups kinds, the eight typed GitOps kinds and kcro:UnmodelledCustomResource. Every instance of it instantiates one of those kinds, as UFO requires. Deliberately NOT disjoint from the five functional groupings, so a specific custom-resource kind may be refined into one of them later."@en .
+<https://w3id.org/kcro#CustomResource> <http://www.w3.org/2000/01/rdf-schema#label> "CustomResource"@en .
+<https://w3id.org/kcro#sourcePath> <http://www.w3.org/2000/01/rdf-schema#comment> "The path, within its repository, of a manifest file that declares this individual. An object declared in several files of one repository is one individual with one value per file. Absent where the corpus records no file path (KubeObjects)."@en .
+<https://w3id.org/kcro#ContainerRunAsRoot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#exampleRisk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#Risk> .
+<https://w3id.org/kcro#VolumeMount> <http://www.w3.org/2000/01/rdf-schema#label> "Volume Mount"@en .
+<https://w3id.org/kcro#LossEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#Event> .
+<https://w3id.org/kcro#cweId> <http://www.w3.org/2000/01/rdf-schema#label> "CWE id"@en .
+<https://w3id.org/kcro#namespace> <http://www.w3.org/2000/01/rdf-schema#label> "namespace"@en .
+<https://w3id.org/kcro> <http://purl.org/dc/terms/publisher> "University of Twente"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b2 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#LossEvent> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/kcro#ThreatEvent> .
+<https://w3id.org/kcro#Pod> <http://www.w3.org/2000/01/rdf-schema#label> "Pod"@en .
+<https://w3id.org/kcro#Haque2022> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ClusterIPExposure> <http://www.w3.org/2000/01/rdf-schema#comment> "The exposure quality of a Service of type ClusterIP, reachable only within the cluster. A value-neutral fact, not a vulnerability."@en .
+<https://w3id.org/kcro#AbsentResourceLimit> <https://w3id.org/kcro#corpusCount> "14195"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#Deployment> <http://www.w3.org/2000/01/rdf-schema#comment> "A workload kind that manages a replicated, declaratively updated set of pods via a pod template. Modelled as a workload-management resource kind."@en .
+<https://w3id.org/kcro#ClusterAdminBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#VolumeMount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b13 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Pod> .
+<https://w3id.org/kcro#DefaultServiceAccount> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b8 .
+<https://w3id.org/kcro#PodRunAsRoot> <https://w3id.org/kcro#corpusCount> "234"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#Risk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro> <http://www.w3.org/2004/02/skos/core#editorialNote> "AI-use disclosure: the ontology's scope, design decisions, and\nliterature grounding are the author's. Claude (Anthropic) was used as an assistant for ontology review\nand refactoring (the v0.3.0 meta-typing and existential bearer restrictions), for formalising and\nexecuting the competency-question SPARQL queries, and for documentation. All AI-assisted changes were reviewed by the author; OWL 2 DL consistency was verified by the author with HermiT in Protege."@en .
+<https://w3id.org/kcro#IdentityAssignment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ContainerRunAsRoot> <https://w3id.org/kcro#corpusCount> "297"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#PrivilegedContainer> <http://www.w3.org/2000/01/rdf-schema#comment> "Disinhibits container isolation; grounds a host-takeover capacity inhering in the Container."@en .
+<https://w3id.org/kcro#DataResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#WorkloadResource> <http://www.w3.org/2000/01/rdf-schema#comment> "Bearers of runtime security configuration."@en .
+<https://w3id.org/kcro#VulnerabilityByCommission> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#PodRunAsRoot> <https://w3id.org/kcro#groundingNote> "Pod-level counterpart of the above; same securityContext family." .
+<https://w3id.org/kcro#ReplicaSet> <http://www.w3.org/2000/01/rdf-schema#comment> "A workload kind that maintains a stable set of replica pods. Usually managed by a Deployment. Modelled as a workload-management resource kind."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b12 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#PrivilegedContainer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:n6a188034dc7442a3bd4f0bbd40f776a4b24 .
+<https://w3id.org/kcro#repoForks> <http://www.w3.org/2000/01/rdf-schema#comment> "GitHub fork count of the source repository at corpus collection time, where the corpus provides it."@en .
+<https://w3id.org/kcro#SchemaConformance> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying the conformance of a custom resource to the CustomResourceDefinition that admits its type to the API server. Mediates the custom resource and the CRD. Materialised only where the declaring CRD is present in the same repository, following the mapper's mint-on-resolve convention, so a custom resource whose CRD is installed elsewhere adds no under-mediated relator."@en .
+<https://w3id.org/kcro#ContainerRunAsRoot> <https://w3id.org/kcro#datasetKey> "container.securityContext.runAsUser=0" .
+<https://w3id.org/kcro#KubernetesObject> <http://www.w3.org/2000/01/rdf-schema#label> "Kubernetes Object"@en .
+<https://w3id.org/kcro#KubernetesObject> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b6 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#ThreatAgent> <http://www.w3.org/2000/01/rdf-schema#label> "Threat Agent"@en .
+<https://w3id.org/kcro#WildcardAPIGroups> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#HostPIDPod> <http://www.w3.org/2000/01/rdf-schema#label> "Host PID Pod"@en .
+<https://w3id.org/kcro#manifestedThrough> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/kcro#Repository> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#Object> .
+<https://w3id.org/kcro#exampleIdentity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#OCIRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ExternalNameExposure> <http://www.w3.org/2000/01/rdf-schema#label> "ExternalName (external alias)"@en .
+<https://w3id.org/kcro#AutomountTokenEnabled> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#CISBenchmark> .
+<https://w3id.org/kcro#ServiceAccount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#PodRunAsRoot> <http://www.w3.org/2000/01/rdf-schema#comment> "A pod whose pod-level securityContext sets runAsUser to 0, i.e. explicitly runs its containers as root."@en .
+<https://w3id.org/kcro#NetworkPolicyScope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#NetworkResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b3 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#SecurityDisposition> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/kcro#SecurityQuality> .
+<https://w3id.org/kcro#HostNetworkPod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b10 .
+<https://w3id.org/kcro#AbsentResourceLimit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ImageTagLatest> <http://www.w3.org/2000/01/rdf-schema#comment> "The image-tag quality of a container whose image reference uses the mutable 'latest' tag, making the running version non-reproducible. A value-neutral quality with security relevance."@en .
+<https://w3id.org/kcro#LossEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#WildcardVerbs> <http://www.w3.org/2000/01/rdf-schema#comment> "A Role or ClusterRole with a rule whose verbs contain the wildcard '*'."@en .
+<https://w3id.org/kcro#CustomResourceDefinition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#repoStars> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/kcro#Repository> .
+<https://w3id.org/kcro#KubernetesRelation> <http://www.w3.org/2000/01/rdf-schema#label> "Kubernetes Relation"@en .
+<https://w3id.org/kcro#StatefulSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Pod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ImageTagMissing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ThreatCapability> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#SecurityDisposition> .
+<https://w3id.org/kcro#exampleIdentity> <http://purl.org/nemo/gufo#mediates> <https://w3id.org/kcro#examplePod> .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <https://w3id.org/kcro#datasetKey> "container.securityContext.allowPrivilegeEscalation=true" .
+<https://w3id.org/kcro#ServiceRouting> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b19 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#PermissionResource> .
+<https://w3id.org/kcro#HelmRepository> <http://www.w3.org/2000/01/rdf-schema#comment> "A Flux HelmRepository: a declared Helm chart repository, HTTP or OCI, that charts are pulled from."@en .
+<https://w3id.org/kcro#PrivilegedContainer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b15 .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#CustomResourceDefinition> <http://www.w3.org/2000/01/rdf-schema#comment> "A native Kubernetes object (apiextensions.k8s.io) that admits a new resource type to the API server by declaring its API group, kind and schema. Modelled as an extension resource kind: it is a cluster resource in its own right, identified and RBAC-governed like any other object, whose content happens to be a type declaration."@en .
+<https://w3id.org/kcro#HostNetworkPod> <https://w3id.org/kcro#datasetKey> "pod.hostNetwork=true" .
+<https://w3id.org/kcro#exploits> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/kcro#WorkloadManagement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/kcro#PrivilegedContainer> <https://w3id.org/kcro#corpusCount> "466"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#manifestedThrough> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/kcro#ThreatEvent> .
+<https://w3id.org/kcro#ServiceRouting> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#ArgoApplication> <http://www.w3.org/2004/02/skos/core#scopeNote> "argoproj.io/Application. Keyed on (apiGroup, kind), since kots.io and pipecd.dev publish different resources under the same kind name." .
+<https://w3id.org/kcro#Deployment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#WorkloadResource> .
+<https://w3id.org/kcro#IngressBackend> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#Aliforenko2025> <http://purl.org/dc/terms/bibliographicCitation> "Aliforenko (2025). Extracting Knowledge from Kubernetes Configuration Graphs. TScIT 43, University of Twente. Graph-based analysis; security section covers privileged containers, NetworkPolicy absence, and external exposure (LoadBalancer/NodePort/Ingress)."@en .
+<https://w3id.org/kcro#ConfigMap> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#PermissionResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ImageTagPolicy> <http://www.w3.org/2000/01/rdf-schema#comment> "Quality of a Container's image reference taking a value in {digest-pinned, explicit-tag, latest, absent}. 'latest' and 'absent' undermine reproducibility and provenance."@en .
+<https://w3id.org/kcro#AutomountTokenEnabled> <http://www.w3.org/2000/01/rdf-schema#comment> "A pod that does not set automountServiceAccountToken to false, so the ServiceAccount token is mounted into it by default. An omission: the vulnerability is the absence of the field."@en .
+<https://w3id.org/kcro#WildcardVerbs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#AbsentResourceLimit> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByOmission> .
+<https://w3id.org/kcro#exampleAttacker> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#LoadBalancerExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#Secret> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#NodePortExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Role> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#WildcardAPIGroups> <http://www.w3.org/2000/01/rdf-schema#comment> "A Role or ClusterRole with a rule whose apiGroups contain the wildcard '*'."@en .
+<https://w3id.org/kcro#Deployment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#HelmChart> <http://www.w3.org/2000/01/rdf-schema#label> "HelmChart"@en .
+<https://w3id.org/kcro#EnvReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#IdentityResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#Repository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ArgoApplicationSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ThreatAgent> <http://www.w3.org/2000/01/rdf-schema#comment> "An entity (e.g. a compromised container, an external attacker) bearing a threat capability. RoleMixin: 'threat agent' is a relational role played by objects of various kinds."@en .
+<https://w3id.org/kcro#Haque2022> <http://www.w3.org/2000/01/rdf-schema#label> "Haque et al. 2022 (KGSecConfig)"@en .
+<https://w3id.org/kcro#HostPIDPod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b11 .
+<https://w3id.org/kcro#repoStars> <http://www.w3.org/2000/01/rdf-schema#comment> "GitHub star count of the source repository at corpus collection time, where the corpus provides it."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b12 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Container> .
+<https://w3id.org/kcro#ContainerRunAsRoot> <http://www.w3.org/2000/01/rdf-schema#label> "Container Runs As Root"@en .
+<https://w3id.org/kcro#FluxKustomization> <http://www.w3.org/2004/02/skos/core#scopeNote> "kustomize.toolkit.fluxcd.io/Kustomization only." .
+<https://w3id.org/kcro#FluxKustomization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#SourceReference> <http://www.w3.org/2004/02/skos/core#scopeNote> "FluxKustomization/HelmRelease -> GitRepository/OCIRepository/HelmRepository/HelmChart, read from spec.sourceRef, spec.chart.spec.sourceRef and spec.chartRef. 1,030 such references in the gitops corpus, 560 resolving in-repo." .
+<https://w3id.org/kcro#HostNetworkPod> <https://w3id.org/kcro#groundingNote> "Explicit in Rahman 2024 ('Activation of hostNetwork')." .
+<https://w3id.org/kcro#Ingress> <http://www.w3.org/2000/01/rdf-schema#label> "Ingress"@en .
+<https://w3id.org/kcro#AbsentIngressTLS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#WildcardResources> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#exampleAttacker> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#ThreatAgent> .
+<https://w3id.org/kcro#ExternalNameExposure> <https://w3id.org/kcro#datasetKey> "service.type=ExternalName" .
+<https://w3id.org/kcro#ExternalNameExposure> <https://w3id.org/kcro#corpusCount> "21"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#ClusterRole> <http://www.w3.org/2000/01/rdf-schema#comment> "A cluster-scoped RBAC role: a named set of permission rules that applies across all namespaces. Modelled as a permission resource kind."@en .
+<https://w3id.org/kcro#PodRunAsRoot> <https://w3id.org/kcro#datasetKey> "pod.securityContext.runAsUser=0" .
+<https://w3id.org/kcro#exampleContainer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#sourcePath> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/kcro#ClusterRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Aliforenko2025> <http://www.w3.org/2000/01/rdf-schema#label> "Aliforenko 2025"@en .
+<https://w3id.org/kcro#InformationObject> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#NetworkPolicyScope> <http://www.w3.org/2004/02/skos/core#scopeNote> "NetworkPolicy -> Pod (podSelector). Its absence leaves an allow-all network (Aliforenko 2025)." .
+<https://w3id.org/kcro#IdentityAssignment> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying the assignment of a ServiceAccount identity to a pod; encodes spec.serviceAccountName. Mediates the pod and the ServiceAccount."@en .
+<https://w3id.org/kcro#HostPIDPod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#AbsentResourceLimit> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#apiVersion> <http://www.w3.org/2000/01/rdf-schema#comment> "The manifest's apiVersion literal, verbatim ('group/version', or just 'version' for the core group). Deliberately not functional: a deduplicated individual may carry more than one value where a repository ships the same object at several API versions."@en .
+<https://w3id.org/kcro#ThreatIntelDescriptor> <http://www.w3.org/2004/02/skos/core#editorialNote> "TODO: align to STIX 2.1 SDOs (Vulnerability, Attack-Pattern, Course-of-Action) and UCO observable objects via owl:equivalentClass once the import strategy is fixed. STIX/UCO are not native OWL, so alignment is by annotation here."@en .
+<https://w3id.org/kcro#WorkloadManagement> <http://www.w3.org/2004/02/skos/core#scopeNote> "Deployment/StatefulSet/DaemonSet -> Pod (template+selector)." .
+<https://w3id.org/kcro#ThreatEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "The manifestation event in which a threat capability acts on a vulnerability."@en .
+<https://w3id.org/kcro#ClusterIPExposure> <http://www.w3.org/2000/01/rdf-schema#label> "ClusterIP (internal only)"@en .
+<https://w3id.org/kcro#CronJob> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#exampleAttacker> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#Pod> .
+<https://w3id.org/kcro#exampleRisk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#OCIRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#cweId> <http://www.w3.org/2000/01/rdf-schema#comment> "Associates a KCRO vulnerability class with the identifier of the corresponding Common Weakness Enumeration (CWE) entry, where one applies."@en .
+<https://w3id.org/kcro#ExtensionResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#NodePortExposure> <https://w3id.org/kcro#corpusCount> "590"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#SchemaConformance> <http://www.w3.org/2004/02/skos/core#scopeNote> "CustomResource -> CustomResourceDefinition, matching the resource's apiVersion group and kind against the CRD's spec.group and spec.names.kind. Reported as crd_linkage_rate rather than folded into the relator resolution rate." .
+<https://w3id.org/kcro#WildcardAPIGroups> <https://w3id.org/kcro#corpusCount> "290"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#ConfigMap> <http://www.w3.org/2000/01/rdf-schema#label> "ConfigMap"@en .
+<https://w3id.org/kcro#Job> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#repoLanguage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/kcro#Repository> .
+<https://w3id.org/kcro#hasSecurityAspect> <http://www.w3.org/2002/07/owl#inverseOf> <http://purl.org/nemo/gufo#inheresIn> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b16 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Pod> .
+<https://w3id.org/kcro#ClusterAdminBinding> <https://w3id.org/kcro#groundingNote> "Binding a subject to cluster-admin. Grounded in CIS Kubernetes Benchmark v1.5.1 control 5.1.1 (cluster-admin role only used where required); flagged as a privilege-escalation concern in Aliforenko 2025. Verified 2026-06-10 against KGSecConfig (Haque 2022): the paper mines component-level secured-configuration knowledge from official documentation and does not enumerate this manifest-level pattern, so it is not cited." .
+<https://w3id.org/kcro#SecurityQuality> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#Quality> .
+<https://w3id.org/kcro#ClusterAdminBinding> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Aliforenko2025> .
+<https://w3id.org/kcro#EnvReference> <http://www.w3.org/2004/02/skos/core#scopeNote> "Pod -> ConfigMap/Secret (envFrom)." .
+<https://w3id.org/kcro#ImageTagMissing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#exampleRisk> <http://purl.org/nemo/gufo#mediates> <https://w3id.org/kcro#examplePod> .
+<https://w3id.org/kcro#hasSecurityAspect> <http://www.w3.org/2000/01/rdf-schema#comment> "Named inverse of gufo:inheresIn, from a bearer to the qualities/dispositions inhering in it. Declared explicitly to avoid an anonymous inverse expression."@en .
+<https://w3id.org/kcro#HostIPCPod> <http://www.w3.org/2000/01/rdf-schema#comment> "A pod that sets hostIPC to true and so shares the host's IPC namespace."@en .
+<https://w3id.org/kcro#HelmRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#VolumeMount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ClusterAdminBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#HostIPCPod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ClusterRole> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#PermissionResource> .
+<https://w3id.org/kcro#WildcardResources> <https://w3id.org/kcro#datasetKey> "rbac.rule.resources=wildcard" .
+<https://w3id.org/kcro#VulnerabilityByCommission> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#exampleSA> <http://www.w3.org/2000/01/rdf-schema#label> "default ServiceAccount"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b21 <http://www.w3.org/2002/07/owl#members> _:n6a188034dc7442a3bd4f0bbd40f776a4b22 .
+<https://w3id.org/kcro#WorkloadResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#HostIPCPod> <http://www.w3.org/2000/01/rdf-schema#label> "Host IPC Pod"@en .
+<https://w3id.org/kcro#exampleBinding> <http://www.w3.org/2000/01/rdf-schema#label> "binds default SA to cluster-admin"@en .
+<https://w3id.org/kcro#ImageTagLatest> <https://w3id.org/kcro#datasetKey> "container.image.tag=latest" .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b18 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#RoleBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ThreatIntelDescriptor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#PermissionResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ServiceAccount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#CronJob> <http://www.w3.org/2000/01/rdf-schema#label> "CronJob"@en .
+<https://w3id.org/kcro#LoadBalancerExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#NetworkPolicyScope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ServiceExposureLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#SecurityQuality> .
+<https://w3id.org/kcro#FluxKustomization> <http://www.w3.org/2000/01/rdf-schema#label> "FluxKustomization"@en .
+<https://w3id.org/kcro#AutomountTokenEnabled> <http://www.w3.org/2000/01/rdf-schema#label> "ServiceAccount Token Automount Not Disabled"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#ClusterAdminBinding> <http://www.w3.org/2000/01/rdf-schema#label> "cluster-admin Binding"@en .
+<https://w3id.org/kcro#repoStars> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#Deployment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#PermissionResource> <http://www.w3.org/2000/01/rdf-schema#comment> "RBAC rules and their bindings."@en .
+<https://w3id.org/kcro#NodePortExposure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#ServiceExposureLevel> .
+<https://w3id.org/kcro#ImageReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#CISBenchmark> <http://purl.org/dc/terms/bibliographicCitation> "Center for Internet Security (2020). CIS Kubernetes Benchmark v1.5.1. Section 5.1 (RBAC and Service Accounts) and Section 5.2 (Pod Security Policies)."@en .
+<https://w3id.org/kcro#ImageReference> <http://www.w3.org/2000/01/rdf-schema#label> "Image Reference"@en .
+<https://w3id.org/kcro#CustomResourceDefinition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Repository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://purl.org/dc/terms/source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/kcro#Aliforenko2025> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#VulnerabilityByCommission> <http://www.w3.org/2000/01/rdf-schema#label> "Vulnerability by Commission"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b20 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#AbsentResourceLimit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ThreatCapability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#FluxKustomization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#HostPIDPod> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#HostNetworkPod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#Job> <http://www.w3.org/2000/01/rdf-schema#label> "Job"@en .
+<https://w3id.org/kcro#DefaultServiceAccount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#cweId> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/kcro#StatefulSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#DataResource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesObject> .
+<https://w3id.org/kcro#exampleCapability> <http://purl.org/nemo/gufo#inheresIn> <https://w3id.org/kcro#exampleAttacker> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#namespace> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/kcro#ServiceExposureLevel> <https://w3id.org/kcro#groundingNote> "External-exposure analysis in Aliforenko 2025 (sec. 5.4): LoadBalancer/NodePort/Ingress flagged as internet-exposed." .
+<https://w3id.org/kcro#IdentityAssignment> <http://www.w3.org/2000/01/rdf-schema#label> "Identity Assignment"@en .
+<https://w3id.org/kcro#ContainerRunAsRoot> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#LoadBalancerExposure> <https://w3id.org/kcro#corpusCount> "599"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#exampleContainer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#Container> .
+<https://w3id.org/kcro#KubernetesRelation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#exampleBinding> <http://purl.org/nemo/gufo#mediates> <https://w3id.org/kcro#exampleSA> .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <https://w3id.org/kcro#groundingNote> "Within Rahman 2024's 'Absent securityContext'. Resolvable to confirmed-root by joining with image USER metadata (future work)." .
+<https://w3id.org/kcro#OCIRepository> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#CustomResource> .
+<https://w3id.org/kcro#Repository> <http://www.w3.org/2000/01/rdf-schema#label> "Repository"@en .
+<https://w3id.org/kcro#ImageTagMissing> <https://w3id.org/kcro#corpusCount> "2898"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#WorkloadManagement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ThreatEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#causesLoss> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/kcro#ThreatEvent> .
+<https://w3id.org/kcro#IngressBackend> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying an Ingress rule routing to a backend Service; encodes spec.rules[].http.paths[].backend.service.name. Mediates the Ingress and the Service."@en .
+<https://w3id.org/kcro#Service> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#AutomountTokenEnabled> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b5 .
+<https://w3id.org/kcro#ClusterRoleBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#CustomResource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesObject> .
+<https://w3id.org/kcro> <http://purl.org/dc/terms/description> "An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 20 inter-resource relationship types reified as relators, with a COVER-style risk layer."@en .
+<https://w3id.org/kcro#UnmodelledCustomResource> <http://www.w3.org/2000/01/rdf-schema#comment> "A custom resource of a type that KCRO does not model specifically: an instance of a resource type added to the Kubernetes API by a CustomResourceDefinition, other than the eight typed GitOps kinds. A gufo:Kind. Its identity principle is the one the Kubernetes API applies to every object: API group, kind, namespace and name. The type the manifest states is kept in kcro:apiGroup, kcro:apiVersion and kcro:resourceKind."@en .
+<https://w3id.org/kcro#WildcardVerbs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <https://w3id.org/kcro#corpusCount> "12720"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#SourceReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#exampleClusterAdminRole> <http://www.w3.org/2000/01/rdf-schema#label> "cluster-admin ClusterRole"@en .
+<https://w3id.org/kcro#CustomResourceDefinition> <http://www.w3.org/2000/01/rdf-schema#label> "CustomResourceDefinition"@en .
+<https://w3id.org/kcro#UnmodelledCustomResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#IdentityResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#HostNetworkPod> <http://www.w3.org/2000/01/rdf-schema#label> "Host Network Pod"@en .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#comment> "Reused from PROV-O to link an instantiated object or container to the source repository whose manifest it was read from. Declared here rather than imported: KCRO uses this one PROV term, and owl:imports of prov.owl would add its full axiomatisation to every reasoning run."@en .
+<https://w3id.org/kcro#DefaultServiceAccount> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByOmission> .
+<https://w3id.org/kcro#AbsentIngressTLS> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByOmission> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b6 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#VolumeMount> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#WorkloadManagement> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#ContainerRunAsRoot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b9 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#SecurityDisposition> <http://www.w3.org/2000/01/rdf-schema#comment> "A dispositional security-relevant aspect: a capacity that may be manifested in a (loss) event. Inheres in exactly one bearer."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b18 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#PermissionResource> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:n6a188034dc7442a3bd4f0bbd40f776a4b23 .
+<https://w3id.org/kcro#ImageTagLatest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#DaemonSet> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#WorkloadResource> .
+<https://w3id.org/kcro#PodRunAsRoot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#HelmRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#exampleAttacker> <http://www.w3.org/2000/01/rdf-schema#label> "compromised workload"@en .
+<https://w3id.org/kcro#HostIPCPod> <https://w3id.org/kcro#groundingNote> "Explicit in Rahman 2024 ('Activation of hostIPC')." .
+<https://w3id.org/kcro#CustomResource> <http://www.w3.org/2004/02/skos/core#scopeNote> "The open-category instantiation target for third-party kinds. Admission criterion: the manifest's apiVersion carries a DNS-style API group that is neither a native Kubernetes group nor a client-side-only group. Deliberately descoped native kinds (PersistentVolumeClaim, PodDisruptionBudget, Namespace) are not custom resources and are not typed here." .
+<https://w3id.org/kcro#exploits> <http://www.w3.org/2000/01/rdf-schema#comment> "A threat capability is able to take advantage of a vulnerability."@en .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <http://www.w3.org/2000/01/rdf-schema#label> "Absent runAsNonRoot"@en .
+<https://w3id.org/kcro#VulnerabilityByOmission> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#Haque2022> <http://purl.org/dc/terms/bibliographicCitation> "Ul Haque, Kholoosi, Babar (2022). KGSecConfig: A Knowledge Graph Based Approach for Secured Container Orchestrator Configuration. IEEE. Broad secured-configuration knowledge graph over Kubernetes/Docker/Azure/VMware."@en .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#IdentityAssignment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro> <http://purl.org/vocab/vann/preferredNamespacePrefix> "kcro" .
+<https://w3id.org/kcro#DaemonSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ServiceExposureLevel> <http://www.w3.org/2000/01/rdf-schema#label> "Service Exposure Level"@en .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <http://www.w3.org/2000/01/rdf-schema#comment> "A pod whose securityContext sets runAsNonRoot to false, explicitly switching the protection off."@en .
+<https://w3id.org/kcro#NodePortExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Phase> .
+<https://w3id.org/kcro#PrivilegedContainer> <https://w3id.org/kcro#groundingNote> "Explicit in Rahman 2024 (category 'Privileged securityContext') and Aliforenko 2025 (sec. 5.4)." .
+<https://w3id.org/kcro#WildcardAPIGroups> <http://www.w3.org/2000/01/rdf-schema#label> "Wildcard RBAC API Groups"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+<https://w3id.org/kcro#cweId> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/kcro#ThreatCapability> <http://www.w3.org/2000/01/rdf-schema#label> "Threat Capability"@en .
+<https://w3id.org/kcro#namespace> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b10 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b20 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#PermissionResource> .
+<https://w3id.org/kcro#ExtensionResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#HelmRelease> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#NodePortExposure> <http://www.w3.org/2000/01/rdf-schema#comment> "The exposure quality of a Service of type NodePort, reachable on a static port of every node and thus from outside the cluster. A value-neutral fact, not a vulnerability."@en .
+<https://w3id.org/kcro#ExtensionResource> <http://www.w3.org/2000/01/rdf-schema#comment> "Abstract grouping of native Kubernetes kinds that extend the API surface itself instead of carrying workload, data, network, permission or identity semantics. CustomResourceDefinition today; APIService and the admission-webhook configurations are the obvious future members."@en .
+<https://w3id.org/kcro#causesLoss> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/kcro#LoadBalancerExposure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#ServiceExposureLevel> .
+<https://w3id.org/kcro#ClusterIPExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#apiVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/kcro#ClusterAdminBinding> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#OCIRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#Rahman2024> <http://www.w3.org/2000/01/rdf-schema#label> "Rahman et al. 2024"@en .
+<https://w3id.org/kcro#VolumeMount> <http://www.w3.org/2004/02/skos/core#scopeNote> "Pod -> Secret/ConfigMap/PersistentVolumeClaim (volume)." .
+<https://w3id.org/kcro#ImageTagPolicy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b12 .
+<https://w3id.org/kcro#FluxKustomization> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#CustomResource> .
+<http://www.w3.org/2004/02/skos/core#editorialNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/kcro#HostIPCPod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#manifestedThrough> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/kcro#Vulnerability> .
+<https://w3id.org/kcro#Job> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#Ingress> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#AbsentIngressTLS> <https://w3id.org/kcro#groundingNote> "Maps to Rahman 2024's 'Insecure HTTP' (transport without TLS), applied at the Ingress." .
+<https://w3id.org/kcro#WorkloadResource> <http://www.w3.org/2000/01/rdf-schema#label> "Workload Resource"@en .
+<https://w3id.org/kcro#Ingress> <http://www.w3.org/2000/01/rdf-schema#comment> "A Kubernetes object that manages external HTTP/HTTPS access to Services, including routing rules and optional TLS termination. Modelled as a network resource kind."@en .
+<https://w3id.org/kcro#PodRunAsRoot> <http://www.w3.org/2000/01/rdf-schema#label> "Pod Runs As Root"@en .
+<https://w3id.org/kcro#NetworkPolicy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#CustomResourceDefinition> <http://www.w3.org/2004/02/skos/core#scopeNote> "In scope from v0.5.0. A native kind, so including it does not widen the original scoping decision to third-party APIs." .
+<https://w3id.org/kcro#ImageTagPolicy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#repoLanguage> <http://www.w3.org/2000/01/rdf-schema#comment> "Primary language GitHub reports for the source repository, where the corpus provides it."@en .
+<https://w3id.org/kcro#ImageTagMissing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#ImageTagPolicy> .
+<https://w3id.org/kcro#ClusterAdminBinding> <http://www.w3.org/2000/01/rdf-schema#comment> "This vulnerability inheres in a binding relator (a KubernetesRelation), not in a plain object; see the worked-example individuals exampleAdminVuln and exampleBinding."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b2 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Container> .
+<https://w3id.org/kcro#HelmChart> <http://www.w3.org/2000/01/rdf-schema#comment> "A Flux HelmChart: a chart artefact produced from a declared source."@en .
+<https://w3id.org/kcro> <http://www.w3.org/2002/07/owl#versionInfo> "0.5.0" .
+<https://w3id.org/kcro#ImageReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ImageTagMissing> <http://www.w3.org/2000/01/rdf-schema#comment> "The image-tag quality of a container whose image reference omits a tag (defaulting to 'latest'), making the running version non-reproducible. A value-neutral quality with security relevance."@en .
+<https://w3id.org/kcro#ArgoApplication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b17 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#GitRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b14 .
+<https://w3id.org/kcro#UnmodelledCustomResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/kcro#IdentityResource> .
+<https://w3id.org/kcro#HostIPCPod> <https://w3id.org/kcro#datasetKey> "pod.hostIPC=true" .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#Deployment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#WildcardAPIGroups> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#CISBenchmark> .
+<https://w3id.org/kcro#causesLoss> <http://www.w3.org/2000/01/rdf-schema#label> "causes loss"@en .
+<https://w3id.org/kcro> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/kcro/0.5.0> .
+<https://w3id.org/kcro#corpusCount> <http://www.w3.org/2000/01/rdf-schema#comment> "Number of objects/manifests exhibiting this finding in the KubeObjects corpus (75,390 deduplicated objects)."@en .
+<https://w3id.org/kcro#HelmRepository> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#CustomResource> .
+<https://w3id.org/kcro#ImageTagLatest> <https://w3id.org/kcro#corpusCount> "1974"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#HostNetworkPod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Repository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ThreatAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#RoleMixin> .
+<https://w3id.org/kcro#ReplicaSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#RoleBinding> <http://www.w3.org/2004/02/skos/core#scopeNote> "Aggregates corpus relationships RoleBinding->ServiceAccount (subjects), RoleBinding->Role (roleRef), RoleBinding->ClusterRole (roleRef)." .
+<https://w3id.org/kcro#NetworkPolicyScope> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#PodRunAsRoot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#GitRepository> <http://www.w3.org/2000/01/rdf-schema#comment> "A Flux GitRepository: a declared git origin the source-controller fetches artefacts from."@en .
+<https://w3id.org/kcro#apiVersion> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/kcro#EnvReference> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#NetworkResource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesObject> .
+<https://w3id.org/kcro#ClusterRoleBinding> <http://www.w3.org/2000/01/rdf-schema#label> "ClusterRoleBinding"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b14 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#OCIRepository> <http://www.w3.org/2000/01/rdf-schema#comment> "A Flux OCIRepository: a declared OCI registry artefact the source-controller pulls."@en .
+<https://w3id.org/kcro#WorkloadResource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesObject> .
+<https://w3id.org/kcro#FluxKustomization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#CronJob> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#WorkloadResource> .
+<https://w3id.org/kcro#hasSecurityAspect> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.org/nemo/gufo#Aspect> .
+<https://w3id.org/kcro#AbsentIngressTLS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#DefaultServiceAccount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#HelmChart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#Service> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#NetworkPolicyScope> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying the set of pods a NetworkPolicy applies to; encodes spec.podSelector.matchLabels resolved against pod labels. Mediates the NetworkPolicy and each selected pod."@en .
+<https://w3id.org/kcro#KubernetesRelation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#causesLoss> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a threat event to the loss event it brings about, following the COVER risk pattern."@en .
+<https://w3id.org/kcro#NodePortExposure> <https://w3id.org/kcro#datasetKey> "service.type=NodePort" .
+<https://w3id.org/kcro#UnmodelledCustomResource> <http://www.w3.org/2000/01/rdf-schema#label> "UnmodelledCustomResource"@en .
+<https://w3id.org/kcro#SourceReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro> <http://purl.org/dc/terms/identifier> "https://doi.org/10.5281/zenodo.24981012" .
+<https://w3id.org/kcro#HelmRelease> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ServiceExposureLevel> <http://www.w3.org/2000/01/rdf-schema#comment> "Quality of a Service taking one value from {ClusterIP, NodePort, LoadBalancer, ExternalName}. ClusterIP is the non-exposed default; the others raise the exposure surface and are risk-contributing rather than vulnerabilities in themselves."@en .
+<https://w3id.org/kcro#repoForks> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/kcro#AbsentIngressTLS> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b1 .
+<https://w3id.org/kcro#HostIPCPod> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#KubernetesRelation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#Relator> .
+<https://w3id.org/kcro#corpusCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/kcro#CronJob> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ContainerRunAsRoot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ThreatIntelDescriptor> <http://www.w3.org/2000/01/rdf-schema#comment> "An information object that describes a KCRO entity in terms of an external threat-intelligence vocabulary (UCO, STIX, CWE), providing an attachment point for alignment without asserting class equivalence."@en .
+<https://w3id.org/kcro#describedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a world entity (e.g. a Vulnerability) to a descriptor (e.g. a STIX/CVE/CWE record). Keeps the descriptor distinct from the truthmaker."@en .
+<https://w3id.org/kcro#sourceCommit> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.org/nemo/gufo#Endurant> .
+<https://w3id.org/kcro#ServiceRouting> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod."@en .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b3 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Pod> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#HostPIDPod> <https://w3id.org/kcro#datasetKey> "pod.hostPID=true" .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b14 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Container> .
+<https://w3id.org/kcro#ServiceExposureLevel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#HostPIDPod> <https://w3id.org/kcro#corpusCount> "260"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#ContainerRunAsRoot> <https://w3id.org/kcro#groundingNote> "Within Rahman 2024's securityContext family; runAsUser=0 as an explicit value is a refinement of that category." .
+<https://w3id.org/kcro#CustomResourceDefinition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#ExtensionResource> .
+<https://w3id.org/kcro#causesLoss> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/kcro#LossEvent> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b1 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Ingress> .
+<https://w3id.org/kcro#AbsentIngressTLS> <http://www.w3.org/2000/01/rdf-schema#label> "Absent Ingress TLS"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#IdentityAssignment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#examplePod> <http://www.w3.org/2000/01/rdf-schema#label> "example workload pod"@en .
+<https://w3id.org/kcro#exampleRisk> <http://purl.org/nemo/gufo#mediates> <https://w3id.org/kcro#exampleAttacker> .
+<https://w3id.org/kcro#Deployment> <http://www.w3.org/2000/01/rdf-schema#label> "Deployment"@en .
+<https://w3id.org/kcro#ServiceAccount> <http://www.w3.org/2000/01/rdf-schema#comment> "An identity that pods assume to authenticate to the Kubernetes API. Modelled as an identity resource kind."@en .
+<https://w3id.org/kcro#AutomountTokenEnabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#VulnerabilityByCommission> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.w3.org/2004/02/skos/core#note> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/kcro#HostPIDPod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#VulnerabilityByOmission> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#HelmRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/kcro#DataResource> .
+<https://w3id.org/kcro#ArgoApplicationSet> <http://www.w3.org/2000/01/rdf-schema#label> "ArgoApplicationSet"@en .
+<https://w3id.org/kcro#ThreatIntelDescriptor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#SubKind> .
+<https://w3id.org/kcro#Service> <http://www.w3.org/2000/01/rdf-schema#label> "Service"@en .
+<https://w3id.org/kcro#Job> <http://www.w3.org/2000/01/rdf-schema#comment> "A workload kind that runs one or more pods to completion. Modelled as a workload-management resource kind."@en .
+<https://w3id.org/kcro#PrivilegedContainer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/kcro#PermissionResource> .
+<https://w3id.org/kcro#describedBy> <http://www.w3.org/2000/01/rdf-schema#label> "described by"@en .
+<https://w3id.org/kcro#ImageTagLatest> <http://www.w3.org/2000/01/rdf-schema#label> "Image Tag = latest"@en .
+<https://w3id.org/kcro#exampleAdminVuln> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#ClusterAdminBinding> .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByOmission> .
+<https://w3id.org/kcro#exampleCapability> <https://w3id.org/kcro#exploits> <https://w3id.org/kcro#exampleAdminVuln> .
+<https://w3id.org/kcro#RoleBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#PermissionResource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesObject> .
+<https://w3id.org/kcro#WildcardResources> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#CISBenchmark> .
+<https://w3id.org/kcro#EnvReference> <http://www.w3.org/2000/01/rdf-schema#label> "Environment Reference"@en .
+<https://w3id.org/kcro#ArgoApplication> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#CustomResource> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b7 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#ClusterRole> <http://www.w3.org/2000/01/rdf-schema#label> "ClusterRole"@en .
+<https://w3id.org/kcro#resourceKind> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.org/nemo/gufo#Endurant> .
+<https://w3id.org/kcro#HostNetworkPod> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#ClusterAdminBinding> <https://w3id.org/kcro#datasetKey> "binding.roleRef.name=cluster-admin" .
+<https://w3id.org/kcro#UnmodelledCustomResource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#CustomResource> .
+<https://w3id.org/kcro#ExternalNameExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#PrivilegedContainer> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#Secret> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#DataResource> .
+<https://w3id.org/kcro#ExternalNameExposure> <http://www.w3.org/2000/01/rdf-schema#comment> "The exposure quality of a Service of type ExternalName, which maps to an external DNS name. A value-neutral fact, not a vulnerability."@en .
+<https://w3id.org/kcro#PodRunAsRoot> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#WildcardResources> <http://www.w3.org/2000/01/rdf-schema#label> "Wildcard RBAC Resources"@en .
+<https://w3id.org/kcro#GitRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#PrivilegedContainer> <http://www.w3.org/2000/01/rdf-schema#label> "Privileged Container"@en .
+<https://w3id.org/kcro> <http://www.w3.org/2002/07/owl#imports> <http://purl.org/nemo/gufo> .
+<https://w3id.org/kcro#AutomountTokenEnabled> <https://w3id.org/kcro#corpusCount> "13365"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b15 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro> <http://purl.org/dc/terms/modified> "2026-12-08"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/kcro#SecurityDisposition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#LossEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#HostNetworkPod> <https://w3id.org/kcro#corpusCount> "503"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#KubernetesObject> <http://www.w3.org/2000/01/rdf-schema#comment> "Top non-sortal category generalising every Kubernetes resource kind. A Category because it is rigid but spans many kinds with different identity principles. The KubeObjects design corpus alone contains 541 distinct kinds; kinds without a dedicated class are instantiated through its subclass kcro:CustomResource (from v0.5.0), so the category is populated and not only declared."@en .
+<https://w3id.org/kcro#ServiceRouting> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#IngressBackend> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#exampleBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#ClusterRoleBinding> .
+<https://w3id.org/kcro#sourcePath> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.org/nemo/gufo#Endurant> .
+<https://w3id.org/kcro#manifestedThrough> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a vulnerability disposition to the event in which it is manifested."@en .
+<https://w3id.org/kcro#ThreatCapability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ImageReference> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying a container's use of a container image; encodes containers[].image. Mediates the container and the ContainerImage."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b7 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Container> .
+<https://w3id.org/kcro#ThreatAgent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#Object> .
+<https://w3id.org/kcro#WildcardAPIGroups> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<http://www.w3.org/2004/02/skos/core#scopeNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <https://w3id.org/kcro#groundingNote> "Rahman 2024 ('Capability Misuse'); Rahman flags CAP_SYS_ADMIN / CAP_SYS_MODULE specifically — corpus check is broader (any added capability)." .
+<https://w3id.org/kcro#HelmChart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ConfigMap> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ImageTagPolicy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#SecurityQuality> .
+<https://w3id.org/kcro#ArgoApplicationSet> <http://www.w3.org/2000/01/rdf-schema#comment> "An Argo CD ApplicationSet: a generator that templates many Applications from a single declaration."@en .
+<https://w3id.org/kcro#HelmRelease> <http://www.w3.org/2000/01/rdf-schema#label> "HelmRelease"@en .
+<https://w3id.org/kcro#HostIPCPod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#SchemaConformance> <http://www.w3.org/2000/01/rdf-schema#label> "SchemaConformance"@en .
+<https://w3id.org/kcro#KubernetesRelation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ClusterAdminBinding> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#CISBenchmark> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b15 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Container> .
+<https://w3id.org/kcro#HelmRelease> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#CustomResource> .
+<https://w3id.org/kcro#SchemaConformance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#VulnerabilityByCommission> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#Vulnerability> .
+<https://w3id.org/kcro#exampleAdminVuln> <http://purl.org/nemo/gufo#inheresIn> <https://w3id.org/kcro#exampleBinding> .
+<https://w3id.org/kcro#Vulnerability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#Role> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#ServiceAccount> <http://www.w3.org/2000/01/rdf-schema#label> "ServiceAccount"@en .
+<https://w3id.org/kcro#ImageTagLatest> <http://www.w3.org/2004/02/skos/core#note> "Modeled as a quality phase, not a Vulnerability: like ServiceExposureLevel, it is risk-contributing (provenance/reproducibility) rather than directly exploitable." .
+<https://w3id.org/kcro#ClusterRoleBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#AbsentIngressTLS> <https://w3id.org/kcro#datasetKey> "ingress.tls=missing" .
+<https://w3id.org/kcro#NetworkPolicy> <http://www.w3.org/2000/01/rdf-schema#label> "NetworkPolicy"@en .
+<https://w3id.org/kcro#sourceCommit> <http://www.w3.org/2000/01/rdf-schema#label> "source commit"@en .
+<https://w3id.org/kcro#exampleBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#IdentityResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#SourceReference> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying the dependency of a Flux delivery resource on the source it pulls content from. Mediates the referring resource and the referenced source object. Materialised only where that source is declared in the same repository, following the mapper's mint-on-resolve convention, so a reference to a source installed elsewhere adds no under-mediated relator."@en .
+<https://w3id.org/kcro#ArgoApplication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ArgoApplicationSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ServiceExposureLevel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#sourceCommit> <http://www.w3.org/2000/01/rdf-schema#comment> "The git commit of the repository from which the manifest declaring this individual was read. Together with kcro:sourcePath it locates the declaration exactly. Absent where the corpus records no commit (KubeObjects). Domain gufo:Endurant for the same reason as kcro:namespace."@en .
+<https://w3id.org/kcro#UnmodelledCustomResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#PrivilegedContainer> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Aliforenko2025> .
+<https://w3id.org/kcro#AutomountTokenEnabled> <https://w3id.org/kcro#datasetKey> "pod.automountServiceAccountToken=missing" .
+<https://w3id.org/kcro#exampleCapability> <http://www.w3.org/2000/01/rdf-schema#label> "container-breakout + privilege-escalation capability"@en .
+<https://w3id.org/kcro#SourceReference> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#VulnerabilityByCommission> <http://www.w3.org/2000/01/rdf-schema#comment> "Grounded by an explicitly-set dangerous value (e.g. privileged: true). Decidable from the manifest alone; a confirmed, deliberate risk."@en .
+<https://w3id.org/kcro#apiGroup> <http://www.w3.org/2000/01/rdf-schema#label> "API group"@en .
+<https://w3id.org/kcro#IdentityResource> <http://www.w3.org/2000/01/rdf-schema#comment> "Subjects of access control."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#ThreatIntelDescriptor> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#InformationObject> .
+<https://w3id.org/kcro#ImageReference> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#ArgoApplication> <http://www.w3.org/2000/01/rdf-schema#comment> "An Argo CD Application: a declaration that the manifests at a source revision should be reconciled into a destination cluster and namespace."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:n6a188034dc7442a3bd4f0bbd40f776a4b27 .
+<https://w3id.org/kcro#resourceKind> <http://www.w3.org/2000/01/rdf-schema#label> "resource kind"@en .
+<https://w3id.org/kcro#DefaultServiceAccount> <https://w3id.org/kcro#corpusCount> "8122"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#AbsentIngressTLS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#AbsentIngressTLS> <https://w3id.org/kcro#corpusCount> "608"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#PodRunAsRoot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#VulnerabilityByOmission> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Vulnerability> <http://www.w3.org/2000/01/rdf-schema#comment> "A rigid category of dispositions whose grounding (a dangerous value or a missing protective setting) makes their bearer exploitable. A gufo:Category because vulnerabilities range over disposition kinds with different bearers (Pod, Container, RBAC binding...). Typed Category rather than RoleMixin since the leaf vulnerability kinds are rigid (decidable from the manifest alone) and a rigid type may not specialize an anti-rigid one; exploitability-in-context is captured by the Risk relator instead. Follows the COVER treatment of vulnerability-as-disposition."@en .
+<https://w3id.org/kcro#DefaultServiceAccount> <http://www.w3.org/2000/01/rdf-schema#label> "Default ServiceAccount Used"@en .
+<https://w3id.org/kcro#ContainerImage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#WorkloadResource> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b1 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#sourcePath> <http://www.w3.org/2000/01/rdf-schema#label> "source path"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#DaemonSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#HostIPCPod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b9 .
+<https://w3id.org/kcro#Service> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#NetworkResource> .
+<https://w3id.org/kcro#Pod> <http://www.w3.org/2000/01/rdf-schema#comment> "Smallest deployable unit; the principal bearer of pod-level security aspects."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/kcro#NetworkResource> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:n6a188034dc7442a3bd4f0bbd40f776a4b25 .
+<https://w3id.org/kcro#ThreatAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#resourceKind> <http://www.w3.org/2000/01/rdf-schema#comment> "The manifest's kind string. On a CustomResourceDefinition this is spec.names.kind, the kind the CRD declares. Carrying (apiGroup, resourceKind) on both a custom resource and its CRD makes them joinable in SPARQL even where the kcro:SchemaConformance relator could not be minted."@en .
+<https://w3id.org/kcro#apiGroup> <http://www.w3.org/2000/01/rdf-schema#comment> "The DNS-style Kubernetes API group the object belongs to, taken from the group part of apiVersion. The empty string denotes the core group (apiVersion: v1). On a CustomResourceDefinition this is spec.group, the group the CRD declares, not apiextensions.k8s.io."@en .
+<https://w3id.org/kcro#exampleIdentity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#IdentityAssignment> .
+<https://w3id.org/kcro#DataResource> <http://www.w3.org/2000/01/rdf-schema#comment> "Abstract grouping of Kubernetes kinds whose purpose is to hold data consumed by workloads, such as ConfigMap and Secret."@en .
+<https://w3id.org/kcro#AbsentResourceLimit> <http://www.w3.org/2000/01/rdf-schema#comment> "A container that declares no resources.limits, so its CPU and memory use is unbounded. An omission: the vulnerability is the absence of the field."@en .
+<https://w3id.org/kcro#CronJob> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#IdentityAssignment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#GitRepository> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#CustomResource> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b9 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Pod> .
+<https://w3id.org/kcro#CustomResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <https://w3id.org/kcro#datasetKey> "container.capabilities.add=set" .
+<https://w3id.org/kcro#ContainerImage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ExtensionResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#NodePortExposure> <http://www.w3.org/2000/01/rdf-schema#label> "NodePort (node-exposed)"@en .
+<https://w3id.org/kcro#ExternalNameExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ThreatCapability> <http://www.w3.org/2000/01/rdf-schema#comment> "A disposition inhering in a threat agent whose manifestation exploits a vulnerability."@en .
+<https://w3id.org/kcro#datasetKey> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/kcro#HelmRelease> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#CISBenchmark> <http://www.w3.org/2000/01/rdf-schema#label> "CIS Kubernetes Benchmark v1.5.1"@en .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <http://www.w3.org/2000/01/rdf-schema#label> "Added Linux Capabilities"@en .
+<https://w3id.org/kcro#WildcardAPIGroups> <https://w3id.org/kcro#groundingNote> "As above (RBAC); grounded in CIS Kubernetes Benchmark v1.5.1 control 5.1.3 (minimize wildcard use in Roles and ClusterRoles)." .
+<https://w3id.org/kcro#groundingNote> <http://www.w3.org/2000/01/rdf-schema#label> "grounding note"@en .
+<https://w3id.org/kcro#Container> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#WorkloadResource> .
+<https://w3id.org/kcro#DefaultServiceAccount> <https://w3id.org/kcro#datasetKey> "pod.serviceAccount=default" .
+<https://w3id.org/kcro#WildcardResources> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#describedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/kcro#AutomountTokenEnabled> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByOmission> .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#apiGroup> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/kcro#apiGroup> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#Vulnerability> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#SecurityDisposition> .
+<https://w3id.org/kcro#Repository> <http://www.w3.org/2000/01/rdf-schema#comment> "A source-code repository a manifest was read from: the provenance anchor for every instantiated object. A gufo:Kind supplying its own identity principle (host plus full name). Deliberately not a kcro:KubernetesObject, since a repository is not a cluster resource."@en .
+<https://w3id.org/kcro#Risk> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator mediating an asset-at-risk (a Kubernetes object bearing a vulnerability) and a threat agent (bearing a capability that can exploit it)."@en .
+<https://w3id.org/kcro#WildcardVerbs> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#CISBenchmark> .
+<https://w3id.org/kcro#ClusterAdminBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#VolumeMount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#SourceReference> <http://www.w3.org/2000/01/rdf-schema#label> "SourceReference"@en .
+<https://w3id.org/kcro#HelmChart> <http://www.w3.org/2004/02/skos/core#scopeNote> "source.toolkit.fluxcd.io/HelmChart. Keyed on (apiGroup, kind), since kots.io and helm.cattle.io also publish a HelmChart kind." .
+<https://w3id.org/kcro#Container> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ReplicaSet> <http://www.w3.org/2000/01/rdf-schema#label> "ReplicaSet"@en .
+<https://w3id.org/kcro#ImageTagMissing> <http://www.w3.org/2000/01/rdf-schema#label> "Image Tag Missing"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b19 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#DataResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b10 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Pod> .
+<https://w3id.org/kcro#ThreatEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#EventType> .
+<https://w3id.org/kcro#ArgoApplication> <http://www.w3.org/2000/01/rdf-schema#label> "ArgoApplication"@en .
+<https://w3id.org/kcro#RoleBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#examplePrivileged> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ConfigMap> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#DataResource> .
+<https://w3id.org/kcro#HostNetworkPod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#NetworkPolicy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ThreatIntelDescriptor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Risk> <http://www.w3.org/2000/01/rdf-schema#label> "Risk"@en .
+<https://w3id.org/kcro#WildcardResources> <https://w3id.org/kcro#groundingNote> "As above (RBAC); grounded in CIS Kubernetes Benchmark v1.5.1 control 5.1.3 (minimize wildcard use in Roles and ClusterRoles)." .
+<https://w3id.org/kcro#SchemaConformance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#LoadBalancerExposure> <http://www.w3.org/2000/01/rdf-schema#label> "LoadBalancer (internet-exposed)"@en .
+<https://w3id.org/kcro#RoleBinding> <http://www.w3.org/2000/01/rdf-schema#comment> "A namespaced relator mediating one or more subjects (e.g. ServiceAccount) and a Role/ClusterRole. Instances bear their own properties (roleRef, subjects) and can themselves be the bearer of a ClusterAdminBinding vulnerability."@en .
+<https://w3id.org/kcro#PodRunAsRoot> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#hasSecurityAspect> <http://www.w3.org/2000/01/rdf-schema#label> "has security aspect"@en .
+<https://w3id.org/kcro#KubernetesObject> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#PrivilegedContainer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#HostPIDPod> <http://www.w3.org/2000/01/rdf-schema#comment> "A pod that sets hostPID to true and so shares the host's process namespace."@en .
+<https://w3id.org/kcro#namespace> <http://www.w3.org/2000/01/rdf-schema#comment> "The Kubernetes namespace the object is declared in, as written in metadata.namespace, defaulting to 'default' where the manifest omits it. Scopes reference resolution: the mapper resolves inter-resource references within one (repository, namespace) pair. Domain is gufo:Endurant, not kcro:KubernetesObject: RoleBinding and ClusterRoleBinding are namespaced yet are modelled as kcro:KubernetesRelation (a gufo:Relator), and gUFO declares gufo:Aspect disjoint from gufo:Object, so the narrower domain would make every binding both an Object and an Aspect."@en .
+<https://w3id.org/kcro#examplePod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#GitRepository> <http://www.w3.org/2000/01/rdf-schema#label> "GitRepository"@en .
+<https://w3id.org/kcro#SecurityQuality> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#DaemonSet> <http://www.w3.org/2000/01/rdf-schema#label> "DaemonSet"@en .
+<https://w3id.org/kcro#ArgoApplicationSet> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#CustomResource> .
+<https://w3id.org/kcro#NetworkResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#examplePrivileged> <http://www.w3.org/2000/01/rdf-schema#label> "privileged=true on example container"@en .
+<https://w3id.org/kcro#AbsentIngressTLS> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#DataResource> <http://www.w3.org/2000/01/rdf-schema#label> "Data Resource"@en .
+<https://w3id.org/kcro#Rahman2024> <http://purl.org/dc/terms/bibliographicCitation> "Rahman, Shamim, Bose, Pandita (2024). Security Misconfigurations in Open Source Kubernetes Manifests: An Empirical Study. ACM TOSEM (pre-print). Defines 11 misconfiguration categories detected by SLI-KUBE."@en .
+<https://w3id.org/kcro#WorkloadManagement> <http://www.w3.org/2000/01/rdf-schema#label> "Workload Management"@en .
+<https://w3id.org/kcro#NetworkResource> <http://www.w3.org/2000/01/rdf-schema#label> "Network Resource"@en .
+<https://w3id.org/kcro#groundingNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/kcro#GitRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#SecurityDisposition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#LossEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "An impact on a security goal (confidentiality/integrity/availability) caused by a threat event."@en .
+<https://w3id.org/kcro#ThreatCapability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ClusterRoleBinding> <http://www.w3.org/2004/02/skos/core#scopeNote> "Aggregates ClusterRoleBinding->ClusterRole (roleRef), ClusterRoleBinding->ServiceAccount (subjects)." .
+<https://w3id.org/kcro#WildcardVerbs> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b20 .
+<https://w3id.org/kcro#ContainerRunAsRoot> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#ReplicaSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#exampleCapability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b8 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b3 .
+<https://w3id.org/kcro#ImageTagPolicy> <https://w3id.org/kcro#groundingNote> "Image immutability best practice (pin by digest). NOT enumerated in Rahman 2024's 11 categories; grounded in the Kubernetes Configuration Best Practices documentation and general CIS guidance. Verified 2026-06-10 against KGSecConfig (Haque 2022): the paper mines component-level secured-configuration knowledge from official documentation and does not enumerate this manifest-level pattern, so it is not cited." .
+<https://w3id.org/kcro#VolumeMount> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying a pod's mounting of a ConfigMap or Secret as a volume; encodes spec.volumes[].secret/.configMap. Mediates the pod and the referenced data resource."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b5 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Pod> .
+<https://w3id.org/kcro#exampleClusterAdminRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Role> <http://www.w3.org/2000/01/rdf-schema#label> "Role"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#ThreatAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#HelmChart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#LossEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Loss Event"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b4 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <https://w3id.org/kcro#datasetKey> "pod.securityContext.runAsNonRoot=false" .
+<https://w3id.org/kcro#exploits> <http://www.w3.org/2000/01/rdf-schema#label> "exploits"@en .
+<https://w3id.org/kcro#Vulnerability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ClusterRoleBinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <https://w3id.org/kcro#corpusCount> "103"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#ContainerImage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#exampleRisk> <http://www.w3.org/2000/01/rdf-schema#label> "host-takeover risk"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b5 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#Secret> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#examplePod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#Pod> .
+<https://w3id.org/kcro#DaemonSet> <http://www.w3.org/2000/01/rdf-schema#comment> "A workload kind that ensures a copy of a pod runs on every (or selected) node. Modelled as a workload-management resource kind."@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b17 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Service> .
+<https://w3id.org/kcro#ExternalNameExposure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#ServiceExposureLevel> .
+<https://w3id.org/kcro#PrivilegedContainer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#ImageTagMissing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Phase> .
+<https://w3id.org/kcro#ThreatEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Threat Event"@en .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b8 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Pod> .
+<https://w3id.org/kcro#exampleIdentity> <http://purl.org/nemo/gufo#mediates> <https://w3id.org/kcro#exampleSA> .
+<https://w3id.org/kcro#IngressBackend> <http://www.w3.org/2000/01/rdf-schema#label> "Ingress Backend"@en .
+<https://w3id.org/kcro#ServiceExposureLevel> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Aliforenko2025> .
+<https://w3id.org/kcro#HostPIDPod> <https://w3id.org/kcro#groundingNote> "Explicit in Rahman 2024 ('Activation of hostPID')." .
+<https://w3id.org/kcro#CISBenchmark> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#ClusterIPExposure> <http://www.w3.org/2004/02/skos/core#note> "Safe default — internal only. Recorded for completeness, not a misconfiguration." .
+<https://w3id.org/kcro#ImageTagLatest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Role> <http://www.w3.org/2000/01/rdf-schema#comment> "A namespace-scoped RBAC role: a named set of permission rules applying within a single namespace. Modelled as a permission resource kind."@en .
+<https://w3id.org/kcro#ArgoApplicationSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ServiceExposureLevel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ReplicaSet> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#WorkloadResource> .
+<https://w3id.org/kcro#ClusterIPExposure> <https://w3id.org/kcro#corpusCount> "12011"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#Container> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ServiceRouting> <http://www.w3.org/2004/02/skos/core#scopeNote> "Service -> Pod (selector)." .
+<https://w3id.org/kcro#WildcardResources> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b19 .
+<https://w3id.org/kcro#DaemonSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#LoadBalancerExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Phase> .
+<https://w3id.org/kcro#WildcardVerbs> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#HelmRepository> <http://www.w3.org/2000/01/rdf-schema#label> "HelmRepository"@en .
+<https://w3id.org/kcro#AutomountTokenEnabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b13 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#ClusterRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#InformationObject> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#HostPIDPod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#exampleCapability> <https://w3id.org/kcro#exploits> <https://w3id.org/kcro#examplePrivileged> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b11 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Pod> .
+<https://w3id.org/kcro> <http://purl.org/dc/terms/issued> "2026-06-10"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/kcro#exampleAdminVuln> <http://www.w3.org/2000/01/rdf-schema#label> "cluster-admin grant vulnerability on the binding"@en .
+<https://w3id.org/kcro#exampleIdentity> <http://www.w3.org/2000/01/rdf-schema#label> "pod -> serviceAccount assignment"@en .
+<https://w3id.org/kcro#exampleClusterAdminRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#ClusterRole> .
+<https://w3id.org/kcro#CustomResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#DefaultServiceAccount> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#CISBenchmark> .
+<https://w3id.org/kcro#manifestedThrough> <http://www.w3.org/2000/01/rdf-schema#label> "manifested through"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/kcro#WorkloadResource> .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <https://w3id.org/kcro#corpusCount> "493"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#ClusterIPExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#exampleCapability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/kcro#ThreatCapability> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:n6a188034dc7442a3bd4f0bbd40f776a4b26 .
+<https://w3id.org/kcro#CronJob> <http://www.w3.org/2000/01/rdf-schema#comment> "A workload kind that creates Jobs on a repeating schedule. Modelled as a workload-management resource kind."@en .
+<https://w3id.org/kcro#repoForks> <http://www.w3.org/2000/01/rdf-schema#label> "repository forks"@en .
+<https://w3id.org/kcro#IdentityResource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesObject> .
+<https://w3id.org/kcro#repoLanguage> <http://www.w3.org/2000/01/rdf-schema#label> "repository primary language"@en .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b11 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#WildcardAPIGroups> <https://w3id.org/kcro#datasetKey> "rbac.rule.apiGroups=wildcard" .
+<https://w3id.org/kcro#Job> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#WildcardVerbs> <https://w3id.org/kcro#groundingNote> "RBAC over-permission. NOT in Rahman 2024 (which omits RBAC). Grounded in CIS Kubernetes Benchmark v1.5.1 control 5.1.3 (minimize wildcard use in Roles and ClusterRoles) — a least-privilege violation. Verified 2026-06-10 against KGSecConfig (Haque 2022): the paper mines component-level secured-configuration knowledge from official documentation and does not enumerate this manifest-level pattern, so it is not cited." .
+<https://w3id.org/kcro#DefaultServiceAccount> <https://w3id.org/kcro#groundingNote> "No dedicated ServiceAccount declared. NOT in Rahman 2024. Grounded in CIS Kubernetes Benchmark v1.5.1 control 5.1.5 (default service accounts not actively used). Verified 2026-06-10 against KGSecConfig (Haque 2022): the paper mines component-level secured-configuration knowledge from official documentation and does not enumerate this manifest-level pattern, so it is not cited." .
+<https://w3id.org/kcro#Risk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#sourceCommit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/kcro#WildcardResources> <http://www.w3.org/2000/01/rdf-schema#comment> "A Role or ClusterRole with a rule whose resources contain the wildcard '*'."@en .
+<https://w3id.org/kcro#Ingress> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#WildcardVerbs> <http://www.w3.org/2000/01/rdf-schema#label> "Wildcard RBAC Verbs"@en .
+<https://w3id.org/kcro#IngressBackend> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b4 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/kcro#Container> .
+<https://w3id.org/kcro> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/kcro#" .
+<https://w3id.org/kcro#DataResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#NetworkPolicy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ContainerImage> <http://www.w3.org/2000/01/rdf-schema#label> "Container Image"@en .
+<https://w3id.org/kcro#WorkloadResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#ImageTagPolicy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ExternalNameExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Phase> .
+<https://w3id.org/kcro#DefaultServiceAccount> <http://www.w3.org/2000/01/rdf-schema#comment> "A pod that names no dedicated ServiceAccount and therefore runs under the namespace's default one. An omission: the vulnerability is the absence of the field."@en .
+<https://w3id.org/kcro#Service> <http://www.w3.org/2000/01/rdf-schema#comment> "A Kubernetes object that exposes a set of pods as a network service via a stable address and a label selector. Modelled as a network resource kind."@en .
+<https://w3id.org/kcro#ThreatEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#Event> .
+<https://w3id.org/kcro#WildcardAPIGroups> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#examplePrivileged> <http://purl.org/nemo/gufo#inheresIn> <https://w3id.org/kcro#exampleContainer> .
+<https://w3id.org/kcro#hasSecurityAspect> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.org/nemo/gufo#Endurant> .
+<https://w3id.org/kcro#repoForks> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/kcro#Repository> .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <http://www.w3.org/2000/01/rdf-schema#comment> "A pod whose securityContext does not set runAsNonRoot, so nothing prevents its containers from running as root. An omission: the vulnerability is the absence of the field."@en .
+<https://w3id.org/kcro#KubernetesObject> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <http://purl.org/dc/terms/source> <https://w3id.org/kcro#Rahman2024> .
+<https://w3id.org/kcro#ServiceAccount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#Vulnerability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <http://www.w3.org/2000/01/rdf-schema#comment> "A container whose securityContext sets allowPrivilegeEscalation to true, so a process can gain more privileges than its parent."@en .
+<https://w3id.org/kcro#repoStars> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/kcro#AbsentResourceLimit> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b2 .
+<https://w3id.org/kcro#Rahman2024> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ClusterRoleBinding> <http://www.w3.org/2000/01/rdf-schema#comment> "Cluster-scoped binding relator mediating subjects and a ClusterRole."@en .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <http://www.w3.org/2000/01/rdf-schema#comment> "A container whose securityContext adds Linux capabilities (capabilities.add is set) beyond the runtime default."@en .
+<https://w3id.org/kcro#NetworkPolicyScope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#SchemaConformance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#SecurityQuality> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#describedBy> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/kcro#InformationObject> .
+<https://w3id.org/kcro#NetworkResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#PodRunAsRoot> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b13 .
+<https://w3id.org/kcro#exploits> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/kcro#Vulnerability> .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <https://w3id.org/kcro#corpusCount> "18"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#ClusterIPExposure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#ServiceExposureLevel> .
+<https://w3id.org/kcro#IdentityAssignment> <http://www.w3.org/2004/02/skos/core#scopeNote> "Pod -> ServiceAccount (serviceAccountName). Security-critical: ties a workload to its cluster identity." .
+<https://w3id.org/kcro#RoleBinding> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <http://www.w3.org/2000/01/rdf-schema#label> "runAsNonRoot Explicitly False"@en .
+<https://w3id.org/kcro#CustomResourceDefinition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#resourceKind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#Pod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#exampleSA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#Container> <http://www.w3.org/2000/01/rdf-schema#label> "Container"@en .
+<https://w3id.org/kcro#ReplicaSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#WildcardVerbs> <https://w3id.org/kcro#corpusCount> "1684"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#repoLanguage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/kcro#cweId> <http://www.w3.org/2004/02/skos/core#editorialNote> "TODO: attach CWE identifiers to each vulnerability class (e.g. CWE-269 for privilege management, CWE-250 execution with unnecessary privileges, CWE-319 cleartext transmission for AbsentIngressTLS)." .
+<https://w3id.org/kcro#ImageReference> <http://www.w3.org/2004/02/skos/core#scopeNote> "Pod/Container -> ContainerImage (image). Bridge to the supply-chain layer." .
+<https://w3id.org/kcro#DefaultServiceAccount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#Risk> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#Relator> .
+<https://w3id.org/kcro#apiGroup> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.org/nemo/gufo#Endurant> .
+<https://w3id.org/kcro#ClusterAdminBinding> <https://w3id.org/kcro#corpusCount> "101"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#SecurityQuality> <http://www.w3.org/2000/01/rdf-schema#comment> "A value-bearing security-relevant aspect (it has a quality value), inhering in a Kubernetes object."@en .
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/kcro#ExtensionResource> <http://www.w3.org/2000/01/rdf-schema#label> "Extension Resource"@en .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <https://w3id.org/kcro#groundingNote> "Explicit in Rahman 2024 ('Escalated Privileges for Child Container Processes')." .
+<https://w3id.org/kcro#InformationObject> <http://www.w3.org/2000/01/rdf-schema#comment> "A descriptor: a piece of information that represents a world entity (e.g. a STIX Vulnerability SDO, a CVE record, a CWE entry). Distinct from the world entity it describes."@en .
+<https://w3id.org/kcro#AbsentIngressTLS> <http://www.w3.org/2000/01/rdf-schema#comment> "An Ingress that declares no spec.tls section, so the routes it exposes are served without TLS. An omission: the vulnerability is the absence of the field."@en .
+<https://w3id.org/kcro#WorkloadManagement> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying a controller's management of a pod template; encodes spec.template. Mediates the workload controller and the managed pod."@en .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <http://www.w3.org/2000/01/rdf-schema#label> "Privilege Escalation Allowed"@en .
+<https://w3id.org/kcro#ThreatEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ContainerRunAsRoot> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b7 .
+<https://w3id.org/kcro#ServiceRouting> <http://www.w3.org/2000/01/rdf-schema#label> "Service Routing"@en .
+<https://w3id.org/kcro#apiVersion> <http://www.w3.org/2000/01/rdf-schema#label> "apiVersion"@en .
+<https://w3id.org/kcro#PrivilegedContainer> <https://w3id.org/kcro#datasetKey> "container.securityContext.privileged=true" .
+<https://w3id.org/kcro#AbsentResourceLimit> <http://www.w3.org/2000/01/rdf-schema#label> "Absent Resource Limit"@en .
+<https://w3id.org/kcro#HelmRelease> <http://www.w3.org/2000/01/rdf-schema#comment> "A Flux HelmRelease: a declaration that a Helm chart should be installed and kept reconciled, naming both the chart and the source it is pulled from."@en .
+<https://w3id.org/kcro#SecurityQuality> <http://www.w3.org/2000/01/rdf-schema#label> "Security Quality"@en .
+<https://w3id.org/kcro#ExtensionResource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesObject> .
+<https://w3id.org/kcro#LossEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#EventType> .
+<https://w3id.org/kcro#EnvReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#OCIRepository> <http://www.w3.org/2000/01/rdf-schema#label> "OCIRepository"@en .
+<https://w3id.org/kcro> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<https://w3id.org/kcro#ContainerImage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#AddedLinuxCapabilities> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#datasetKey> <http://www.w3.org/2000/01/rdf-schema#label> "dataset key"@en .
+<https://w3id.org/kcro#EnvReference> <http://www.w3.org/2000/01/rdf-schema#comment> "A relator reifying a pod's consumption of a ConfigMap or Secret as environment variables; encodes containers[].envFrom[].configMapRef / .secretRef. Mediates the pod and the referenced data resource."@en .
+<https://w3id.org/kcro#exampleAdminVuln> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#IdentityResource> <http://www.w3.org/2000/01/rdf-schema#label> "Identity Resource"@en .
+<https://w3id.org/kcro#ServiceExposureLevel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b17 .
+<https://w3id.org/kcro#Risk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro> <http://purl.org/dc/terms/creator> <https://orcid.org/0009-0000-0969-772X> .
+<https://w3id.org/kcro#Pod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#WorkloadResource> .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ContainerRunAsRoot> <http://www.w3.org/2000/01/rdf-schema#comment> "A container whose securityContext sets runAsUser to 0, i.e. explicitly runs as root."@en .
+<https://w3id.org/kcro#Vulnerability> <http://www.w3.org/2000/01/rdf-schema#label> "Vulnerability"@en .
+<https://w3id.org/kcro#ClusterRoleBinding> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/kcro#hasSecurityAspect> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/kcro#WildcardResources> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#VulnerabilityByOmission> <http://www.w3.org/2000/01/rdf-schema#label> "Vulnerability by Omission"@en .
+<https://w3id.org/kcro#HostIPCPod> <https://w3id.org/kcro#corpusCount> "8"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#HelmChart> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#CustomResource> .
+<https://w3id.org/kcro#AutomountTokenEnabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#AbsentResourceLimit> <https://w3id.org/kcro#datasetKey> "container.resources.limits=missing" .
+<https://w3id.org/kcro#resourceKind> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/kcro#KubernetesObject> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#Object> .
+<https://w3id.org/kcro#Container> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#AbsentResourceLimit> <https://w3id.org/kcro#groundingNote> "Explicit in Rahman 2024 ('Absent Resource Limit'). Highest-prevalence omission in the corpus." .
+<https://w3id.org/kcro#Secret> <http://www.w3.org/2000/01/rdf-schema#label> "Secret"@en .
+<https://w3id.org/kcro#SchemaConformance> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#KubernetesRelation> .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b16 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.org/nemo/gufo#inheresIn> .
+<https://w3id.org/kcro#SecurityDisposition> <http://www.w3.org/2000/01/rdf-schema#label> "Security Disposition"@en .
+<https://w3id.org/kcro#ServiceAccount> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#IdentityResource> .
+<https://w3id.org/kcro#sourceCommit> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/kcro#WildcardAPIGroups> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#SecurityDisposition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/nemo/gufo#IntrinsicMode> .
+<https://w3id.org/kcro#LoadBalancerExposure> <https://w3id.org/kcro#datasetKey> "service.type=LoadBalancer" .
+<https://w3id.org/kcro#SecurityQuality> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ImageTagLatest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Phase> .
+<https://w3id.org/kcro#AbsentRunAsNonRoot> <https://w3id.org/kcro#datasetKey> "pod.securityContext.runAsNonRoot=missing" .
+<https://w3id.org/kcro#VulnerabilityByCommission> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/kcro#VulnerabilityByOmission> .
+<https://w3id.org/kcro#manifestedThrough> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/nemo/gufo#manifestedIn> .
+<https://w3id.org/kcro#exploits> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/kcro#ThreatCapability> .
+<https://w3id.org/kcro#exampleBinding> <http://purl.org/nemo/gufo#mediates> <https://w3id.org/kcro#exampleClusterAdminRole> .
+<https://w3id.org/kcro#exampleContainer> <http://www.w3.org/2000/01/rdf-schema#label> "example app container"@en .
+<https://w3id.org/kcro#Pod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#SecurityDisposition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#namespace> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.org/nemo/gufo#Endurant> .
+<https://w3id.org/kcro#Secret> <http://www.w3.org/2000/01/rdf-schema#comment> "A Kubernetes object holding confidential data such as credentials or tokens, consumed by pods as environment variables or mounted files. Modelled as a data resource kind."@en .
+<https://w3id.org/kcro#ServiceRouting> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ThreatIntelDescriptor> <http://www.w3.org/2000/01/rdf-schema#label> "Threat-Intelligence Descriptor"@en .
+<https://w3id.org/kcro#IngressBackend> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://github.com/endaibos/KCRO> .
+<https://w3id.org/kcro#HostIPCPod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#PermissionResource> <http://www.w3.org/2000/01/rdf-schema#label> "Permission Resource"@en .
+<https://w3id.org/kcro#Ingress> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#NetworkResource> .
+<https://w3id.org/kcro#repoForks> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/kcro#StatefulSet> <http://www.w3.org/2000/01/rdf-schema#comment> "A workload kind that manages stateful pods with stable identities and persistent storage. Modelled as a workload-management resource kind."@en .
+<https://w3id.org/kcro#NetworkPolicy> <http://www.w3.org/2000/01/rdf-schema#comment> "Its ABSENCE (a flat allow-all network) is the security-relevant condition (Aliforenko 2025)."@en .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#label> "was derived from"@en .
+<https://w3id.org/kcro#WorkloadResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#Ingress> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#ConfigMap> <http://www.w3.org/2000/01/rdf-schema#comment> "A Kubernetes object holding non-confidential configuration data as key-value pairs, consumed by pods as environment variables or mounted files. Modelled as a data resource kind."@en .
+<https://w3id.org/kcro#NetworkPolicy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#NetworkResource> .
+<https://w3id.org/kcro#PrivilegeEscalationAllowed> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#VulnerabilityByCommission> .
+<https://w3id.org/kcro#repoStars> <http://www.w3.org/2000/01/rdf-schema#label> "repository stars"@en .
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/kcro#ConfigMap> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ClusterAdminBinding> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:n6a188034dc7442a3bd4f0bbd40f776a4b6 .
+<https://w3id.org/kcro#ImageTagPolicy> <http://www.w3.org/2000/01/rdf-schema#label> "Image Tag Policy"@en .
+<https://w3id.org/kcro#ClusterIPExposure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Phase> .
+<https://w3id.org/kcro#ImageTagPolicy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Kind> .
+<https://w3id.org/kcro#PermissionResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/nemo/gufo#Category> .
+<https://w3id.org/kcro#VulnerabilityByOmission> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#Vulnerability> .
+<https://w3id.org/kcro> <http://www.w3.org/2000/01/rdf-schema#comment> "A security-focused domain ontology for Kubernetes, grounded in the\ngUFO lightweight implementation of the Unified Foundational Ontology. The three\nstructural metrics extracted from the KubeObjects corpus map onto the three gUFO\nendurant categories: resource kinds -> substantials (gufo:Object), security fields\n-> intrinsic aspects (gufo:Quality / gufo:IntrinsicMode), inter-resource relationships\n-> relators (gufo:Relator). The risk layer follows the COVER pattern of treating a\nvulnerability as a special disposition."@en .
+<https://w3id.org/kcro#repoLanguage> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/kcro#Role> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#datasetKey> <http://www.w3.org/2000/01/rdf-schema#comment> "The exact field label produced by survey.py --security in security_analysis.json."@en .
+<https://w3id.org/kcro#AutomountTokenEnabled> <https://w3id.org/kcro#groundingNote> "Insecure default (token mounted unless explicitly disabled). NOT in Rahman 2024. Grounded in CIS Kubernetes Benchmark v1.5.1 control 5.1.6 (Service Account Tokens only mounted where necessary); the CIS remediation for 5.1.5 likewise prescribes automountServiceAccountToken: false. Verified 2026-06-10 against KGSecConfig (Haque 2022): the paper mines component-level secured-configuration knowledge from official documentation and does not enumerate this manifest-level pattern, so it is not cited." .
+<https://w3id.org/kcro#ImageReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#IngressBackend> <http://www.w3.org/2004/02/skos/core#scopeNote> "Ingress -> Service (backend)." .
+<https://w3id.org/kcro#EnvReference> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/kcro#ImageTagLatest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/kcro#ImageTagPolicy> .
+<https://w3id.org/kcro#RunAsNonRootDisabled> <https://w3id.org/kcro#groundingNote> "Explicit disabling of a protective setting; securityContext family." .
+_:n6a188034dc7442a3bd4f0bbd40f776a4b23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/kcro#ExtensionResource> .
+<https://w3id.org/kcro#ArgoApplication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/kcro#ImageTagMissing> <http://www.w3.org/2004/02/skos/core#note> "Modeled as a quality phase, not a Vulnerability: like ServiceExposureLevel, it is risk-contributing (provenance/reproducibility) rather than directly exploitable." .
