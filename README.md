@@ -23,7 +23,7 @@ the corpus into machine-reasonable facts. **This repository is that layer.**
 | 0.4.0 | branch `v0.4.0-provenance` | Experimental. Adds instance-level provenance (source repository, namespace) and the graph explorer. Superseded by 0.5.0, which contains it. |
 | **0.5.0** | branch `main`, tag [`v0.5.0`](https://github.com/endaibos/KCRO/releases/tag/v0.5.0), DOI [10.5281/zenodo.24981012](https://doi.org/10.5281/zenodo.24981012) | Extends the ontology to Kubernetes custom resources (87 classes) and evaluates it on four corpora. The current release. |
 
-- Persistent ontology IRI: <https://w3id.org/kcro>. It redirects to the repository; content negotiation is not yet in place.
+- Persistent ontology IRI: <https://w3id.org/kcro>. With content negotiation it returns the [documentation](https://endaibos.github.io/KCRO/) to a browser and Turtle, RDF/XML, JSON-LD or N-Triples to a client; `https://w3id.org/kcro/0.5.0` returns that release.
 - Code and artefacts: <https://github.com/endaibos/KCRO>
 - Built on KubeObjects: <https://github.com/TheGrella/KubeObjects>
 - Licence: CC BY 4.0 for the ontology and graphs, MIT for the code; see [`LICENSE.md`](LICENSE.md)

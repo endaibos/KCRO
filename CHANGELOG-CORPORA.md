@@ -346,13 +346,12 @@ exactly only from tag `v0.3.0`.
 
 ## 7b. Known gaps
 
-- **Released as 0.5.0 on 2026-12-08** (tag `v0.5.0`). The w3id redirects to the
-  repository without content negotiation.
+- **Released as 0.5.0 on 2026-12-08** (tag `v0.5.0`). Since 2026-12-09 the w3id redirects with
+  content negotiation to the documentation and serialisations in `docs/` (GitHub Pages).
 - **No single-ABox consistency result** for KubeObjects or stack (per-part only).
 - **CQ9 is a lower bound**, and KubeObjects is deduplicated within repositories, not
   across them. Both are properties of the corpus and are left as stated limitations.
-- **No alignment axioms** to UCO, STIX or CWE, no public SPARQL endpoint, no content
-  negotiation at the w3id, and the Zenodo DOI of the `v0.5.0` release is 10.5281/zenodo.24981012.
+- **No alignment axioms** to UCO, STIX or CWE, no public SPARQL endpoint, and the Zenodo DOI of the `v0.5.0` release is 10.5281/zenodo.24981012.
 - **GitOps corpus selection.** All 57 repositories were admitted by GitHub topic; the
   rule's second arm (contains a Flux or Argo resource) never admitted one by itself.
 - **Vulnerability classes are unchanged.** Custom resources are typed and linked, but

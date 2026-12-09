@@ -18,6 +18,7 @@ questions on the four corpora. Every figure in it comes from one of the files be
 | `sparql-<corpus>-v050.json` | `src/sparql_cqs.py` | The 14 questions as SPARQL on Oxigraph: answers, load time and query times, and a comparison with `cqs-<corpus>-v050.json`. |
 | `crosscheck-<corpus>-v050.json` | `src/crosscheck_cqs.py` | CQ1 to CQ8 recomputed from the raw manifests without the mapper, next to the graph's answers. |
 | `precision/relators-<corpus>.md`, `.json` | `src/sample_relators.py` | Random samples of relators, each with the two manifests it links, for judging by hand. |
+| `foops-v050.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-09 | FAIR assessment of the published ontology: overall score 0.8125 and every check. |
 | `rebuild-v050-status.txt` | `src/rebuild_v050.sh` | One line per step of the last full rebuild, with its outcome and duration. |
 | `census-stack-v050.json` | `src/build_abox_partitioned.py` | Individuals per class in the Stack graph. |
 
