@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>KCRO: Kubernetes Cybersecurity Research Ontology</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/kcro#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/kcro#","name":"KCRO: Kubernetes Cybersecurity Research Ontology", "headline":"KCRO is an OWL 2 DL ontology of Kubernetes configuration security, grounded in the gUFO foundational ontology. It types Kubernetes resources, models security findings as aspects that inhere in their bearer (so that a missing field is a fact in the graph), and models resolved references between resources as relators. A deterministic pipeline maps manifests into knowledge graphs; see the repository.", "datePublished":"2026-06-10", "dateModified":"2026-12-08", "version":"0.5.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Andrei Cristian Dorneanu","url":"https://orcid.org/0009-0000-0969-772X"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
+    <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>KCRO: Kubernetes Cybersecurity Research Ontology</h1>
+<h2>Release: 2026-12-08</h2>
+
+
+<dl>
+<dt>Modified on: 2026-12-08</dt>
+<dt>This version:</dt>
+<dd><a href="https://w3id.org/kcro/0.5.0">https://w3id.org/kcro/0.5.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="https://w3id.org/kcro">https://w3id.org/kcro</a></dd>
+<dt>Revision:</dt>
+<dd>0.5.0</dd>
+<dt>Issued on:</dt>
+<dd>2026-06-10</dd>
+<dt>Authors:</dt>
+<dd><a href="https://orcid.org/0009-0000-0969-772X">Andrei Cristian Dorneanu</a>, <a href="https://www.utwente.nl">University of Twente</a></dd>
+
+<dt>Publisher:</dt>
+<dd><a href="https://www.utwente.nl">University of Twente</a></dd>
+<dt>Imported Ontologies:</dt>
+<dd><a href="http://purl.org/nemo/gufo#">gUFO</a></dd>
+
+<dt>Source:</dt>
+<dd><a href="https://github.com/endaibos/KCRO">https://github.com/endaibos/KCRO</a></dd>
+
+<dt>See also:</dt>
+<dd><a href="https://github.com/endaibos/KCRO">https://github.com/endaibos/KCRO</a></dd>
+
+<dt>Download serialization:</dt><dd><span><a href="kcro.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="kcro.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="kcro.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="kcro.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-CC%20BY%204.0-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="license" target="_blank">
+<img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by.png" style="border-width:0" alt="License" />
+</a>
+<br/></dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Dorneanu, A. C. (2026). KCRO: Kubernetes Cybersecurity Research Ontology (version 0.5.0). Zenodo. https://doi.org/10.5281/zenodo.24981012</dd>
+<dt>DOI:</dt>
+<dd><a href="http://dx.doi.org/10.5281/zenodo.24981012"><img src ="https://img.shields.io/badge/DOI-10.5281/zenodo.24981012-blue.svg" alt="10.5281/zenodo.24981012" /></a></dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Released</span>
+</div>
+</div>     <div id="abstract"><h2>Abstract</h2><span class="markdown">
+KCRO is an OWL 2 DL ontology of Kubernetes configuration security, grounded in the gUFO foundational ontology. It types Kubernetes resources, models security findings as aspects that inhere in their bearer (so that a missing field is a fact in the graph), and models resolved references between resources as relators. A deterministic pipeline maps manifests into knowledge graphs; see the repository.</span>
+</div>
+<div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">KCRO: Kubernetes Cybersecurity Research Ontology: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#AbsentIngressTLS" title="https://w3id.org/kcro#AbsentIngressTLS">
+         <span>Absent Ingress TLS</span>
+      </a>
+   </li>
+   <li>
+      <a href="#AbsentResourceLimit" title="https://w3id.org/kcro#AbsentResourceLimit">
+         <span>Absent Resource Limit</span>
+      </a>
+   </li>
+   <li>
+      <a href="#AbsentRunAsNonRoot" title="https://w3id.org/kcro#AbsentRunAsNonRoot">
+         <span>Absent runAsNonRoot</span>
+      </a>
+   </li>
+   <li>
+      <a href="#AddedLinuxCapabilities" title="https://w3id.org/kcro#AddedLinuxCapabilities">
+         <span>Added Linux Capabilities</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ArgoApplication" title="https://w3id.org/kcro#ArgoApplication">
+         <span>ArgoApplication</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ArgoApplicationSet" title="https://w3id.org/kcro#ArgoApplicationSet">
+         <span>ArgoApplicationSet</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ClusterAdminBinding" title="https://w3id.org/kcro#ClusterAdminBinding">
+         <span>cluster-admin Binding</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ClusterIPExposure" title="https://w3id.org/kcro#ClusterIPExposure">
+         <span>ClusterIP (internal only)</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ClusterRole" title="https://w3id.org/kcro#ClusterRole">
+         <span>ClusterRole</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ClusterRoleBinding" title="https://w3id.org/kcro#ClusterRoleBinding">
+         <span>ClusterRoleBinding</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ConfigMap" title="https://w3id.org/kcro#ConfigMap">
+         <span>ConfigMap</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Container" title="https://w3id.org/kcro#Container">
+         <span>Container</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ContainerImage" title="https://w3id.org/kcro#ContainerImage">
+         <span>Container Image</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ContainerRunAsRoot" title="https://w3id.org/kcro#ContainerRunAsRoot">
+         <span>Container Runs As Root</span>
+      </a>
+   </li>
+   <li>
+      <a href="#CronJob" title="https://w3id.org/kcro#CronJob">
+         <span>CronJob</span>
+      </a>
+   </li>
+   <li>
+      <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">
+         <span>CustomResource</span>
+      </a>
+   </li>
+   <li>
+      <a href="#CustomResourceDefinition" title="https://w3id.org/kcro#CustomResourceDefinition">
+         <span>CustomResourceDefinition</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DaemonSet" title="https://w3id.org/kcro#DaemonSet">
+         <span>DaemonSet</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataResource" title="https://w3id.org/kcro#DataResource">
+         <span>Data Resource</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DefaultServiceAccount" title="https://w3id.org/kcro#DefaultServiceAccount">
+         <span>Default ServiceAccount Used</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Deployment" title="https://w3id.org/kcro#Deployment">
+         <span>Deployment</span>
+      </a>
+   </li>
+   <li>
+      <a href="#EnvReference" title="https://w3id.org/kcro#EnvReference">
+         <span>Environment Reference</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ExtensionResource" title="https://w3id.org/kcro#ExtensionResource">
+         <span>Extension Resource</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ExternalNameExposure" title="https://w3id.org/kcro#ExternalNameExposure">
+         <span>ExternalName (external alias)</span>
+      </a>
+   </li>
+   <li>
+      <a href="#FluxKustomization" title="https://w3id.org/kcro#FluxKustomization">
+         <span>FluxKustomization</span>
+      </a>
+   </li>
+   <li>
+      <a href="#GitRepository" title="https://w3id.org/kcro#GitRepository">
+         <span>GitRepository</span>
+      </a>
+   </li>
+   <li>
+      <a href="#HelmChart" title="https://w3id.org/kcro#HelmChart">
+         <span>HelmChart</span>
+      </a>
+   </li>
+   <li>
+      <a href="#HelmRelease" title="https://w3id.org/kcro#HelmRelease">
+         <span>HelmRelease</span>
+      </a>
+   </li>
+   <li>
+      <a href="#HelmRepository" title="https://w3id.org/kcro#HelmRepository">
+         <span>HelmRepository</span>
+      </a>
+   </li>
+   <li>
+      <a href="#HostIPCPod" title="https://w3id.org/kcro#HostIPCPod">
+         <span>Host IPC Pod</span>
+      </a>
+   </li>
+   <li>
+      <a href="#HostNetworkPod" title="https://w3id.org/kcro#HostNetworkPod">
+         <span>Host Network Pod</span>
+      </a>
+   </li>
+   <li>
+      <a href="#HostPIDPod" title="https://w3id.org/kcro#HostPIDPod">
+         <span>Host PID Pod</span>
+      </a>
+   </li>
+   <li>
+      <a href="#IdentityAssignment" title="https://w3id.org/kcro#IdentityAssignment">
+         <span>Identity Assignment</span>
+      </a>
+   </li>
+   <li>
+      <a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource">
+         <span>Identity Resource</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ImageReference" title="https://w3id.org/kcro#ImageReference">
+         <span>Image Reference</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ImageTagLatest" title="https://w3id.org/kcro#ImageTagLatest">
+         <span>Image Tag = latest</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ImageTagMissing" title="https://w3id.org/kcro#ImageTagMissing">
+         <span>Image Tag Missing</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ImageTagPolicy" title="https://w3id.org/kcro#ImageTagPolicy">
+         <span>Image Tag Policy</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InformationObject" title="https://w3id.org/kcro#InformationObject">
+         <span>Information Object</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Ingress" title="https://w3id.org/kcro#Ingress">
+         <span>Ingress</span>
+      </a>
+   </li>
+   <li>
+      <a href="#IngressBackend" title="https://w3id.org/kcro#IngressBackend">
+         <span>Ingress Backend</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Job" title="https://w3id.org/kcro#Job">
+         <span>Job</span>
+      </a>
+   </li>
+   <li>
+      <a href="#KubernetesObject" title="https://w3id.org/kcro#KubernetesObject">
+         <span>Kubernetes Object</span>
+      </a>
+   </li>
+   <li>
+      <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">
+         <span>Kubernetes Relation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#LoadBalancerExposure" title="https://w3id.org/kcro#LoadBalancerExposure">
+         <span>LoadBalancer (internet-exposed)</span>
+      </a>
+   </li>
+   <li>
+      <a href="#LossEvent" title="https://w3id.org/kcro#LossEvent">
+         <span>Loss Event</span>
+      </a>
+   </li>
+   <li>
+      <a href="#NetworkPolicyScope" title="https://w3id.org/kcro#NetworkPolicyScope">
+         <span>Network Policy Scope</span>
+      </a>
+   </li>
+   <li>
+      <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">
+         <span>Network Resource</span>
+      </a>
+   </li>
+   <li>
+      <a href="#NetworkPolicy" title="https://w3id.org/kcro#NetworkPolicy">
+         <span>NetworkPolicy</span>
+      </a>
+   </li>
+   <li>
+      <a href="#NodePortExposure" title="https://w3id.org/kcro#NodePortExposure">
+         <span>NodePort (node-exposed)</span>
+      </a>
+   </li>
+   <li>
+      <a href="#OCIRepository" title="https://w3id.org/kcro#OCIRepository">
+         <span>OCIRepository</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource">
+         <span>Permission Resource</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Pod" title="https://w3id.org/kcro#Pod">
+         <span>Pod</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PodRunAsRoot" title="https://w3id.org/kcro#PodRunAsRoot">
+         <span>Pod Runs As Root</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PrivilegeEscalationAllowed" title="https://w3id.org/kcro#PrivilegeEscalationAllowed">
+         <span>Privilege Escalation Allowed</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PrivilegedContainer" title="https://w3id.org/kcro#PrivilegedContainer">
+         <span>Privileged Container</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ReplicaSet" title="https://w3id.org/kcro#ReplicaSet">
+         <span>ReplicaSet</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Repository" title="https://w3id.org/kcro#Repository">
+         <span>Repository</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Risk" title="https://w3id.org/kcro#Risk">
+         <span>Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Role" title="https://w3id.org/kcro#Role">
+         <span>Role</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RoleBinding" title="https://w3id.org/kcro#RoleBinding">
+         <span>RoleBinding</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RunAsNonRootDisabled" title="https://w3id.org/kcro#RunAsNonRootDisabled">
+         <span>runAsNonRoot Explicitly False</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SchemaConformance" title="https://w3id.org/kcro#SchemaConformance">
+         <span>SchemaConformance</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Secret" title="https://w3id.org/kcro#Secret">
+         <span>Secret</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SecurityDisposition" title="https://w3id.org/kcro#SecurityDisposition">
+         <span>Security Disposition</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SecurityQuality" title="https://w3id.org/kcro#SecurityQuality">
+         <span>Security Quality</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Service" title="https://w3id.org/kcro#Service">
+         <span>Service</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ServiceExposureLevel" title="https://w3id.org/kcro#ServiceExposureLevel">
+         <span>Service Exposure Level</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ServiceRouting" title="https://w3id.org/kcro#ServiceRouting">
+         <span>Service Routing</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ServiceAccount" title="https://w3id.org/kcro#ServiceAccount">
+         <span>ServiceAccount</span>
+      </a>
+   </li>
+   <li>
+      <a href="#AutomountTokenEnabled" title="https://w3id.org/kcro#AutomountTokenEnabled">
+         <span>ServiceAccount Token Automount Not Disabled</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SourceReference" title="https://w3id.org/kcro#SourceReference">
+         <span>SourceReference</span>
+      </a>
+   </li>
+   <li>
+      <a href="#StatefulSet" title="https://w3id.org/kcro#StatefulSet">
+         <span>StatefulSet</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ThreatAgent" title="https://w3id.org/kcro#ThreatAgent">
+         <span>Threat Agent</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ThreatCapability" title="https://w3id.org/kcro#ThreatCapability">
+         <span>Threat Capability</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ThreatEvent" title="https://w3id.org/kcro#ThreatEvent">
+         <span>Threat Event</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ThreatIntelDescriptor" title="https://w3id.org/kcro#ThreatIntelDescriptor">
+         <span>Threat-Intelligence Descriptor</span>
+      </a>
+   </li>
+   <li>
+      <a href="#UnmodelledCustomResource" title="https://w3id.org/kcro#UnmodelledCustomResource">
+         <span>UnmodelledCustomResource</span>
+      </a>
+   </li>
+   <li>
+      <a href="#VolumeMount" title="https://w3id.org/kcro#VolumeMount">
+         <span>Volume Mount</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Vulnerability" title="https://w3id.org/kcro#Vulnerability">
+         <span>Vulnerability</span>
+      </a>
+   </li>
+   <li>
+      <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">
+         <span>Vulnerability by Commission</span>
+      </a>
+   </li>
+   <li>
+      <a href="#VulnerabilityByOmission" title="https://w3id.org/kcro#VulnerabilityByOmission">
+         <span>Vulnerability by Omission</span>
+      </a>
+   </li>
+   <li>
+      <a href="#WildcardAPIGroups" title="https://w3id.org/kcro#WildcardAPIGroups">
+         <span>Wildcard RBAC API Groups</span>
+      </a>
+   </li>
+   <li>
+      <a href="#WildcardResources" title="https://w3id.org/kcro#WildcardResources">
+         <span>Wildcard RBAC Resources</span>
+      </a>
+   </li>
+   <li>
+      <a href="#WildcardVerbs" title="https://w3id.org/kcro#WildcardVerbs">
+         <span>Wildcard RBAC Verbs</span>
+      </a>
+   </li>
+   <li>
+      <a href="#WorkloadManagement" title="https://w3id.org/kcro#WorkloadManagement">
+         <span>Workload Management</span>
+      </a>
+   </li>
+   <li>
+      <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">
+         <span>Workload Resource</span>
+      </a>
+   </li>
+</ul>
+<h4>Object Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#causesLoss" title="https://w3id.org/kcro#causesLoss">causes loss</a>
+   </li>
+   <li>
+      <a href="#describedBy" title="https://w3id.org/kcro#describedBy">described by</a>
+   </li>
+   <li>
+      <a href="#exploits" title="https://w3id.org/kcro#exploits">exploits</a>
+   </li>
+   <li>
+      <a href="#hasSecurityAspect" title="https://w3id.org/kcro#hasSecurityAspect">has security aspect</a>
+   </li>
+   <li>
+      <a href="#manifestedThrough" title="https://w3id.org/kcro#manifestedThrough">manifested through</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/prov#wasDerivedFrom" title="http://www.w3.org/ns/prov#wasDerivedFrom">was derived from</a>
+   </li>
+</ul>
+<h4>Data Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#apiGroup" title="https://w3id.org/kcro#apiGroup">API group</a>
+   </li>
+   <li>
+      <a href="#apiVersion" title="https://w3id.org/kcro#apiVersion">apiVersion</a>
+   </li>
+   <li>
+      <a href="#cweId" title="https://w3id.org/kcro#cweId">CWE id</a>
+   </li>
+   <li>
+      <a href="#namespace" title="https://w3id.org/kcro#namespace">namespace</a>
+   </li>
+   <li>
+      <a href="#repoForks" title="https://w3id.org/kcro#repoForks">repository forks</a>
+   </li>
+   <li>
+      <a href="#repoLanguage" title="https://w3id.org/kcro#repoLanguage">repository primary language</a>
+   </li>
+   <li>
+      <a href="#repoStars" title="https://w3id.org/kcro#repoStars">repository stars</a>
+   </li>
+   <li>
+      <a href="#resourceKind" title="https://w3id.org/kcro#resourceKind">resource kind</a>
+   </li>
+   <li>
+      <a href="#sourceCommit" title="https://w3id.org/kcro#sourceCommit">source commit</a>
+   </li>
+   <li>
+      <a href="#sourcePath" title="https://w3id.org/kcro#sourcePath">source path</a>
+   </li>
+</ul>
+<h4>Annotation Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#corpusCount" title="https://w3id.org/kcro#corpusCount">corpus count</a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/creator" title="http://purl.org/dc/terms/creator">
+         <span>creator</span>
+      </a>
+   </li>
+   <li>
+      <a href="#datasetKey" title="https://w3id.org/kcro#datasetKey">dataset key</a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description">
+         <span>description</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#editorialNote" title="http://www.w3.org/2004/02/skos/core#editorialNote">
+         <span>editorial Note</span>
+      </a>
+   </li>
+   <li>
+      <a href="#groundingNote" title="https://w3id.org/kcro#groundingNote">grounding note</a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/identifier" title="http://purl.org/dc/terms/identifier">
+         <span>identifier</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/issued" title="http://purl.org/dc/terms/issued">
+         <span>issued</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#note" title="http://www.w3.org/2004/02/skos/core#note">
+         <span>note</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/vocab/vann/preferredNamespacePrefix"
+         title="http://purl.org/vocab/vann/preferredNamespacePrefix">
+         <span>preferred Namespace Prefix</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/vocab/vann/preferredNamespaceUri" title="http://purl.org/vocab/vann/preferredNamespaceUri">
+         <span>preferred Namespace Uri</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/publisher" title="http://purl.org/dc/terms/publisher">
+         <span>publisher</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2004/02/skos/core#scopeNote" title="http://www.w3.org/2004/02/skos/core#scopeNote">
+         <span>scope Note</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/source" title="http://purl.org/dc/terms/source">
+         <span>source</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/title" title="http://purl.org/dc/terms/title">
+         <span>title</span>
+      </a>
+   </li>
+</ul>
+<iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">KCRO: Kubernetes Cybersecurity Research Ontology: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 20 inter-resource relationship types reified as relators, with a COVER-style risk layer.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for KCRO: Kubernetes Cybersecurity Research Ontology classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by KCRO: Kubernetes Cybersecurity Research Ontology.
+<div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#AbsentIngressTLS" title="https://w3id.org/kcro#AbsentIngressTLS"> <span>Absent Ingress TLS</span> </a></li>
+  <li><a href="#AbsentResourceLimit" title="https://w3id.org/kcro#AbsentResourceLimit"> <span>Absent Resource Limit</span> </a></li>
+  <li><a href="#AbsentRunAsNonRoot" title="https://w3id.org/kcro#AbsentRunAsNonRoot"> <span>Absent runAsNonRoot</span> </a></li>
+  <li><a href="#AddedLinuxCapabilities" title="https://w3id.org/kcro#AddedLinuxCapabilities"> <span>Added Linux Capabilities</span> </a></li>
+  <li><a href="#ArgoApplication" title="https://w3id.org/kcro#ArgoApplication"> <span>ArgoApplication</span> </a></li>
+  <li><a href="#ArgoApplicationSet" title="https://w3id.org/kcro#ArgoApplicationSet"> <span>ArgoApplicationSet</span> </a></li>
+  <li><a href="#ClusterAdminBinding" title="https://w3id.org/kcro#ClusterAdminBinding"> <span>cluster-admin Binding</span> </a></li>
+  <li><a href="#ClusterIPExposure" title="https://w3id.org/kcro#ClusterIPExposure"> <span>ClusterIP (internal only)</span> </a></li>
+  <li><a href="#ClusterRole" title="https://w3id.org/kcro#ClusterRole"> <span>ClusterRole</span> </a></li>
+  <li><a href="#ClusterRoleBinding" title="https://w3id.org/kcro#ClusterRoleBinding"> <span>ClusterRoleBinding</span> </a></li>
+  <li><a href="#ConfigMap" title="https://w3id.org/kcro#ConfigMap"> <span>ConfigMap</span> </a></li>
+  <li><a href="#Container" title="https://w3id.org/kcro#Container"> <span>Container</span> </a></li>
+  <li><a href="#ContainerImage" title="https://w3id.org/kcro#ContainerImage"> <span>Container Image</span> </a></li>
+  <li><a href="#ContainerRunAsRoot" title="https://w3id.org/kcro#ContainerRunAsRoot"> <span>Container Runs As Root</span> </a></li>
+  <li><a href="#CronJob" title="https://w3id.org/kcro#CronJob"> <span>CronJob</span> </a></li>
+  <li><a href="#CustomResource" title="https://w3id.org/kcro#CustomResource"> <span>CustomResource</span> </a></li>
+  <li><a href="#CustomResourceDefinition" title="https://w3id.org/kcro#CustomResourceDefinition"> <span>CustomResourceDefinition</span> </a></li>
+  <li><a href="#DaemonSet" title="https://w3id.org/kcro#DaemonSet"> <span>DaemonSet</span> </a></li>
+  <li><a href="#DataResource" title="https://w3id.org/kcro#DataResource"> <span>Data Resource</span> </a></li>
+  <li><a href="#DefaultServiceAccount" title="https://w3id.org/kcro#DefaultServiceAccount"> <span>Default ServiceAccount Used</span> </a></li>
+  <li><a href="#Deployment" title="https://w3id.org/kcro#Deployment"> <span>Deployment</span> </a></li>
+  <li><a href="#EnvReference" title="https://w3id.org/kcro#EnvReference"> <span>Environment Reference</span> </a></li>
+  <li><a href="#ExtensionResource" title="https://w3id.org/kcro#ExtensionResource"> <span>Extension Resource</span> </a></li>
+  <li><a href="#ExternalNameExposure" title="https://w3id.org/kcro#ExternalNameExposure"> <span>ExternalName (external alias)</span> </a></li>
+  <li><a href="#FluxKustomization" title="https://w3id.org/kcro#FluxKustomization"> <span>FluxKustomization</span> </a></li>
+  <li><a href="#GitRepository" title="https://w3id.org/kcro#GitRepository"> <span>GitRepository</span> </a></li>
+  <li><a href="#HelmChart" title="https://w3id.org/kcro#HelmChart"> <span>HelmChart</span> </a></li>
+  <li><a href="#HelmRelease" title="https://w3id.org/kcro#HelmRelease"> <span>HelmRelease</span> </a></li>
+  <li><a href="#HelmRepository" title="https://w3id.org/kcro#HelmRepository"> <span>HelmRepository</span> </a></li>
+  <li><a href="#HostIPCPod" title="https://w3id.org/kcro#HostIPCPod"> <span>Host IPC Pod</span> </a></li>
+  <li><a href="#HostNetworkPod" title="https://w3id.org/kcro#HostNetworkPod"> <span>Host Network Pod</span> </a></li>
+  <li><a href="#HostPIDPod" title="https://w3id.org/kcro#HostPIDPod"> <span>Host PID Pod</span> </a></li>
+  <li><a href="#IdentityAssignment" title="https://w3id.org/kcro#IdentityAssignment"> <span>Identity Assignment</span> </a></li>
+  <li><a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource"> <span>Identity Resource</span> </a></li>
+  <li><a href="#ImageReference" title="https://w3id.org/kcro#ImageReference"> <span>Image Reference</span> </a></li>
+  <li><a href="#ImageTagLatest" title="https://w3id.org/kcro#ImageTagLatest"> <span>Image Tag = latest</span> </a></li>
+  <li><a href="#ImageTagMissing" title="https://w3id.org/kcro#ImageTagMissing"> <span>Image Tag Missing</span> </a></li>
+  <li><a href="#ImageTagPolicy" title="https://w3id.org/kcro#ImageTagPolicy"> <span>Image Tag Policy</span> </a></li>
+  <li><a href="#InformationObject" title="https://w3id.org/kcro#InformationObject"> <span>Information Object</span> </a></li>
+  <li><a href="#Ingress" title="https://w3id.org/kcro#Ingress"> <span>Ingress</span> </a></li>
+  <li><a href="#IngressBackend" title="https://w3id.org/kcro#IngressBackend"> <span>Ingress Backend</span> </a></li>
+  <li><a href="#Job" title="https://w3id.org/kcro#Job"> <span>Job</span> </a></li>
+  <li><a href="#KubernetesObject" title="https://w3id.org/kcro#KubernetesObject"> <span>Kubernetes Object</span> </a></li>
+  <li><a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation"> <span>Kubernetes Relation</span> </a></li>
+  <li><a href="#LoadBalancerExposure" title="https://w3id.org/kcro#LoadBalancerExposure"> <span>LoadBalancer (internet-exposed)</span> </a></li>
+  <li><a href="#LossEvent" title="https://w3id.org/kcro#LossEvent"> <span>Loss Event</span> </a></li>
+  <li><a href="#NetworkPolicyScope" title="https://w3id.org/kcro#NetworkPolicyScope"> <span>Network Policy Scope</span> </a></li>
+  <li><a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource"> <span>Network Resource</span> </a></li>
+  <li><a href="#NetworkPolicy" title="https://w3id.org/kcro#NetworkPolicy"> <span>NetworkPolicy</span> </a></li>
+  <li><a href="#NodePortExposure" title="https://w3id.org/kcro#NodePortExposure"> <span>NodePort (node-exposed)</span> </a></li>
+  <li><a href="#OCIRepository" title="https://w3id.org/kcro#OCIRepository"> <span>OCIRepository</span> </a></li>
+  <li><a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource"> <span>Permission Resource</span> </a></li>
+  <li><a href="#Pod" title="https://w3id.org/kcro#Pod"> <span>Pod</span> </a></li>
+  <li><a href="#PodRunAsRoot" title="https://w3id.org/kcro#PodRunAsRoot"> <span>Pod Runs As Root</span> </a></li>
+  <li><a href="#PrivilegeEscalationAllowed" title="https://w3id.org/kcro#PrivilegeEscalationAllowed"> <span>Privilege Escalation Allowed</span> </a></li>
+  <li><a href="#PrivilegedContainer" title="https://w3id.org/kcro#PrivilegedContainer"> <span>Privileged Container</span> </a></li>
+  <li><a href="#ReplicaSet" title="https://w3id.org/kcro#ReplicaSet"> <span>ReplicaSet</span> </a></li>
+  <li><a href="#Repository" title="https://w3id.org/kcro#Repository"> <span>Repository</span> </a></li>
+  <li><a href="#Risk" title="https://w3id.org/kcro#Risk"> <span>Risk</span> </a></li>
+  <li><a href="#Role" title="https://w3id.org/kcro#Role"> <span>Role</span> </a></li>
+  <li><a href="#RoleBinding" title="https://w3id.org/kcro#RoleBinding"> <span>RoleBinding</span> </a></li>
+  <li><a href="#RunAsNonRootDisabled" title="https://w3id.org/kcro#RunAsNonRootDisabled"> <span>runAsNonRoot Explicitly False</span> </a></li>
+  <li><a href="#SchemaConformance" title="https://w3id.org/kcro#SchemaConformance"> <span>SchemaConformance</span> </a></li>
+  <li><a href="#Secret" title="https://w3id.org/kcro#Secret"> <span>Secret</span> </a></li>
+  <li><a href="#SecurityDisposition" title="https://w3id.org/kcro#SecurityDisposition"> <span>Security Disposition</span> </a></li>
+  <li><a href="#SecurityQuality" title="https://w3id.org/kcro#SecurityQuality"> <span>Security Quality</span> </a></li>
+  <li><a href="#Service" title="https://w3id.org/kcro#Service"> <span>Service</span> </a></li>
+  <li><a href="#ServiceExposureLevel" title="https://w3id.org/kcro#ServiceExposureLevel"> <span>Service Exposure Level</span> </a></li>
+  <li><a href="#ServiceRouting" title="https://w3id.org/kcro#ServiceRouting"> <span>Service Routing</span> </a></li>
+  <li><a href="#ServiceAccount" title="https://w3id.org/kcro#ServiceAccount"> <span>ServiceAccount</span> </a></li>
+  <li><a href="#AutomountTokenEnabled" title="https://w3id.org/kcro#AutomountTokenEnabled"> <span>ServiceAccount Token Automount Not Disabled</span> </a></li>
+  <li><a href="#SourceReference" title="https://w3id.org/kcro#SourceReference"> <span>SourceReference</span> </a></li>
+  <li><a href="#StatefulSet" title="https://w3id.org/kcro#StatefulSet"> <span>StatefulSet</span> </a></li>
+  <li><a href="#ThreatAgent" title="https://w3id.org/kcro#ThreatAgent"> <span>Threat Agent</span> </a></li>
+  <li><a href="#ThreatCapability" title="https://w3id.org/kcro#ThreatCapability"> <span>Threat Capability</span> </a></li>
+  <li><a href="#ThreatEvent" title="https://w3id.org/kcro#ThreatEvent"> <span>Threat Event</span> </a></li>
+  <li><a href="#ThreatIntelDescriptor" title="https://w3id.org/kcro#ThreatIntelDescriptor"> <span>Threat-Intelligence Descriptor</span> </a></li>
+  <li><a href="#UnmodelledCustomResource" title="https://w3id.org/kcro#UnmodelledCustomResource"> <span>UnmodelledCustomResource</span> </a></li>
+  <li><a href="#VolumeMount" title="https://w3id.org/kcro#VolumeMount"> <span>Volume Mount</span> </a></li>
+  <li><a href="#Vulnerability" title="https://w3id.org/kcro#Vulnerability"> <span>Vulnerability</span> </a></li>
+  <li><a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission"> <span>Vulnerability by Commission</span> </a></li>
+  <li><a href="#VulnerabilityByOmission" title="https://w3id.org/kcro#VulnerabilityByOmission"> <span>Vulnerability by Omission</span> </a></li>
+  <li><a href="#WildcardAPIGroups" title="https://w3id.org/kcro#WildcardAPIGroups"> <span>Wildcard RBAC API Groups</span> </a></li>
+  <li><a href="#WildcardResources" title="https://w3id.org/kcro#WildcardResources"> <span>Wildcard RBAC Resources</span> </a></li>
+  <li><a href="#WildcardVerbs" title="https://w3id.org/kcro#WildcardVerbs"> <span>Wildcard RBAC Verbs</span> </a></li>
+  <li><a href="#WorkloadManagement" title="https://w3id.org/kcro#WorkloadManagement"> <span>Workload Management</span> </a></li>
+  <li><a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource"> <span>Workload Resource</span> </a></li>
+ </ul>
+ <div class="entity" id="AbsentIngressTLS">
+  <h3>Absent Ingress TLS<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#AbsentIngressTLS</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByOmission" title="https://w3id.org/kcro#VulnerabilityByOmission">Vulnerability by Omission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#AbsentIngressTLS">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AbsentResourceLimit">
+  <h3>Absent Resource Limit<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#AbsentResourceLimit</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByOmission" title="https://w3id.org/kcro#VulnerabilityByOmission">Vulnerability by Omission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#AbsentResourceLimit">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AbsentRunAsNonRoot">
+  <h3>Absent runAsNonRoot<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#AbsentRunAsNonRoot</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByOmission" title="https://w3id.org/kcro#VulnerabilityByOmission">Vulnerability by Omission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#AbsentRunAsNonRoot">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AddedLinuxCapabilities">
+  <h3>Added Linux Capabilities<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#AddedLinuxCapabilities</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#AddedLinuxCapabilities">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ArgoApplication">
+  <h3>ArgoApplication<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ArgoApplication</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ArgoApplication">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ArgoApplicationSet">
+  <h3>ArgoApplicationSet<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ArgoApplicationSet</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ArgoApplicationSet">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ClusterAdminBinding">
+  <h3>cluster-admin Binding<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ClusterAdminBinding</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleAdminVuln" title="https://w3id.org/kcro#exampleAdminVuln">cluster-admin grant vulnerability on the binding</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ClusterAdminBinding">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ClusterIPExposure">
+  <h3>ClusterIP (internal only)<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ClusterIPExposure</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#ServiceExposureLevel" title="https://w3id.org/kcro#ServiceExposureLevel">Service Exposure Level</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ClusterIPExposure">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ClusterRole">
+  <h3>ClusterRole<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ClusterRole</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource">Permission Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleClusterAdminRole" title="https://w3id.org/kcro#exampleClusterAdminRole">cluster-admin ClusterRole</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ClusterRole">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ClusterRoleBinding">
+  <h3>ClusterRoleBinding<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ClusterRoleBinding</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleBinding" title="https://w3id.org/kcro#exampleBinding">binds default SA to cluster-admin</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ClusterRoleBinding">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ConfigMap">
+  <h3>ConfigMap<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ConfigMap</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#DataResource" title="https://w3id.org/kcro#DataResource">Data Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ConfigMap">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Container">
+  <h3>Container<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Container</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleContainer" title="https://w3id.org/kcro#exampleContainer">example app container</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Container">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ContainerImage">
+  <h3>Container Image<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ContainerImage</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ContainerImage">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ContainerRunAsRoot">
+  <h3>Container Runs As Root<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ContainerRunAsRoot</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ContainerRunAsRoot">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CronJob">
+  <h3>CronJob<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#CronJob</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#CronJob">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CustomResource">
+  <h3>CustomResource<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#CustomResource</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesObject" title="https://w3id.org/kcro#KubernetesObject">Kubernetes Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ArgoApplication" title="https://w3id.org/kcro#ArgoApplication">ArgoApplication</a> <sup class="type-c" title="class">c</sup>, <a href="#ArgoApplicationSet" title="https://w3id.org/kcro#ArgoApplicationSet">ArgoApplicationSet</a> <sup class="type-c" title="class">c</sup>, <a href="#FluxKustomization" title="https://w3id.org/kcro#FluxKustomization">FluxKustomization</a> <sup class="type-c" title="class">c</sup>, <a href="#GitRepository" title="https://w3id.org/kcro#GitRepository">GitRepository</a> <sup class="type-c" title="class">c</sup>, <a href="#HelmChart" title="https://w3id.org/kcro#HelmChart">HelmChart</a> <sup class="type-c" title="class">c</sup>, <a href="#HelmRelease" title="https://w3id.org/kcro#HelmRelease">HelmRelease</a> <sup class="type-c" title="class">c</sup>, <a href="#HelmRepository" title="https://w3id.org/kcro#HelmRepository">HelmRepository</a> <sup class="type-c" title="class">c</sup>, <a href="#OCIRepository" title="https://w3id.org/kcro#OCIRepository">OCIRepository</a> <sup class="type-c" title="class">c</sup>, <a href="#UnmodelledCustomResource" title="https://w3id.org/kcro#UnmodelledCustomResource">UnmodelledCustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#CustomResource">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CustomResourceDefinition">
+  <h3>CustomResourceDefinition<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#CustomResourceDefinition</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#ExtensionResource" title="https://w3id.org/kcro#ExtensionResource">Extension Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#CustomResourceDefinition">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DaemonSet">
+  <h3>DaemonSet<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#DaemonSet</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#DaemonSet">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataResource">
+  <h3>Data Resource<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#DataResource</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesObject" title="https://w3id.org/kcro#KubernetesObject">Kubernetes Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ConfigMap" title="https://w3id.org/kcro#ConfigMap">ConfigMap</a> <sup class="type-c" title="class">c</sup>, <a href="#Secret" title="https://w3id.org/kcro#Secret">Secret</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#ExtensionResource" title="https://w3id.org/kcro#ExtensionResource">Extension Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource">Identity Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">Network Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource">Permission Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#DataResource">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DefaultServiceAccount">
+  <h3>Default ServiceAccount Used<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#DefaultServiceAccount</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByOmission" title="https://w3id.org/kcro#VulnerabilityByOmission">Vulnerability by Omission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#DefaultServiceAccount">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Deployment">
+  <h3>Deployment<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Deployment</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Deployment">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="EnvReference">
+  <h3>Environment Reference<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#EnvReference</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#EnvReference">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ExtensionResource">
+  <h3>Extension Resource<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ExtensionResource</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesObject" title="https://w3id.org/kcro#KubernetesObject">Kubernetes Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#CustomResourceDefinition" title="https://w3id.org/kcro#CustomResourceDefinition">CustomResourceDefinition</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#DataResource" title="https://w3id.org/kcro#DataResource">Data Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource">Identity Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">Network Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource">Permission Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ExtensionResource">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ExternalNameExposure">
+  <h3>ExternalName (external alias)<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ExternalNameExposure</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#ServiceExposureLevel" title="https://w3id.org/kcro#ServiceExposureLevel">Service Exposure Level</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ExternalNameExposure">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="FluxKustomization">
+  <h3>FluxKustomization<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#FluxKustomization</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#FluxKustomization">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="GitRepository">
+  <h3>GitRepository<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#GitRepository</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#GitRepository">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="HelmChart">
+  <h3>HelmChart<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#HelmChart</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#HelmChart">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="HelmRelease">
+  <h3>HelmRelease<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#HelmRelease</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#HelmRelease">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="HelmRepository">
+  <h3>HelmRepository<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#HelmRepository</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#HelmRepository">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="HostIPCPod">
+  <h3>Host IPC Pod<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#HostIPCPod</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#HostIPCPod">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="HostNetworkPod">
+  <h3>Host Network Pod<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#HostNetworkPod</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#HostNetworkPod">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="HostPIDPod">
+  <h3>Host PID Pod<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#HostPIDPod</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#HostPIDPod">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="IdentityAssignment">
+  <h3>Identity Assignment<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#IdentityAssignment</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleIdentity" title="https://w3id.org/kcro#exampleIdentity">pod -&gt; serviceAccount assignment</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#IdentityAssignment">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="IdentityResource">
+  <h3>Identity Resource<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#IdentityResource</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesObject" title="https://w3id.org/kcro#KubernetesObject">Kubernetes Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ServiceAccount" title="https://w3id.org/kcro#ServiceAccount">ServiceAccount</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#DataResource" title="https://w3id.org/kcro#DataResource">Data Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#ExtensionResource" title="https://w3id.org/kcro#ExtensionResource">Extension Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">Network Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource">Permission Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#IdentityResource">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ImageReference">
+  <h3>Image Reference<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ImageReference</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ImageReference">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ImageTagLatest">
+  <h3>Image Tag = latest<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ImageTagLatest</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#ImageTagPolicy" title="https://w3id.org/kcro#ImageTagPolicy">Image Tag Policy</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ImageTagLatest">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ImageTagMissing">
+  <h3>Image Tag Missing<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ImageTagMissing</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#ImageTagPolicy" title="https://w3id.org/kcro#ImageTagPolicy">Image Tag Policy</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ImageTagMissing">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ImageTagPolicy">
+  <h3>Image Tag Policy<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ImageTagPolicy</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#SecurityQuality" title="https://w3id.org/kcro#SecurityQuality">Security Quality</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ImageTagLatest" title="https://w3id.org/kcro#ImageTagLatest">Image Tag = latest</a> <sup class="type-c" title="class">c</sup>, <a href="#ImageTagMissing" title="https://w3id.org/kcro#ImageTagMissing">Image Tag Missing</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ImageTagPolicy">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InformationObject">
+  <h3>Information Object<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#InformationObject</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#Object" target="_blank" title="http://purl.org/nemo/gufo#Object">Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ThreatIntelDescriptor" title="https://w3id.org/kcro#ThreatIntelDescriptor">Threat-Intelligence Descriptor</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#describedBy" title="https://w3id.org/kcro#describedBy">described by</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#InformationObject">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Ingress">
+  <h3>Ingress<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Ingress</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">Network Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Ingress">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="IngressBackend">
+  <h3>Ingress Backend<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#IngressBackend</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#IngressBackend">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Job">
+  <h3>Job<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Job</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Job">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="KubernetesObject">
+  <h3>Kubernetes Object<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#KubernetesObject</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#Object" target="_blank" title="http://purl.org/nemo/gufo#Object">Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>, <a href="#DataResource" title="https://w3id.org/kcro#DataResource">Data Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#ExtensionResource" title="https://w3id.org/kcro#ExtensionResource">Extension Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource">Identity Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">Network Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource">Permission Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#KubernetesObject">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="KubernetesRelation">
+  <h3>Kubernetes Relation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#KubernetesRelation</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#Relator" target="_blank" title="http://purl.org/nemo/gufo#Relator">Relator</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ClusterRoleBinding" title="https://w3id.org/kcro#ClusterRoleBinding">ClusterRoleBinding</a> <sup class="type-c" title="class">c</sup>, <a href="#EnvReference" title="https://w3id.org/kcro#EnvReference">Environment Reference</a> <sup class="type-c" title="class">c</sup>, <a href="#IdentityAssignment" title="https://w3id.org/kcro#IdentityAssignment">Identity Assignment</a> <sup class="type-c" title="class">c</sup>, <a href="#ImageReference" title="https://w3id.org/kcro#ImageReference">Image Reference</a> <sup class="type-c" title="class">c</sup>, <a href="#IngressBackend" title="https://w3id.org/kcro#IngressBackend">Ingress Backend</a> <sup class="type-c" title="class">c</sup>, <a href="#NetworkPolicyScope" title="https://w3id.org/kcro#NetworkPolicyScope">Network Policy Scope</a> <sup class="type-c" title="class">c</sup>, <a href="#RoleBinding" title="https://w3id.org/kcro#RoleBinding">RoleBinding</a> <sup class="type-c" title="class">c</sup>, <a href="#SchemaConformance" title="https://w3id.org/kcro#SchemaConformance">SchemaConformance</a> <sup class="type-c" title="class">c</sup>, <a href="#ServiceRouting" title="https://w3id.org/kcro#ServiceRouting">Service Routing</a> <sup class="type-c" title="class">c</sup>, <a href="#SourceReference" title="https://w3id.org/kcro#SourceReference">SourceReference</a> <sup class="type-c" title="class">c</sup>, <a href="#VolumeMount" title="https://w3id.org/kcro#VolumeMount">Volume Mount</a> <sup class="type-c" title="class">c</sup>, <a href="#WorkloadManagement" title="https://w3id.org/kcro#WorkloadManagement">Workload Management</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#KubernetesRelation">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="LoadBalancerExposure">
+  <h3>LoadBalancer (internet-exposed)<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#LoadBalancerExposure</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#ServiceExposureLevel" title="https://w3id.org/kcro#ServiceExposureLevel">Service Exposure Level</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#LoadBalancerExposure">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="LossEvent">
+  <h3>Loss Event<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#LossEvent</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#Event" target="_blank" title="http://purl.org/nemo/gufo#Event">Event</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#causesLoss" title="https://w3id.org/kcro#causesLoss">causes loss</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#ThreatEvent" title="https://w3id.org/kcro#ThreatEvent">Threat Event</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#LossEvent">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="NetworkPolicyScope">
+  <h3>Network Policy Scope<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#NetworkPolicyScope</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#NetworkPolicyScope">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="NetworkResource">
+  <h3>Network Resource<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#NetworkResource</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesObject" title="https://w3id.org/kcro#KubernetesObject">Kubernetes Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#Ingress" title="https://w3id.org/kcro#Ingress">Ingress</a> <sup class="type-c" title="class">c</sup>, <a href="#NetworkPolicy" title="https://w3id.org/kcro#NetworkPolicy">NetworkPolicy</a> <sup class="type-c" title="class">c</sup>, <a href="#Service" title="https://w3id.org/kcro#Service">Service</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#DataResource" title="https://w3id.org/kcro#DataResource">Data Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#ExtensionResource" title="https://w3id.org/kcro#ExtensionResource">Extension Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource">Identity Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource">Permission Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#NetworkResource">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="NetworkPolicy">
+  <h3>NetworkPolicy<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#NetworkPolicy</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">Network Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#NetworkPolicy">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="NodePortExposure">
+  <h3>NodePort (node-exposed)<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#NodePortExposure</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#ServiceExposureLevel" title="https://w3id.org/kcro#ServiceExposureLevel">Service Exposure Level</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#NodePortExposure">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="OCIRepository">
+  <h3>OCIRepository<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#OCIRepository</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#OCIRepository">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PermissionResource">
+  <h3>Permission Resource<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#PermissionResource</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesObject" title="https://w3id.org/kcro#KubernetesObject">Kubernetes Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ClusterRole" title="https://w3id.org/kcro#ClusterRole">ClusterRole</a> <sup class="type-c" title="class">c</sup>, <a href="#Role" title="https://w3id.org/kcro#Role">Role</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#DataResource" title="https://w3id.org/kcro#DataResource">Data Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#ExtensionResource" title="https://w3id.org/kcro#ExtensionResource">Extension Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource">Identity Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">Network Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#PermissionResource">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Pod">
+  <h3>Pod<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Pod</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleAttacker" title="https://w3id.org/kcro#exampleAttacker">compromised workload</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#examplePod" title="https://w3id.org/kcro#examplePod">example workload pod</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Pod">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PodRunAsRoot">
+  <h3>Pod Runs As Root<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#PodRunAsRoot</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#PodRunAsRoot">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PrivilegeEscalationAllowed">
+  <h3>Privilege Escalation Allowed<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#PrivilegeEscalationAllowed</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#PrivilegeEscalationAllowed">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PrivilegedContainer">
+  <h3>Privileged Container<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#PrivilegedContainer</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#examplePrivileged" title="https://w3id.org/kcro#examplePrivileged">privileged=true on example container</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#PrivilegedContainer">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ReplicaSet">
+  <h3>ReplicaSet<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ReplicaSet</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ReplicaSet">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Repository">
+  <h3>Repository<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Repository</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#Object" target="_blank" title="http://purl.org/nemo/gufo#Object">Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#repoForks" title="https://w3id.org/kcro#repoForks">repository forks</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#repoLanguage" title="https://w3id.org/kcro#repoLanguage">repository primary language</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#repoStars" title="https://w3id.org/kcro#repoStars">repository stars</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Repository">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Risk">
+  <h3>Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Risk</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#Relator" target="_blank" title="http://purl.org/nemo/gufo#Relator">Relator</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleRisk" title="https://w3id.org/kcro#exampleRisk">host-takeover risk</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Risk">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Role">
+  <h3>Role<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Role</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource">Permission Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Role">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RoleBinding">
+  <h3>RoleBinding<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#RoleBinding</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#RoleBinding">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RunAsNonRootDisabled">
+  <h3>runAsNonRoot Explicitly False<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#RunAsNonRootDisabled</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#RunAsNonRootDisabled">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SchemaConformance">
+  <h3>SchemaConformance<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#SchemaConformance</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#SchemaConformance">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Secret">
+  <h3>Secret<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Secret</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#DataResource" title="https://w3id.org/kcro#DataResource">Data Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Secret">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SecurityDisposition">
+  <h3>Security Disposition<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#SecurityDisposition</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#IntrinsicMode" target="_blank" title="http://purl.org/nemo/gufo#IntrinsicMode">IntrinsicMode</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ThreatCapability" title="https://w3id.org/kcro#ThreatCapability">Threat Capability</a> <sup class="type-c" title="class">c</sup>, <a href="#Vulnerability" title="https://w3id.org/kcro#Vulnerability">Vulnerability</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#SecurityQuality" title="https://w3id.org/kcro#SecurityQuality">Security Quality</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#SecurityDisposition">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SecurityQuality">
+  <h3>Security Quality<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#SecurityQuality</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#Quality" target="_blank" title="http://purl.org/nemo/gufo#Quality">Quality</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ImageTagPolicy" title="https://w3id.org/kcro#ImageTagPolicy">Image Tag Policy</a> <sup class="type-c" title="class">c</sup>, <a href="#ServiceExposureLevel" title="https://w3id.org/kcro#ServiceExposureLevel">Service Exposure Level</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#SecurityDisposition" title="https://w3id.org/kcro#SecurityDisposition">Security Disposition</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#SecurityQuality">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Service">
+  <h3>Service<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Service</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">Network Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Service">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ServiceExposureLevel">
+  <h3>Service Exposure Level<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ServiceExposureLevel</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#SecurityQuality" title="https://w3id.org/kcro#SecurityQuality">Security Quality</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#ClusterIPExposure" title="https://w3id.org/kcro#ClusterIPExposure">ClusterIP (internal only)</a> <sup class="type-c" title="class">c</sup>, <a href="#ExternalNameExposure" title="https://w3id.org/kcro#ExternalNameExposure">ExternalName (external alias)</a> <sup class="type-c" title="class">c</sup>, <a href="#LoadBalancerExposure" title="https://w3id.org/kcro#LoadBalancerExposure">LoadBalancer (internet-exposed)</a> <sup class="type-c" title="class">c</sup>, <a href="#NodePortExposure" title="https://w3id.org/kcro#NodePortExposure">NodePort (node-exposed)</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ServiceExposureLevel">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ServiceRouting">
+  <h3>Service Routing<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ServiceRouting</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ServiceRouting">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ServiceAccount">
+  <h3>ServiceAccount<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ServiceAccount</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource">Identity Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleSA" title="https://w3id.org/kcro#exampleSA">default ServiceAccount</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ServiceAccount">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AutomountTokenEnabled">
+  <h3>ServiceAccount Token Automount Not Disabled<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#AutomountTokenEnabled</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByOmission" title="https://w3id.org/kcro#VulnerabilityByOmission">Vulnerability by Omission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#AutomountTokenEnabled">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SourceReference">
+  <h3>SourceReference<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#SourceReference</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#SourceReference">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="StatefulSet">
+  <h3>StatefulSet<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#StatefulSet</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#StatefulSet">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ThreatAgent">
+  <h3>Threat Agent<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ThreatAgent</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#Object" target="_blank" title="http://purl.org/nemo/gufo#Object">Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleAttacker" title="https://w3id.org/kcro#exampleAttacker">compromised workload</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ThreatAgent">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ThreatCapability">
+  <h3>Threat Capability<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ThreatCapability</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#SecurityDisposition" title="https://w3id.org/kcro#SecurityDisposition">Security Disposition</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#exploits" title="https://w3id.org/kcro#exploits">exploits</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#exampleCapability" title="https://w3id.org/kcro#exampleCapability">container-breakout + privilege-escalation capability</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ThreatCapability">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ThreatEvent">
+  <h3>Threat Event<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ThreatEvent</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/nemo/gufo#Event" target="_blank" title="http://purl.org/nemo/gufo#Event">Event</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#causesLoss" title="https://w3id.org/kcro#causesLoss">causes loss</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#manifestedThrough" title="https://w3id.org/kcro#manifestedThrough">manifested through</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#LossEvent" title="https://w3id.org/kcro#LossEvent">Loss Event</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ThreatEvent">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ThreatIntelDescriptor">
+  <h3>Threat-Intelligence Descriptor<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ThreatIntelDescriptor</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#InformationObject" title="https://w3id.org/kcro#InformationObject">Information Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#ThreatIntelDescriptor">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="UnmodelledCustomResource">
+  <h3>UnmodelledCustomResource<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#UnmodelledCustomResource</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#CustomResource" title="https://w3id.org/kcro#CustomResource">CustomResource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#UnmodelledCustomResource">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="VolumeMount">
+  <h3>Volume Mount<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#VolumeMount</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#VolumeMount">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Vulnerability">
+  <h3>Vulnerability<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#Vulnerability</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#SecurityDisposition" title="https://w3id.org/kcro#SecurityDisposition">Security Disposition</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>, <a href="#VulnerabilityByOmission" title="https://w3id.org/kcro#VulnerabilityByOmission">Vulnerability by Omission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#cweId" title="https://w3id.org/kcro#cweId">CWE id</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#manifestedThrough" title="https://w3id.org/kcro#manifestedThrough">manifested through</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#exploits" title="https://w3id.org/kcro#exploits">exploits</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#Vulnerability">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="VulnerabilityByCommission">
+  <h3>Vulnerability by Commission<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#VulnerabilityByCommission</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#Vulnerability" title="https://w3id.org/kcro#Vulnerability">Vulnerability</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#AddedLinuxCapabilities" title="https://w3id.org/kcro#AddedLinuxCapabilities">Added Linux Capabilities</a> <sup class="type-c" title="class">c</sup>, <a href="#ContainerRunAsRoot" title="https://w3id.org/kcro#ContainerRunAsRoot">Container Runs As Root</a> <sup class="type-c" title="class">c</sup>, <a href="#HostIPCPod" title="https://w3id.org/kcro#HostIPCPod">Host IPC Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#HostNetworkPod" title="https://w3id.org/kcro#HostNetworkPod">Host Network Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#HostPIDPod" title="https://w3id.org/kcro#HostPIDPod">Host PID Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#PodRunAsRoot" title="https://w3id.org/kcro#PodRunAsRoot">Pod Runs As Root</a> <sup class="type-c" title="class">c</sup>, <a href="#PrivilegeEscalationAllowed" title="https://w3id.org/kcro#PrivilegeEscalationAllowed">Privilege Escalation Allowed</a> <sup class="type-c" title="class">c</sup>, <a href="#PrivilegedContainer" title="https://w3id.org/kcro#PrivilegedContainer">Privileged Container</a> <sup class="type-c" title="class">c</sup>, <a href="#WildcardAPIGroups" title="https://w3id.org/kcro#WildcardAPIGroups">Wildcard RBAC API Groups</a> <sup class="type-c" title="class">c</sup>, <a href="#WildcardResources" title="https://w3id.org/kcro#WildcardResources">Wildcard RBAC Resources</a> <sup class="type-c" title="class">c</sup>, <a href="#WildcardVerbs" title="https://w3id.org/kcro#WildcardVerbs">Wildcard RBAC Verbs</a> <sup class="type-c" title="class">c</sup>, <a href="#ClusterAdminBinding" title="https://w3id.org/kcro#ClusterAdminBinding">cluster-admin Binding</a> <sup class="type-c" title="class">c</sup>, <a href="#RunAsNonRootDisabled" title="https://w3id.org/kcro#RunAsNonRootDisabled">runAsNonRoot Explicitly False</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#VulnerabilityByOmission" title="https://w3id.org/kcro#VulnerabilityByOmission">Vulnerability by Omission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="VulnerabilityByOmission">
+  <h3>Vulnerability by Omission<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#VulnerabilityByOmission</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#Vulnerability" title="https://w3id.org/kcro#Vulnerability">Vulnerability</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#AbsentIngressTLS" title="https://w3id.org/kcro#AbsentIngressTLS">Absent Ingress TLS</a> <sup class="type-c" title="class">c</sup>, <a href="#AbsentResourceLimit" title="https://w3id.org/kcro#AbsentResourceLimit">Absent Resource Limit</a> <sup class="type-c" title="class">c</sup>, <a href="#AbsentRunAsNonRoot" title="https://w3id.org/kcro#AbsentRunAsNonRoot">Absent runAsNonRoot</a> <sup class="type-c" title="class">c</sup>, <a href="#DefaultServiceAccount" title="https://w3id.org/kcro#DefaultServiceAccount">Default ServiceAccount Used</a> <sup class="type-c" title="class">c</sup>, <a href="#AutomountTokenEnabled" title="https://w3id.org/kcro#AutomountTokenEnabled">ServiceAccount Token Automount Not Disabled</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#VulnerabilityByOmission">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="WildcardAPIGroups">
+  <h3>Wildcard RBAC API Groups<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#WildcardAPIGroups</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#WildcardAPIGroups">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="WildcardResources">
+  <h3>Wildcard RBAC Resources<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#WildcardResources</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#WildcardResources">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="WildcardVerbs">
+  <h3>Wildcard RBAC Verbs<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#WildcardVerbs</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#WildcardVerbs">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="WorkloadManagement">
+  <h3>Workload Management<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#WorkloadManagement</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesRelation" title="https://w3id.org/kcro#KubernetesRelation">Kubernetes Relation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#WorkloadManagement">named individual</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="WorkloadResource">
+  <h3>Workload Resource<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#WorkloadResource</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#KubernetesObject" title="https://w3id.org/kcro#KubernetesObject">Kubernetes Object</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#Container" title="https://w3id.org/kcro#Container">Container</a> <sup class="type-c" title="class">c</sup>, <a href="#ContainerImage" title="https://w3id.org/kcro#ContainerImage">Container Image</a> <sup class="type-c" title="class">c</sup>, <a href="#CronJob" title="https://w3id.org/kcro#CronJob">CronJob</a> <sup class="type-c" title="class">c</sup>, <a href="#DaemonSet" title="https://w3id.org/kcro#DaemonSet">DaemonSet</a> <sup class="type-c" title="class">c</sup>, <a href="#Deployment" title="https://w3id.org/kcro#Deployment">Deployment</a> <sup class="type-c" title="class">c</sup>, <a href="#Job" title="https://w3id.org/kcro#Job">Job</a> <sup class="type-c" title="class">c</sup>, <a href="#Pod" title="https://w3id.org/kcro#Pod">Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#ReplicaSet" title="https://w3id.org/kcro#ReplicaSet">ReplicaSet</a> <sup class="type-c" title="class">c</sup>, <a href="#StatefulSet" title="https://w3id.org/kcro#StatefulSet">StatefulSet</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#DataResource" title="https://w3id.org/kcro#DataResource">Data Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#ExtensionResource" title="https://w3id.org/kcro#ExtensionResource">Extension Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource">Identity Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#NetworkResource" title="https://w3id.org/kcro#NetworkResource">Network Resource</a> <sup class="type-c" title="class">c</sup>, <a href="#PermissionResource" title="https://w3id.org/kcro#PermissionResource">Permission Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#WorkloadResource">named individual</a>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#causesLoss" title="https://w3id.org/kcro#causesLoss">causes loss</a></li>
+  <li><a href="#describedBy" title="https://w3id.org/kcro#describedBy">described by</a></li>
+  <li><a href="#exploits" title="https://w3id.org/kcro#exploits">exploits</a></li>
+  <li><a href="#hasSecurityAspect" title="https://w3id.org/kcro#hasSecurityAspect">has security aspect</a></li>
+  <li><a href="#manifestedThrough" title="https://w3id.org/kcro#manifestedThrough">manifested through</a></li>
+  <li><a href="#http://www.w3.org/ns/prov#wasDerivedFrom" title="http://www.w3.org/ns/prov#wasDerivedFrom">was derived from</a></li>
+ </ul>
+ <div class="entity" id="causesLoss">
+  <h3>causes loss<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#causesLoss</p>
+  <div class="comment">
+   <span class="markdown">Relates a threat event to the loss event it brings about, following the COVER risk pattern.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ThreatEvent" title="https://w3id.org/kcro#ThreatEvent">Threat Event</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#LossEvent" title="https://w3id.org/kcro#LossEvent">Loss Event</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="describedBy">
+  <h3>described by<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#describedBy</p>
+  <div class="comment">
+   <span class="markdown">Links a world entity (e.g. a Vulnerability) to a descriptor (e.g. a STIX/CVE/CWE record). Keeps the descriptor distinct from the truthmaker.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has range</dt>
+    <dd>
+     <a href="#InformationObject" title="https://w3id.org/kcro#InformationObject">Information Object</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="exploits">
+  <h3>exploits<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#exploits</p>
+  <div class="comment">
+   <span class="markdown">A threat capability is able to take advantage of a vulnerability.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ThreatCapability" title="https://w3id.org/kcro#ThreatCapability">Threat Capability</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Vulnerability" title="https://w3id.org/kcro#Vulnerability">Vulnerability</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasSecurityAspect">
+  <h3>has security aspect<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#hasSecurityAspect</p>
+  <div class="comment">
+   <span class="markdown">Named inverse of gufo:inheresIn, from a bearer to the qualities/dispositions inhering in it. Declared explicitly to avoid an anonymous inverse expression.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#Endurant" target="_blank" title="http://purl.org/nemo/gufo#Endurant">Endurant</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#Aspect" target="_blank" title="http://purl.org/nemo/gufo#Aspect">Aspect</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#inheresIn" target="_blank" title="http://purl.org/nemo/gufo#inheresIn">inheresIn</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="manifestedThrough">
+  <h3>manifested through<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#manifestedThrough</p>
+  <div class="comment">
+   <span class="markdown">Links a vulnerability disposition to the event in which it is manifested.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#manifestedIn" target="_blank" title="http://purl.org/nemo/gufo#manifestedIn">manifestedIn</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Vulnerability" title="https://w3id.org/kcro#Vulnerability">Vulnerability</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#ThreatEvent" title="https://w3id.org/kcro#ThreatEvent">Threat Event</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/prov#wasDerivedFrom">
+  <h3>was derived from<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/prov#wasDerivedFrom</p>
+  <div class="comment">
+   <span class="markdown">Reused from PROV-O to link an instantiated object or container to the source repository whose manifest it was read from. Declared here rather than imported: KCRO uses this one PROV term, and owl:imports of prov.owl would add its full axiomatisation to every reasoning run.</span>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#apiGroup" title="https://w3id.org/kcro#apiGroup">API group</a></li>
+  <li><a href="#apiVersion" title="https://w3id.org/kcro#apiVersion">apiVersion</a></li>
+  <li><a href="#cweId" title="https://w3id.org/kcro#cweId">CWE id</a></li>
+  <li><a href="#namespace" title="https://w3id.org/kcro#namespace">namespace</a></li>
+  <li><a href="#repoForks" title="https://w3id.org/kcro#repoForks">repository forks</a></li>
+  <li><a href="#repoLanguage" title="https://w3id.org/kcro#repoLanguage">repository primary language</a></li>
+  <li><a href="#repoStars" title="https://w3id.org/kcro#repoStars">repository stars</a></li>
+  <li><a href="#resourceKind" title="https://w3id.org/kcro#resourceKind">resource kind</a></li>
+  <li><a href="#sourceCommit" title="https://w3id.org/kcro#sourceCommit">source commit</a></li>
+  <li><a href="#sourcePath" title="https://w3id.org/kcro#sourcePath">source path</a></li>
+ </ul>
+ <div class="entity" id="apiGroup">
+  <h3>API group<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#apiGroup</p>
+  <div class="comment">
+   <span class="markdown">The DNS-style Kubernetes API group the object belongs to, taken from the group part of apiVersion. The empty string denotes the core group (apiVersion: v1). On a CustomResourceDefinition this is spec.group, the group the CRD declares, not apiextensions.k8s.io.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#Endurant" target="_blank" title="http://purl.org/nemo/gufo#Endurant">Endurant</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="apiVersion">
+  <h3>apiVersion<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#apiVersion</p>
+  <div class="comment">
+   <span class="markdown">The manifest's apiVersion literal, verbatim ('group/version', or just 'version' for the core group). Deliberately not functional: a deduplicated individual may carry more than one value where a repository ships the same object at several API versions.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#Endurant" target="_blank" title="http://purl.org/nemo/gufo#Endurant">Endurant</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="cweId">
+  <h3>CWE id<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#cweId</p>
+  <div class="comment">
+   <span class="markdown">Associates a KCRO vulnerability class with the identifier of the corresponding Common Weakness Enumeration (CWE) entry, where one applies.</span>
+  </div>
+  <dl>
+   <dt>editorial note</dt>
+   <dd>TODO: attach CWE identifiers to each vulnerability class (e.g. CWE-269 for privilege management, CWE-250 execution with unnecessary privileges, CWE-319 cleartext transmission for AbsentIngressTLS).</dd>
+  </dl>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Vulnerability" title="https://w3id.org/kcro#Vulnerability">Vulnerability</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="namespace">
+  <h3>namespace<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#namespace</p>
+  <div class="comment">
+   <span class="markdown">The Kubernetes namespace the object is declared in, as written in metadata.namespace, defaulting to 'default' where the manifest omits it. Scopes reference resolution: the mapper resolves inter-resource references within one (repository, namespace) pair. Domain is gufo:Endurant, not kcro:KubernetesObject: RoleBinding and ClusterRoleBinding are namespaced yet are modelled as kcro:KubernetesRelation (a gufo:Relator), and gUFO declares gufo:Aspect disjoint from gufo:Object, so the narrower domain would make every binding both an Object and an Aspect.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#Endurant" target="_blank" title="http://purl.org/nemo/gufo#Endurant">Endurant</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="repoForks">
+  <h3>repository forks<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#repoForks</p>
+  <div class="comment">
+   <span class="markdown">GitHub fork count of the source repository at corpus collection time, where the corpus provides it.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Repository" title="https://w3id.org/kcro#Repository">Repository</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="repoLanguage">
+  <h3>repository primary language<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#repoLanguage</p>
+  <div class="comment">
+   <span class="markdown">Primary language GitHub reports for the source repository, where the corpus provides it.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Repository" title="https://w3id.org/kcro#Repository">Repository</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="repoStars">
+  <h3>repository stars<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#repoStars</p>
+  <div class="comment">
+   <span class="markdown">GitHub star count of the source repository at corpus collection time, where the corpus provides it.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Repository" title="https://w3id.org/kcro#Repository">Repository</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="resourceKind">
+  <h3>resource kind<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#resourceKind</p>
+  <div class="comment">
+   <span class="markdown">The manifest's kind string. On a CustomResourceDefinition this is spec.names.kind, the kind the CRD declares. Carrying (apiGroup, resourceKind) on both a custom resource and its CRD makes them joinable in SPARQL even where the kcro:SchemaConformance relator could not be minted.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#Endurant" target="_blank" title="http://purl.org/nemo/gufo#Endurant">Endurant</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="sourceCommit">
+  <h3>source commit<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#sourceCommit</p>
+  <div class="comment">
+   <span class="markdown">The git commit of the repository from which the manifest declaring this individual was read. Together with kcro:sourcePath it locates the declaration exactly. Absent where the corpus records no commit (KubeObjects). Domain gufo:Endurant for the same reason as kcro:namespace.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#Endurant" target="_blank" title="http://purl.org/nemo/gufo#Endurant">Endurant</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="sourcePath">
+  <h3>source path<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#sourcePath</p>
+  <div class="comment">
+   <span class="markdown">The path, within its repository, of a manifest file that declares this individual. An object declared in several files of one repository is one individual with one value per file. Absent where the corpus records no file path (KubeObjects).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.org/nemo/gufo#Endurant" target="_blank" title="http://purl.org/nemo/gufo#Endurant">Endurant</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="annotationproperties">
+ <h3 id="annotationproperties" class="list">Annotation Properties</h3>
+ <ul class="hlist">
+  <li><a href="#corpusCount" title="https://w3id.org/kcro#corpusCount">corpus count</a></li>
+  <li><a href="#http://purl.org/dc/terms/creator" title="http://purl.org/dc/terms/creator"> <span>creator</span> </a></li>
+  <li><a href="#datasetKey" title="https://w3id.org/kcro#datasetKey">dataset key</a></li>
+  <li><a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description"> <span>description</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#editorialNote" title="http://www.w3.org/2004/02/skos/core#editorialNote"> <span>editorial Note</span> </a></li>
+  <li><a href="#groundingNote" title="https://w3id.org/kcro#groundingNote">grounding note</a></li>
+  <li><a href="#http://purl.org/dc/terms/identifier" title="http://purl.org/dc/terms/identifier"> <span>identifier</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/issued" title="http://purl.org/dc/terms/issued"> <span>issued</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#note" title="http://www.w3.org/2004/02/skos/core#note"> <span>note</span> </a></li>
+  <li><a href="#http://purl.org/vocab/vann/preferredNamespacePrefix" title="http://purl.org/vocab/vann/preferredNamespacePrefix"> <span>preferred Namespace Prefix</span> </a></li>
+  <li><a href="#http://purl.org/vocab/vann/preferredNamespaceUri" title="http://purl.org/vocab/vann/preferredNamespaceUri"> <span>preferred Namespace Uri</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/publisher" title="http://purl.org/dc/terms/publisher"> <span>publisher</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#scopeNote" title="http://www.w3.org/2004/02/skos/core#scopeNote"> <span>scope Note</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/source" title="http://purl.org/dc/terms/source"> <span>source</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/title" title="http://purl.org/dc/terms/title"> <span>title</span> </a></li>
+ </ul>
+ <div class="entity" id="corpusCount">
+  <h3>corpus count<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#corpusCount</p>
+  <div class="comment">
+   <span class="markdown">Number of objects/manifests exhibiting this finding in the KubeObjects corpus (75,390 deduplicated objects).</span>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/creator">
+  <h3>creator<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/creator</p>
+ </div>
+ <div class="entity" id="datasetKey">
+  <h3>dataset key<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#datasetKey</p>
+  <div class="comment">
+   <span class="markdown">The exact field label produced by survey.py --security in security_analysis.json.</span>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/description">
+  <h3>description<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/description</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#editorialNote">
+  <h3>editorial Note<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#editorialNote</p>
+ </div>
+ <div class="entity" id="groundingNote">
+  <h3>grounding note<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#groundingNote</p>
+  <div class="comment">
+   <span class="markdown">Honest record of which cited source supports this field. Where a field is NOT explicitly enumerated in a source, this is stated so the claim is not overstated.</span>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/identifier">
+  <h3>identifier<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/identifier</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/issued">
+  <h3>issued<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/issued</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#note">
+  <h3>note<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#note</p>
+ </div>
+ <div class="entity" id="http://purl.org/vocab/vann/preferredNamespacePrefix">
+  <h3>preferred Namespace Prefix<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/vocab/vann/preferredNamespacePrefix</p>
+ </div>
+ <div class="entity" id="http://purl.org/vocab/vann/preferredNamespaceUri">
+  <h3>preferred Namespace Uri<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/vocab/vann/preferredNamespaceUri</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/publisher">
+  <h3>publisher<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/publisher</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#scopeNote">
+  <h3>scope Note<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#scopeNote</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/source">
+  <h3>source<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/source</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/title">
+  <h3>title<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/title</p>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+</div>
+</div>
+</div>
+    
+
+<!--REFERENCES SECTION-->
+  <div id="references">
+<h2 id="ref" class="list">References <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+Add your references here. It is recommended to have them as a list.</span>
+
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>
