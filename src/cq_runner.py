@@ -28,6 +28,7 @@ def k(x): return URIRef(K + x)
 def g(x): return URIRef(G + x)
 INHERES = g("inheresIn"); MEDIATES = g("mediates"); PARTOF = g("isProperPartOf")
 DERIVED = URIRef("http://www.w3.org/ns/prov#wasDerivedFrom"); REPOSTARS = k("repoStars")
+DEFINES = k("definesType")
 
 def load(path):
     fmt = "nt" if str(path).endswith((".nt", ".ntriples")) else "turtle"
@@ -187,9 +188,12 @@ def run_cqs(gr):
     t("CQ12", cq12)
     # --- questions over the v0.5.0 classes -------------------------------------
     # CQ13: custom resources whose type is declared by a CRD in the same repository
+    # (0.5.2: the resource instantiates the kind that a CRD of its repository kcro:definesType)
     def cq13():
-        return len({m for r in typ.get("SchemaConformance", ())
-                    for m in mediates.get(r, ()) if not has(m, "CustomResourceDefinition")})
+        defined = {(derived.get(crd), t) for crd, _, t in gr.triples((None, DEFINES, None))}
+        types = {t for _, t in defined}
+        return len({s for s, _, o in gr.triples((None, RDF.type, None))
+                    if o in types and (derived.get(s), o) in defined})
     t("CQ13", cq13)
     # CQ14: distinct external sources (git, OCI, Helm) that delivery resources pull from
     def cq14():

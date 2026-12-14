@@ -71,8 +71,8 @@ CQS = {
        ?c prov:wasDerivedFrom ?repo . }"""),
  "CQ13": ("custom resources whose CRD is in the same repository",
   """SELECT (COUNT(DISTINCT ?cr) AS ?n) WHERE {
-       ?r a kcro:SchemaConformance ; gufo:mediates ?cr .
-       FILTER NOT EXISTS { ?cr a kcro:CustomResourceDefinition } }"""),
+       ?crd kcro:definesType ?t . ?cr a ?t .
+       FILTER EXISTS { ?crd prov:wasDerivedFrom ?repo . ?cr prov:wasDerivedFrom ?repo } }"""),
  "CQ14": ("distinct sources that delivery resources pull from",
   """SELECT (COUNT(DISTINCT ?src) AS ?n) WHERE {
        ?r a kcro:SourceReference ; gufo:mediates ?src . ?src a ?t .

@@ -41,7 +41,8 @@ ORIGINAL_RELATOR_CLASSES = tuple(c for c in RELATOR_CLASSES if c not in NEW_RELA
 
 # The non-sortal catch-alls. Both are counted: rdflib does no subclass reasoning, so
 # individuals typed kcro:CustomResource would not show up under KubernetesObject.
-OPEN_CLASSES = ("KubernetesObject", "CustomResource", "UnmodelledCustomResource")
+OPEN_CLASSES = ("KubernetesObject", "CustomResource")
+TYPE_NS = "https://w3id.org/kcro/type/"   # kinds generated per custom resource type (0.5.2)
 TBOX = ROOT / "ontology" / "kcro.ttl"
 
 
@@ -194,7 +195,13 @@ def abox_stats(abox_path):
     # A relator class that is resolved by construction lifts the aggregate rate without
     # improving any pre-existing class, so the per-class split is reported alongside it.
     open_cat = sum(census.get(c, 0) for c in OPEN_CLASSES)
+    gen_members = collections.Counter(str(o) for s, o in kg.g.subject_objects(RDF.type)
+                                      if str(o).startswith(TYPE_NS))
+    unresolved_refs = sum(1 for _ in kg.g.triples((None, KCRO.unresolvedReference, None)))
     return {
+        "generated_kinds": len(gen_members),
+        "generated_kind_instances": sum(gen_members.values()),
+        "unresolved_references": unresolved_refs,
         "triples": len(kg.g),
         "class_census": dict(sorted(census.items())),
         "empty_classes": [c for c in classes if c not in census],

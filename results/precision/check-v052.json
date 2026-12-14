@@ -1,0 +1,14 @@
+{
+  "rahman": {
+    "found": 21,
+    "missing": 0
+  },
+  "gitops": {
+    "found": 30,
+    "missing": 0
+  },
+  "kubeobjects": {
+    "found": 40,
+    "missing": 0
+  }
+}

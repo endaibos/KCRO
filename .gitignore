@@ -34,3 +34,5 @@ ontology/kcro-abox-*-s2.ttl
 # large v0.5.0 builds: rebuild with src/instantiate_kcro.py / src/build_abox_partitioned.py
 ontology/kcro-abox-kubeobjects-v050.ttl
 ontology/kcro-abox-stack-v050.nt
+ontology/kcro-abox-kubeobjects-v052.ttl
+ontology/kcro-abox-stack-v052.nt

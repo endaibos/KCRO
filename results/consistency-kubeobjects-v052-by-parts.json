@@ -1,0 +1,415 @@
+{
+  "corpus": "kubeobjects-v052",
+  "parts": 50,
+  "verdicts": {
+    "consistent": 50
+  },
+  "objects": 75340,
+  "repositories": 3566,
+  "triples_sum_of_parts": 1012822,
+  "reasoner_seconds_total": 384.6,
+  "wall_clock_seconds": 415.1,
+  "note": "each part is a set of whole repositories; per-part consistency, not a proof for the union",
+  "records": [
+    {
+      "part": 1,
+      "repositories": 51,
+      "objects": 1509,
+      "triples": 19939,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.6
+    },
+    {
+      "part": 2,
+      "repositories": 36,
+      "objects": 1509,
+      "triples": 19374,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.5
+    },
+    {
+      "part": 3,
+      "repositories": 21,
+      "objects": 1514,
+      "triples": 20703,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.3
+    },
+    {
+      "part": 4,
+      "repositories": 42,
+      "objects": 1614,
+      "triples": 22782,
+      "verdict": "consistent",
+      "reasoner_seconds": 9.9
+    },
+    {
+      "part": 5,
+      "repositories": 57,
+      "objects": 1504,
+      "triples": 20209,
+      "verdict": "consistent",
+      "reasoner_seconds": 7.9
+    },
+    {
+      "part": 6,
+      "repositories": 49,
+      "objects": 1500,
+      "triples": 21689,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.4
+    },
+    {
+      "part": 7,
+      "repositories": 40,
+      "objects": 1574,
+      "triples": 17629,
+      "verdict": "consistent",
+      "reasoner_seconds": 4.3
+    },
+    {
+      "part": 8,
+      "repositories": 60,
+      "objects": 1500,
+      "triples": 18892,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.0
+    },
+    {
+      "part": 9,
+      "repositories": 47,
+      "objects": 1516,
+      "triples": 20186,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.1
+    },
+    {
+      "part": 10,
+      "repositories": 73,
+      "objects": 1514,
+      "triples": 21729,
+      "verdict": "consistent",
+      "reasoner_seconds": 10.6
+    },
+    {
+      "part": 11,
+      "repositories": 43,
+      "objects": 1512,
+      "triples": 19157,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.3
+    },
+    {
+      "part": 12,
+      "repositories": 50,
+      "objects": 1507,
+      "triples": 19416,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.6
+    },
+    {
+      "part": 13,
+      "repositories": 79,
+      "objects": 1627,
+      "triples": 22384,
+      "verdict": "consistent",
+      "reasoner_seconds": 10.0
+    },
+    {
+      "part": 14,
+      "repositories": 59,
+      "objects": 1557,
+      "triples": 22548,
+      "verdict": "consistent",
+      "reasoner_seconds": 10.6
+    },
+    {
+      "part": 15,
+      "repositories": 82,
+      "objects": 1530,
+      "triples": 19985,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.6
+    },
+    {
+      "part": 16,
+      "repositories": 60,
+      "objects": 1501,
+      "triples": 17720,
+      "verdict": "consistent",
+      "reasoner_seconds": 5.4
+    },
+    {
+      "part": 17,
+      "repositories": 53,
+      "objects": 1535,
+      "triples": 19315,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.6
+    },
+    {
+      "part": 18,
+      "repositories": 59,
+      "objects": 1550,
+      "triples": 19212,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.0
+    },
+    {
+      "part": 19,
+      "repositories": 78,
+      "objects": 1502,
+      "triples": 20203,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.0
+    },
+    {
+      "part": 20,
+      "repositories": 57,
+      "objects": 1502,
+      "triples": 19289,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.4
+    },
+    {
+      "part": 21,
+      "repositories": 69,
+      "objects": 1503,
+      "triples": 19852,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.7
+    },
+    {
+      "part": 22,
+      "repositories": 70,
+      "objects": 1516,
+      "triples": 22087,
+      "verdict": "consistent",
+      "reasoner_seconds": 10.4
+    },
+    {
+      "part": 23,
+      "repositories": 71,
+      "objects": 1510,
+      "triples": 19087,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.0
+    },
+    {
+      "part": 24,
+      "repositories": 60,
+      "objects": 1510,
+      "triples": 20006,
+      "verdict": "consistent",
+      "reasoner_seconds": 7.4
+    },
+    {
+      "part": 25,
+      "repositories": 74,
+      "objects": 1506,
+      "triples": 20867,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.4
+    },
+    {
+      "part": 26,
+      "repositories": 67,
+      "objects": 1515,
+      "triples": 19748,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.4
+    },
+    {
+      "part": 27,
+      "repositories": 79,
+      "objects": 1521,
+      "triples": 21182,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.3
+    },
+    {
+      "part": 28,
+      "repositories": 63,
+      "objects": 1555,
+      "triples": 20564,
+      "verdict": "consistent",
+      "reasoner_seconds": 7.3
+    },
+    {
+      "part": 29,
+      "repositories": 71,
+      "objects": 1596,
+      "triples": 22289,
+      "verdict": "consistent",
+      "reasoner_seconds": 9.8
+    },
+    {
+      "part": 30,
+      "repositories": 52,
+      "objects": 1515,
+      "triples": 19695,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.1
+    },
+    {
+      "part": 31,
+      "repositories": 69,
+      "objects": 1505,
+      "triples": 18879,
+      "verdict": "consistent",
+      "reasoner_seconds": 6.5
+    },
+    {
+      "part": 32,
+      "repositories": 94,
+      "objects": 1533,
+      "triples": 20884,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.0
+    },
+    {
+      "part": 33,
+      "repositories": 101,
+      "objects": 1578,
+      "triples": 21818,
+      "verdict": "consistent",
+      "reasoner_seconds": 9.2
+    },
+    {
+      "part": 34,
+      "repositories": 86,
+      "objects": 1511,
+      "triples": 19738,
+      "verdict": "consistent",
+      "reasoner_seconds": 7.7
+    },
+    {
+      "part": 35,
+      "repositories": 87,
+      "objects": 1558,
+      "triples": 20575,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.0
+    },
+    {
+      "part": 36,
+      "repositories": 73,
+      "objects": 1506,
+      "triples": 20747,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.1
+    },
+    {
+      "part": 37,
+      "repositories": 105,
+      "objects": 1523,
+      "triples": 21068,
+      "verdict": "consistent",
+      "reasoner_seconds": 7.8
+    },
+    {
+      "part": 38,
+      "repositories": 68,
+      "objects": 1595,
+      "triples": 20619,
+      "verdict": "consistent",
+      "reasoner_seconds": 7.3
+    },
+    {
+      "part": 39,
+      "repositories": 87,
+      "objects": 1503,
+      "triples": 21517,
+      "verdict": "consistent",
+      "reasoner_seconds": 9.3
+    },
+    {
+      "part": 40,
+      "repositories": 99,
+      "objects": 1514,
+      "triples": 20824,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.2
+    },
+    {
+      "part": 41,
+      "repositories": 110,
+      "objects": 1542,
+      "triples": 21866,
+      "verdict": "consistent",
+      "reasoner_seconds": 9.7
+    },
+    {
+      "part": 42,
+      "repositories": 131,
+      "objects": 1509,
+      "triples": 23296,
+      "verdict": "consistent",
+      "reasoner_seconds": 10.7
+    },
+    {
+      "part": 43,
+      "repositories": 84,
+      "objects": 1506,
+      "triples": 20714,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.2
+    },
+    {
+      "part": 44,
+      "repositories": 92,
+      "objects": 1511,
+      "triples": 21094,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.1
+    },
+    {
+      "part": 45,
+      "repositories": 68,
+      "objects": 1526,
+      "triples": 17691,
+      "verdict": "consistent",
+      "reasoner_seconds": 5.1
+    },
+    {
+      "part": 46,
+      "repositories": 85,
+      "objects": 1508,
+      "triples": 20657,
+      "verdict": "consistent",
+      "reasoner_seconds": 7.9
+    },
+    {
+      "part": 47,
+      "repositories": 103,
+      "objects": 1500,
+      "triples": 21744,
+      "verdict": "consistent",
+      "reasoner_seconds": 9.7
+    },
+    {
+      "part": 48,
+      "repositories": 128,
+      "objects": 1513,
+      "triples": 22310,
+      "verdict": "consistent",
+      "reasoner_seconds": 9.2
+    },
+    {
+      "part": 49,
+      "repositories": 78,
+      "objects": 1521,
+      "triples": 21002,
+      "verdict": "consistent",
+      "reasoner_seconds": 8.1
+    },
+    {
+      "part": 50,
+      "repositories": 46,
+      "objects": 554,
+      "triples": 8041,
+      "verdict": "consistent",
+      "reasoner_seconds": 1.9
+    }
+  ]
+}

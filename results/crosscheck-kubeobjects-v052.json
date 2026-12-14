@@ -1,0 +1,55 @@
+{
+  "source": "data/k8s_dataset",
+  "answers": {
+    "CQ1": {
+      "per_declaration": 296,
+      "per_object": 296,
+      "graph": 296,
+      "per_object_cronjob_as_mapper": 295
+    },
+    "CQ2": {
+      "per_declaration": 11755,
+      "per_object": 11755,
+      "graph": 11755,
+      "per_object_cronjob_as_mapper": 11598
+    },
+    "CQ3": {
+      "per_declaration": 8130,
+      "per_object": 8130,
+      "graph": 8130,
+      "per_object_cronjob_as_mapper": 8214
+    },
+    "CQ4": {
+      "per_declaration": 4054,
+      "per_object": 4054,
+      "graph": 4054,
+      "per_object_cronjob_as_mapper": 3980
+    },
+    "CQ5": {
+      "per_declaration": 2535,
+      "per_object": 2535,
+      "graph": 2535,
+      "per_object_cronjob_as_mapper": null
+    },
+    "CQ6": {
+      "per_declaration": 102,
+      "per_object": 79,
+      "graph": 79,
+      "per_object_cronjob_as_mapper": null
+    },
+    "CQ7": {
+      "per_declaration": 1210,
+      "per_object": 1210,
+      "graph": 1210,
+      "per_object_cronjob_as_mapper": null
+    },
+    "CQ8": {
+      "per_declaration": 607,
+      "per_object": 607,
+      "graph": 607,
+      "per_object_cronjob_as_mapper": null
+    }
+  },
+  "cronjobs": 230,
+  "unparseable_files": 0
+}

@@ -22,9 +22,10 @@ the corpus into machine-reasonable facts. **This repository is that layer.**
 | 0.3.0 | tag [`v0.3.0`](https://github.com/endaibos/KCRO/releases/tag/v0.3.0) | The released ontology (72 classes) and the knowledge graph built from KubeObjects (537,947 triples), as evaluated in the thesis (TScIT 45). |
 | 0.4.0 | branch `v0.4.0-provenance` | Experimental. Adds instance-level provenance (source repository, namespace) and the graph explorer. Superseded by 0.5.0, which contains it. |
 | 0.5.0 | tag [`v0.5.0`](https://github.com/endaibos/KCRO/releases/tag/v0.5.0), DOI [10.5281/zenodo.24981012](https://doi.org/10.5281/zenodo.24981012) | Extends the ontology to Kubernetes custom resources (87 classes) and evaluates it on four corpora. |
-| **0.5.1** | branch `main`, tag [`v0.5.1`](https://github.com/endaibos/KCRO/releases/tag/v0.5.1), DOI [10.5281/zenodo.25207397](https://doi.org/10.5281/zenodo.25207397) | 0.5.0 with fuller ontology metadata (creation date, citation, status, source, logo) and a corrected description. Same classes, axioms and graphs. The current release. |
+| 0.5.1 | tag [`v0.5.1`](https://github.com/endaibos/KCRO/releases/tag/v0.5.1), DOI [10.5281/zenodo.25207397](https://doi.org/10.5281/zenodo.25207397) | 0.5.0 with fuller ontology metadata (creation date, citation, status, source, logo) and a corrected description. Same classes, axioms and graphs. |
+| **0.5.2** | branch `main`, tag [`v0.5.2`](https://github.com/endaibos/KCRO/releases/tag/v0.5.2) | Revised modelling after an ontological review (below). All graphs and results rebuilt. The current release. |
 
-- Persistent ontology IRI: <https://w3id.org/kcro>. With content negotiation it returns the [documentation](https://endaibos.github.io/KCRO/) to a browser and Turtle, RDF/XML, JSON-LD or N-Triples to a client; `https://w3id.org/kcro/0.5.0` and `https://w3id.org/kcro/0.5.1` return those releases.
+- Persistent ontology IRI: <https://w3id.org/kcro>. With content negotiation it returns the [documentation](https://endaibos.github.io/KCRO/) to a browser and Turtle, RDF/XML, JSON-LD or N-Triples to a client; `https://w3id.org/kcro/0.5.0`, `/0.5.1` and `/0.5.2` return those releases.
 - Code and artefacts: <https://github.com/endaibos/KCRO>
 - Built on KubeObjects: <https://github.com/TheGrella/KubeObjects>
 - Licence: CC BY 4.0 for the ontology and graphs, MIT for the code; see [`LICENSE.md`](LICENSE.md)
@@ -45,18 +46,40 @@ the corpus into machine-reasonable facts. **This repository is that layer.**
 The 72 classes of 0.3.0 and the IRIs of their individuals are unchanged. The 0.3.0
 graph `ontology/kcro-abox.ttl` is kept as released.
 
+### What 0.5.2 changes
+
+- Every custom resource of a type KCRO does not model by hand instantiates a kind
+  generated for its API group and kind, under the category `CustomResource`
+  (e.g. `https://w3id.org/kcro/type/cert-manager.io/Certificate`), instead of one kind
+  for all of them.
+- A CRD `kcro:definesType` that kind (gUFO higher-order typing). The relator
+  `SchemaConformance` is replaced by this instantiation.
+- `ThreatAgent` is played through the roles `CompromisedContainer` (a `Container`) and
+  `ExternalAttacker` (a new kind `Person`), conferred by bearing a `ThreatCapability`.
+- A reference whose target has no manifest is recorded as `kcro:unresolvedReference` on
+  the referring object.
+- `runAsNonRoot` / `runAsUser` findings take each container's own setting into account
+  (0.5.0 read the pod only; on KubeObjects 15% of its AbsentRunAsNonRoot findings were in error).
+- Each relator's definition states what creates it and what it depends on, and the
+  documentation now shows every class definition with its gUFO meta-type.
+
+`UnmodelledCustomResource` and `SchemaConformance` are kept as deprecated classes. Coverage,
+relators and competency-question answers are unchanged; see
+[`results/portability-table-v052.md`](results/portability-table-v052.md).
+
 ### Results on four corpora
 
-| Corpus | Objects | Coverage, 0.3.0 | Coverage, 0.5.0 | Original relators resolved | Graph (triples) |
+| Corpus | Objects | Coverage, 0.3.0 | Coverage, 0.5.x | Original relators resolved | Graph, 0.5.2 (triples) |
 |---|---:|---:|---:|---:|---:|
-| KubeObjects | 75,340 | 80.7% | 94.7% | 99.1% | 995,725 |
-| Rahman et al. | 2,697 | 69.1% | 84.8% | 98.7% | 30,576 |
-| the-stack-yaml-k8s | 276,520 | 84.1% | 87.0% | 97.0% | 4,735,931 |
-| GitOps repositories | 16,284 | 38.3% | 83.0% | 96.5% | 114,487 |
+| KubeObjects | 75,340 | 80.7% | 94.7% | 99.1% | 998,286 |
+| Rahman et al. | 2,697 | 69.1% | 84.8% | 98.7% | 31,004 |
+| the-stack-yaml-k8s | 276,520 | 84.1% | 87.0% | 97.0% | 4,841,868 |
+| GitOps repositories | 16,284 | 38.3% | 83.0% | 96.5% | 115,611 |
 
 Coverage is the share of objects that KCRO assigns a class. The full figures, with
 the gain of each step, the new relators and the consistency checks, are in
-[`results/portability-table-v050.md`](results/portability-table-v050.md). How each
+[`results/portability-table-v050.md`](results/portability-table-v050.md), and what 0.5.2 changed in
+[`results/portability-table-v052.md`](results/portability-table-v052.md). How each
 corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 
 ---
@@ -65,9 +88,9 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 
 | Path | Content |
 |---|---|
-| [`ontology/kcro.ttl`](ontology/kcro.ttl) | The ontology (OWL 2 DL, 87 classes, grounded in [gUFO](http://purl.org/nemo/gufo)). |
+| [`ontology/kcro.ttl`](ontology/kcro.ttl) | The ontology (OWL 2 DL, 88 classes plus 2 deprecated, grounded in [gUFO](http://purl.org/nemo/gufo)). |
 | [`ontology/kcro-abox.ttl`](ontology/kcro-abox.ttl) | The released 0.3.0 knowledge graph (537,947 triples). |
-| `ontology/kcro-abox-*-v050.ttl` | The 0.5.0 graphs of the Rahman and GitOps corpora. The KubeObjects and Stack graphs are too large for the repository and are rebuilt (see below). |
+| `ontology/kcro-abox-*-v052.ttl` | The 0.5.2 graphs of the Rahman and GitOps corpora (the 0.5.0 graphs, `*-v050.ttl`, are kept). The KubeObjects and Stack graphs are too large for the repository and are rebuilt (see below). |
 | [`src/`](src/) | The mapper and the evaluation scripts (table below). |
 | [`results/`](results/) | Outputs of the evaluation. Start with [`results/README.md`](results/README.md). |
 | [`data/k8s_dataset/`](data/k8s_dataset/) | The KubeObjects corpus (Arrow, stored with Git LFS). |
@@ -98,22 +121,22 @@ Always pass `--out` to the mapper. Without it the mapper writes to
 `ontology/kcro-abox.ttl` and replaces the released 0.3.0 graph.
 
 ```bash
-# 1. Build the 0.5.0 graph of KubeObjects
+# 1. Build the 0.5.2 graph of KubeObjects
 python src/instantiate_kcro.py --arrow data/k8s_dataset \
-    --out ontology/kcro-abox-kubeobjects-v050.ttl --verify
+    --out ontology/kcro-abox-kubeobjects-v052.ttl --verify
 
 # 2. Coverage and relator resolution
 python src/portability_report.py --corpus kubeobjects --arrow data/k8s_dataset \
-    --abox ontology/kcro-abox-kubeobjects-v050.ttl \
-    --out results/portability-kubeobjects-v050.json
+    --abox ontology/kcro-abox-kubeobjects-v052.ttl \
+    --out results/portability-kubeobjects-v052.json
 
 # 3. The 14 competency questions
-python src/cq_runner.py --cqs --abox ontology/kcro-abox-kubeobjects-v050.ttl \
-    --out results/cqs-kubeobjects-v050.json
+python src/cq_runner.py --cqs --abox ontology/kcro-abox-kubeobjects-v052.ttl \
+    --out results/cqs-kubeobjects-v052.json
 
 # 4. Consistency (HermiT): a graph that ships with the repository, then KubeObjects by parts
-python src/consistency_check.py --abox ontology/kcro-abox-rahman-v050.ttl --corpus rahman-v050
-python src/consistency_by_parts.py --arrow data/k8s_dataset --corpus kubeobjects-v050
+python src/consistency_check.py --abox ontology/kcro-abox-rahman-v052.ttl --corpus rahman-v052
+python src/consistency_by_parts.py --arrow data/k8s_dataset --corpus kubeobjects-v052
 
 # 5. Check that the released 0.3.0 graph is unchanged (reads only)
 python src/verify_counts.py
@@ -133,7 +156,7 @@ the same graph.
 To browse a graph locally:
 
 ```bash
-KCRO_ABOX=ontology/kcro-abox-gitops-v050.ttl python src/kcro_server.py   # http://localhost:8000
+KCRO_ABOX=ontology/kcro-abox-gitops-v052.ttl python src/kcro_server.py   # http://localhost:8000
 ```
 
 ---
@@ -148,7 +171,7 @@ corpus:
   author       = {Dorneanu, Andrei},
   title        = {KCRO: Kubernetes Cybersecurity Research Ontology},
   year         = {2026},
-  version      = {0.5.1},
+  version      = {0.5.2},
   doi          = {10.5281/zenodo.24981011},
   howpublished = {\url{https://w3id.org/kcro}},
   note         = {Code: \url{https://github.com/endaibos/KCRO}. ORCID: 0009-0000-0969-772X}

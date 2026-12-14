@@ -354,9 +354,46 @@ metadata FOOPS! asked for. The prefix `kcro` is registered on prefix.cc and the 
 was submitted to LOV on the same day. Classes, axioms and graphs are unchanged: 912 triples
 (901 + 11 metadata), consistent with gUFO under HermiT. `docs/0.5.0/` stays as released.
 
+## 7c. Release 0.5.2: modelling revised after an ontological review (2026-12-15)
+
+A review of 0.5.0 against UFO raised four points. The changes:
+
+1. **Threat agents.** `ThreatAgent` was a role mixin with no role under it, and the example
+   attacker was typed directly as a Pod and a ThreatAgent. It is now played through the roles
+   `CompromisedContainer` (kind `Container`) and `ExternalAttacker` (new kind `Person`), and
+   `ThreatAgent ⊑ ∃hasSecurityAspect.ThreatCapability` states what confers it. The example
+   individual is a compromised container.
+2. **Custom resources.** `UnmodelledCustomResource` was one kind for hundreds of unrelated types
+   (416 on GitOps). The mapper now generates a kind per (API group, kind) under
+   `kcro:CustomResource`, at `https://w3id.org/kcro/type/<group>/<kind>` (percent-encoded; one
+   Stack manifest has the kind `${KIND}`). The generated kinds carry only a label: the domain of
+   `kcro:apiGroup` is `gufo:Endurant`, and putting it on a type made every graph inconsistent in
+   a first run.
+3. **Relators.** `SchemaConformance` is replaced by instantiation: a CRD `kcro:definesType` the
+   kind, which its resources instantiate (gUFO higher-order typing). Every relator's definition
+   now states what creates it and what it depends on (ServiceRouting: the EndpointSlice
+   membership). A reference whose target has no manifest is recorded as
+   `kcro:unresolvedReference` on the referring object; bindings stay relators, since a binding
+   is a Kubernetes object whose relata (e.g. `cluster-admin`) exist in the cluster.
+4. **Omissions.** `runAsNonRoot` and `runAsUser` were read from the pod only. A container's own
+   value overrides the pod's, and a pod-level finding is now recorded only if some container is
+   left with it. On KubeObjects this removes 1,952 of 12,948 AbsentRunAsNonRoot findings (15%).
+
+The documentation now shows every class definition: the classes are punned with their gUFO
+meta-type, and WIDOCO dropped their descriptions; `src/make_docs.py` renders from a copy with the
+meta-type moved into the description. `UnmodelledCustomResource` and `SchemaConformance` are kept as
+deprecated classes. The ontology has 88 classes in use (62 kinds, 14 categories, 6 phases,
+2 event types, 1 role mixin, 2 roles, 1 subkind), consistent with gUFO under HermiT.
+
+Every graph and result was rebuilt (`src/rebuild_v052.sh`). Coverage, relators and the 14 CQ
+answers are unchanged; graph sizes, consistency and timings are in
+`results/portability-table-v052.md`. CQ13's SPARQL was rewritten with `FILTER EXISTS`, because the
+plain join took 117 ms on Stack. The judged relator samples were not redrawn;
+`src/check_precision_v052.py` finds all 91 in the 0.5.2 graphs.
+
 ## 7b. Known gaps
 
-- **Released as 0.5.0 on 2026-12-08** (tag `v0.5.0`), and as 0.5.1 on 2026-12-14 (metadata only). Since 2026-12-09 the w3id redirects with
+- **Released as 0.5.0 on 2026-12-08** (tag `v0.5.0`), as 0.5.1 on 2026-12-14 (metadata only) and as 0.5.2 on 2026-12-15 (revised modelling, section 7c). Since 2026-12-09 the w3id redirects with
   content negotiation to the documentation and serialisations in `docs/` (GitHub Pages).
 - **No single-ABox consistency result** for KubeObjects or stack (per-part only).
 - **CQ9 is a lower bound**, and KubeObjects is deduplicated within repositories, not

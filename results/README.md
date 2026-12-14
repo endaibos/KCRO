@@ -1,6 +1,6 @@
 # Results
 
-Start with [`portability-table-v050.md`](portability-table-v050.md). It is the summary
+Start with [`portability-table-v052.md`](portability-table-v052.md), which lists what release 0.5.2 changed, and [`portability-table-v050.md`](portability-table-v050.md). It is the summary
 of the 0.5.0 evaluation: coverage, relators, graph sizes, consistency and competency
 questions on the four corpora. Every figure in it comes from one of the files below.
 
@@ -8,21 +8,21 @@ questions on the four corpora. Every figure in it comes from one of the files be
 
 | File | Produced by | Content |
 |---|---|---|
-| `portability-<corpus>-v050.json` | `src/portability_report.py` | Objects, coverage, relators (original and new, per class), custom resources and their CRDs, Flux source references. |
-| `cqs-<corpus>-v050.json` | `src/cq_runner.py --cqs --out` | Answers to the 14 competency questions (not run on Stack; its answers are in `sparql-stack-v050.json`). |
+| `portability-<corpus>-v05x.json` | `src/portability_report.py` | Objects, coverage, relators (original and new, per class), custom resources and their CRDs, Flux source references. |
+| `cqs-<corpus>-v05x.json` | `src/cq_runner.py --cqs --out` | Answers to the 14 competency questions (not run on Stack; its answers are in `sparql-stack-v05x.json`). |
 | `cqs-kubeobjects-v030.json` | `src/cq_runner.py --cqs --out` | The same questions on the released 0.3.0 graph, for comparison. |
-| `consistency-<corpus>-v050.json` | `src/consistency_check.py` | HermiT verdict, reasoning time and unsatisfiable classes for the ontology with one graph. |
+| `consistency-<corpus>-v05x.json` | `src/consistency_check.py` | HermiT verdict, reasoning time and unsatisfiable classes for the ontology with one graph. |
 | `consistency-tbox-only.json` | `src/consistency_check.py` | The same check for the ontology alone. |
-| `consistency-<corpus>-v050-by-parts.json` | `src/consistency_by_parts.py` | KubeObjects (50 parts) and Stack (175 parts) checked in groups of whole repositories. |
-| `consistency-kubeobjects-v050.json` | `src/consistency_check.py` | KubeObjects as a single graph: no result after 2,700 s. |
-| `sparql-<corpus>-v050.json` | `src/sparql_cqs.py` | The 14 questions as SPARQL on Oxigraph: answers, load time and query times, and a comparison with `cqs-<corpus>-v050.json`. |
-| `crosscheck-<corpus>-v050.json` | `src/crosscheck_cqs.py` | CQ1 to CQ8 recomputed from the raw manifests without the mapper, next to the graph's answers. |
+| `consistency-<corpus>-v05x-by-parts.json` | `src/consistency_by_parts.py` | KubeObjects (50 parts) and Stack (175 parts) checked in groups of whole repositories. |
+| `consistency-kubeobjects-v05x.json` | `src/consistency_check.py` | KubeObjects as a single graph: no result after 2,700 s. |
+| `sparql-<corpus>-v05x.json` | `src/sparql_cqs.py` | The 14 questions as SPARQL on Oxigraph: answers, load time and query times, and a comparison with `cqs-<corpus>-v05x.json`. |
+| `crosscheck-<corpus>-v05x.json` | `src/crosscheck_cqs.py` | CQ1 to CQ8 recomputed from the raw manifests without the mapper, next to the graph's answers. |
 | `precision/relators-<corpus>.md`, `.json` | `src/sample_relators.py` | Random samples of relators, each with the two manifests it links, for judging by hand. Verdicts are filled in on the `.md` sheets. |
 | `precision/README.md` | sheets above | Precision per corpus with 95% Wilson lower bounds: 91 of 91 correct. |
 | `foops-v050.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-09 | FAIR assessment of the published ontology: overall score 0.8125 and every check. |
 | `foops-v051.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-14 | FOOPS! assessment of release 0.5.1: 91.7%. Only the two public-registry checks fail (LOV submission under review). |
-| `rebuild-v050-status.txt` | `src/rebuild_v050.sh` | One line per step of the last full rebuild, with its outcome and duration. |
-| `census-stack-v050.json` | `src/build_abox_partitioned.py` | Individuals per class in the Stack graph. |
+| `rebuild-v05x-status.txt` | `src/rebuild_v050.sh`, `src/rebuild_v052.sh` | One line per step of the last full rebuild, with its outcome and duration. |
+| `census-stack-v05x.json` | `src/build_abox_partitioned.py` | Individuals per class in the Stack graph. |
 
 `<corpus>` is one of `kubeobjects`, `rahman`, `stack`, `gitops`. The GitOps corpus
 also has two subsets: `gitops-crd` (repositories that contain Flux or Argo CD
@@ -56,3 +56,5 @@ used by the summary table.
   order 1, 3, 2.
 
 The matching graphs are in `ontology/earlier-runs/`.
+
+File names ending in `-v052` are the results of release 0.5.2 (rebuilt with `src/rebuild_v052.sh`); `-v050` files are kept as the record of release 0.5.0, which the 0.5.2 results reproduce except for graph sizes and run-as-root findings (`portability-table-v052.md`). `precision/check-v052.json` (`src/check_precision_v052.py`) confirms that every judged relator is in the 0.5.2 graphs.

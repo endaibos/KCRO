@@ -30,9 +30,9 @@ vulnerability as a special disposition."""@en ;
 literature grounding are the author's. Claude (Anthropic) was used as an assistant for ontology review
 and refactoring (the v0.3.0 meta-typing and existential bearer restrictions), for formalising and
 executing the competency-question SPARQL queries, and for documentation. All AI-assisted changes were reviewed by the author; OWL 2 DL consistency was verified by the author with HermiT in Protege."""@en ;
-                         owl:versionIRI <https://w3id.org/kcro/0.5.1> ;
-                         owl:priorVersion <https://w3id.org/kcro/0.5.0> ;
-                         owl:versionInfo "0.5.1" ;
+                         owl:versionIRI <https://w3id.org/kcro/0.5.2> ;
+                         owl:priorVersion <https://w3id.org/kcro/0.5.1> ;
+                         owl:versionInfo "0.5.2" ;
                          dcterms:identifier "https://doi.org/10.5281/zenodo.24981011" ;
                          dcterms:bibliographicCitation "Dorneanu, A. C. (2026). KCRO: Kubernetes Cybersecurity Research Ontology. Zenodo. https://doi.org/10.5281/zenodo.24981011" ;
                          dcterms:created "2026-05" ;
@@ -40,8 +40,8 @@ executing the competency-question SPARQL queries, and for documentation. All AI-
                          foaf:logo <https://endaibos.github.io/KCRO/kcro-logo.svg> ;
                          dcterms:source <https://doi.org/10.1145/3793302.3793317> , <https://github.com/TheGrella/KubeObjects> ;
                          dcterms:issued "2026-06-10"^^xsd:date ;
-                         dcterms:modified "2026-12-14"^^xsd:date ;
-                         dcterms:description "An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 18 inter-resource reference types, modelled through ten relator classes and the two RBAC binding kinds, with a COVER-style risk layer."@en ;
+                         dcterms:modified "2026-12-15"^^xsd:date ;
+                         dcterms:description "An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 18 inter-resource reference types, modelled through nine relator classes, the two RBAC binding kinds and the instantiation of the type a CRD defines. Every custom resource of a type KCRO does not model by hand instantiates a kind generated for its API group and kind, with a COVER-style risk layer."@en ;
                          dcterms:publisher "University of Twente"@en ;
                          vann:preferredNamespacePrefix "kcro" ;
                          vann:preferredNamespaceUri "https://w3id.org/kcro#" ;
@@ -149,6 +149,14 @@ kcro:exploits rdf:type owl:ObjectProperty ;
               rdfs:label "exploits"@en .
 
 
+###  https://w3id.org/kcro#definesType
+kcro:definesType rdf:type owl:ObjectProperty ;
+                 rdfs:domain kcro:CustomResourceDefinition ;
+                 rdfs:range gufo:Kind ;
+                 rdfs:comment "Links a CustomResourceDefinition to the kind it adds to the Kubernetes API (spec.group and spec.names.kind). The value is a class that is also an instance of gufo:Kind, following gUFO's higher-order typing; the custom resources of that type are its instances. The relation between a custom resource and its CRD is therefore instantiation, not a relator: a resource conforms to the schema of the CRD that defines the kind it instantiates."@en ;
+                 rdfs:label "defines type"@en .
+
+
 ###  https://w3id.org/kcro#hasSecurityAspect
 kcro:hasSecurityAspect rdf:type owl:ObjectProperty ;
                        owl:inverseOf gufo:inheresIn ;
@@ -177,6 +185,14 @@ kcro:apiGroup rdf:type owl:DatatypeProperty ;
               rdfs:range xsd:string ;
               rdfs:label "API group"@en ;
               rdfs:comment "The DNS-style Kubernetes API group the object belongs to, taken from the group part of apiVersion. The empty string denotes the core group (apiVersion: v1). On a CustomResourceDefinition this is spec.group, the group the CRD declares, not apiextensions.k8s.io."@en .
+
+
+###  https://w3id.org/kcro#unresolvedReference
+kcro:unresolvedReference rdf:type owl:DatatypeProperty ;
+                         rdfs:domain gufo:Endurant ;
+                         rdfs:range xsd:string ;
+                         rdfs:label "unresolved reference"@en ;
+                         rdfs:comment "A reference the object makes, written kind/name, to an object that has no manifest in the corpus, such as a RoleBinding naming the built-in ClusterRole cluster-admin or a pod naming a ServiceAccount created elsewhere. A reference is recorded as a fact about the referring object; a relator is minted only when both ends are in the graph. A binding is the exception: it is a Kubernetes object, and its relata exist in the cluster even when the graph does not contain them."@en .
 
 
 ###  https://w3id.org/kcro#apiVersion
@@ -245,7 +261,7 @@ kcro:resourceKind rdf:type owl:DatatypeProperty ;
                   rdfs:domain gufo:Endurant ;
                   rdfs:range xsd:string ;
                   rdfs:label "resource kind"@en ;
-                  rdfs:comment "The manifest's kind string. On a CustomResourceDefinition this is spec.names.kind, the kind the CRD declares. Carrying (apiGroup, resourceKind) on both a custom resource and its CRD makes them joinable in SPARQL even where the kcro:SchemaConformance relator could not be minted."@en .
+                  rdfs:comment "The manifest's kind string. On a CustomResourceDefinition this is spec.names.kind, the kind the CRD declares. Carrying (apiGroup, resourceKind) on both a custom resource and its CRD makes them joinable in SPARQL even where the CRD is not in the corpus."@en .
 
 
 #################################################################
@@ -418,7 +434,11 @@ kcro:CustomResource rdf:type owl:Class ;
 
 ###  https://w3id.org/kcro#UnmodelledCustomResource
 kcro:UnmodelledCustomResource rdf:type owl:Class ;
-                              rdfs:subClassOf kcro:CustomResource .
+                              rdfs:subClassOf kcro:CustomResource ;
+                              owl:deprecated "true"^^xsd:boolean ;
+                              rdfs:label "UnmodelledCustomResource"@en ;
+                              rdfs:comment "Deprecated in 0.5.2. Until 0.5.1 the single kind of every custom resource of a type KCRO does not model by hand. Since 0.5.2 such a resource instantiates a kind generated for its API group and kind, under kcro:CustomResource; see that class."@en ;
+                              rdfs:seeAlso kcro:CustomResource .
 
 
 ###  https://w3id.org/kcro#CustomResourceDefinition
@@ -749,7 +769,11 @@ kcro:RunAsNonRootDisabled rdf:type owl:Class ;
 
 ###  https://w3id.org/kcro#SchemaConformance
 kcro:SchemaConformance rdf:type owl:Class ;
-                       rdfs:subClassOf kcro:KubernetesRelation .
+                       rdfs:subClassOf kcro:KubernetesRelation ;
+                       owl:deprecated "true"^^xsd:boolean ;
+                       rdfs:label "SchemaConformance"@en ;
+                       rdfs:comment "Deprecated in 0.5.2. Until 0.5.1 a relator between a custom resource and the CustomResourceDefinition of its type. Since 0.5.2 this is instantiation: the resource instantiates a kind, and the CRD kcro:definesType that kind; see kcro:definesType."@en ;
+                       rdfs:seeAlso kcro:definesType .
 
 
 ###  https://w3id.org/kcro#Secret
@@ -804,7 +828,28 @@ kcro:StatefulSet rdf:type owl:Class ;
 
 ###  https://w3id.org/kcro#ThreatAgent
 kcro:ThreatAgent rdf:type owl:Class ;
-                 rdfs:subClassOf gufo:Object .
+                 rdfs:subClassOf gufo:Object ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty kcro:hasSecurityAspect ;
+                                   owl:someValuesFrom kcro:ThreatCapability
+                                 ] .
+
+
+###  https://w3id.org/kcro#CompromisedContainer
+kcro:CompromisedContainer rdf:type owl:Class ;
+                          rdfs:subClassOf kcro:Container ,
+                                          kcro:ThreatAgent .
+
+
+###  https://w3id.org/kcro#Person
+kcro:Person rdf:type owl:Class ;
+            rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://w3id.org/kcro#ExternalAttacker
+kcro:ExternalAttacker rdf:type owl:Class ;
+                      rdfs:subClassOf kcro:Person ,
+                                      kcro:ThreatAgent .
 
 
 ###  https://w3id.org/kcro#ThreatCapability
@@ -948,11 +993,6 @@ kcro:CronJob rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/kcro#CustomResource
 kcro:CustomResource rdf:type owl:NamedIndividual ,
                               gufo:Category .
-
-
-###  https://w3id.org/kcro#UnmodelledCustomResource
-kcro:UnmodelledCustomResource rdf:type owl:NamedIndividual ,
-                                       gufo:Kind .
 
 
 ###  https://w3id.org/kcro#CustomResourceDefinition
@@ -1132,11 +1172,6 @@ kcro:RoleBinding rdf:type owl:NamedIndividual ,
                           gufo:Kind .
 
 
-###  https://w3id.org/kcro#SchemaConformance
-kcro:SchemaConformance rdf:type owl:NamedIndividual ,
-                                gufo:Kind .
-
-
 ###  https://w3id.org/kcro#Secret
 kcro:Secret rdf:type owl:NamedIndividual ,
                      gufo:Kind .
@@ -1185,6 +1220,27 @@ kcro:StatefulSet rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/kcro#ThreatAgent
 kcro:ThreatAgent rdf:type owl:NamedIndividual ,
                           gufo:RoleMixin .
+
+
+###  https://w3id.org/kcro#CompromisedContainer
+kcro:CompromisedContainer rdf:type owl:NamedIndividual ,
+                                   gufo:Role ;
+                          rdfs:label "Compromised Container"@en ;
+                          rdfs:comment "The role a container plays while it bears a threat capability, for example after an attacker gained code execution in it. A gufo:Role specialising the kind Container and the role mixin ThreatAgent."@en .
+
+
+###  https://w3id.org/kcro#Person
+kcro:Person rdf:type owl:NamedIndividual ,
+                     gufo:Kind ;
+            rdfs:label "Person"@en ;
+            rdfs:comment "A human being. In KCRO only the bearer of the role ExternalAttacker; not a Kubernetes object."@en .
+
+
+###  https://w3id.org/kcro#ExternalAttacker
+kcro:ExternalAttacker rdf:type owl:NamedIndividual ,
+                               gufo:Role ;
+                      rdfs:label "External Attacker"@en ;
+                      rdfs:comment "The role a person plays while bearing a threat capability against the cluster from outside it. A gufo:Role specialising the kind Person and the role mixin ThreatAgent."@en .
 
 
 ###  https://w3id.org/kcro#ThreatCapability
@@ -1341,9 +1397,9 @@ kcro:exampleAdminVuln rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/kcro#exampleAttacker
 kcro:exampleAttacker rdf:type owl:NamedIndividual ,
-                              kcro:Pod ,
-                              kcro:ThreatAgent ;
-                     rdfs:label "compromised workload"@en .
+                              kcro:CompromisedContainer ;
+                     gufo:isProperPartOf kcro:examplePod ;
+                     rdfs:label "compromised container"@en .
 
 
 ###  https://w3id.org/kcro#exampleBinding
@@ -1437,11 +1493,7 @@ kcro:ContainerImage rdfs:comment "The software artifact a container runs. The br
 kcro:CronJob rdfs:label "CronJob"@en .
 
 
-kcro:UnmodelledCustomResource rdfs:comment "A custom resource of a type that KCRO does not model specifically: an instance of a resource type added to the Kubernetes API by a CustomResourceDefinition, other than the eight typed GitOps kinds. A gufo:Kind. Its identity principle is the one the Kubernetes API applies to every object: API group, kind, namespace and name. The type the manifest states is kept in kcro:apiGroup, kcro:apiVersion and kcro:resourceKind."@en ;
-                              rdfs:label "UnmodelledCustomResource"@en .
-
-
-kcro:CustomResource rdfs:comment "An instance of a resource type added to the Kubernetes API by a CustomResourceDefinition. A gufo:Category: it is rigid and groups kinds, the eight typed GitOps kinds and kcro:UnmodelledCustomResource. Every instance of it instantiates one of those kinds, as UFO requires. Deliberately NOT disjoint from the five functional groupings, so a specific custom-resource kind may be refined into one of them later."@en ;
+kcro:CustomResource rdfs:comment "An instance of a resource type added to the Kubernetes API by a CustomResourceDefinition. A gufo:Category: it is rigid and groups kinds, the eight typed GitOps kinds and one kind per other custom resource type, generated from the data in the namespace https://w3id.org/kcro/type/ and keyed on API group and kind (e.g. https://w3id.org/kcro/type/cert-manager.io/Certificate). Every instance of it instantiates exactly one of those kinds, as UFO requires, and the CustomResourceDefinition that declares the type kcro:definesType that kind. Deliberately NOT disjoint from the five functional groupings, so a specific custom-resource kind may be refined into one of them later."@en ;
                     rdfs:label "CustomResource"@en ;
                     skos:scopeNote "The open-category instantiation target for third-party kinds. Admission criterion: the manifest's apiVersion carries a DNS-style API group that is neither a native Kubernetes group nor a client-side-only group. Deliberately descoped native kinds (PersistentVolumeClaim, PodDisruptionBudget, Namespace) are not custom resources and are not typed here." .
 
@@ -1605,7 +1657,7 @@ kcro:ServiceRouting rdfs:label "Service Routing"@en ;
 kcro:StatefulSet rdfs:label "StatefulSet"@en .
 
 
-kcro:ThreatAgent rdfs:comment "An entity (e.g. a compromised container, an external attacker) bearing a threat capability. RoleMixin: 'threat agent' is a relational role played by objects of various kinds."@en ;
+kcro:ThreatAgent rdfs:comment "An object that bears a threat capability. A gufo:RoleMixin: it is played through roles of different kinds, kcro:CompromisedContainer (a Container) and kcro:ExternalAttacker (a Person), and the relation that confers it is bearing a kcro:ThreatCapability. The risk layer is not instantiated by the mapper; the graphs contain no threat agents."@en ;
                  rdfs:label "Threat Agent"@en .
 
 
@@ -1678,28 +1730,25 @@ kcro:Job rdfs:comment "A workload kind that runs one or more pods to completion.
 kcro:NetworkResource rdfs:comment "Abstract grouping of Kubernetes kinds that govern network exposure and connectivity, such as Service, Ingress, and NetworkPolicy."@en .
 kcro:ReplicaSet rdfs:comment "A workload kind that maintains a stable set of replica pods. Usually managed by a Deployment. Modelled as a workload-management resource kind."@en .
 kcro:Role rdfs:comment "A namespace-scoped RBAC role: a named set of permission rules applying within a single namespace. Modelled as a permission resource kind."@en .
-kcro:SchemaConformance rdfs:comment "A relator reifying the conformance of a custom resource to the CustomResourceDefinition that admits its type to the API server. Mediates the custom resource and the CRD. Materialised only where the declaring CRD is present in the same repository, following the mapper's mint-on-resolve convention, so a custom resource whose CRD is installed elsewhere adds no under-mediated relator."@en ;
-                       rdfs:label "SchemaConformance"@en ;
-                       skos:scopeNote "CustomResource -> CustomResourceDefinition, matching the resource's apiVersion group and kind against the CRD's spec.group and spec.names.kind. Reported as crd_linkage_rate rather than folded into the relator resolution rate." .
 
 
 kcro:Secret rdfs:comment "A Kubernetes object holding confidential data such as credentials or tokens, consumed by pods as environment variables or mounted files. Modelled as a data resource kind."@en .
 kcro:Service rdfs:comment "A Kubernetes object that exposes a set of pods as a network service via a stable address and a label selector. Modelled as a network resource kind."@en .
 kcro:ServiceAccount rdfs:comment "An identity that pods assume to authenticate to the Kubernetes API. Modelled as an identity resource kind."@en .
-kcro:SourceReference rdfs:comment "A relator reifying the dependency of a Flux delivery resource on the source it pulls content from. Mediates the referring resource and the referenced source object. Materialised only where that source is declared in the same repository, following the mapper's mint-on-resolve convention, so a reference to a source installed elsewhere adds no under-mediated relator."@en ;
+kcro:SourceReference rdfs:comment "A relator reifying the dependency of a Flux delivery resource on the source it pulls content from. Mediates the referring resource and the referenced source object. Materialised only where that source is declared in the same repository, following the mapper's mint-on-resolve convention, so a reference to a source installed elsewhere adds no under-mediated relator. Created when the Flux controller fetches the artifact from the source, and holds while both exist."@en ;
                      rdfs:label "SourceReference"@en ;
                      skos:scopeNote "FluxKustomization/HelmRelease -> GitRepository/OCIRepository/HelmRepository/HelmChart, read from spec.sourceRef, spec.chart.spec.sourceRef and spec.chartRef. 1,030 such references in the gitops corpus, 560 resolving in-repo." .
 
 
 kcro:StatefulSet rdfs:comment "A workload kind that manages stateful pods with stable identities and persistent storage. Modelled as a workload-management resource kind."@en .
-kcro:EnvReference rdfs:comment "A relator reifying a pod's consumption of a ConfigMap or Secret as environment variables; encodes containers[].envFrom[].configMapRef / .secretRef. Mediates the pod and the referenced data resource."@en .
-kcro:IdentityAssignment rdfs:comment "A relator reifying the assignment of a ServiceAccount identity to a pod; encodes spec.serviceAccountName. Mediates the pod and the ServiceAccount."@en .
-kcro:ImageReference rdfs:comment "A relator reifying a container's use of a container image; encodes containers[].image. Mediates the container and the ContainerImage."@en .
-kcro:IngressBackend rdfs:comment "A relator reifying an Ingress rule routing to a backend Service; encodes spec.rules[].http.paths[].backend.service.name. Mediates the Ingress and the Service."@en .
-kcro:NetworkPolicyScope rdfs:comment "A relator reifying the set of pods a NetworkPolicy applies to; encodes spec.podSelector.matchLabels resolved against pod labels. Mediates the NetworkPolicy and each selected pod."@en .
-kcro:ServiceRouting rdfs:comment "A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod."@en .
-kcro:VolumeMount rdfs:comment "A relator reifying a pod's mounting of a ConfigMap or Secret as a volume; encodes spec.volumes[].secret/.configMap. Mediates the pod and the referenced data resource."@en .
-kcro:WorkloadManagement rdfs:comment "A relator reifying a controller's management of a pod template; encodes spec.template. Mediates the workload controller and the managed pod."@en .
+kcro:EnvReference rdfs:comment "A relator reifying a pod's consumption of a ConfigMap or Secret as environment variables; encodes containers[].envFrom[].configMapRef / .secretRef. Mediates the pod and the referenced data resource. Created when the kubelet injects the data into a container at start, and holds while both exist."@en .
+kcro:IdentityAssignment rdfs:comment "A relator reifying the assignment of a ServiceAccount identity to a pod; encodes spec.serviceAccountName. Mediates the pod and the ServiceAccount. Created when the pod is admitted with the ServiceAccount's identity, and holds while both exist."@en .
+kcro:ImageReference rdfs:comment "A relator reifying a container's use of a container image; encodes containers[].image. Mediates the container and the ContainerImage. Created when the kubelet pulls the image for the container."@en .
+kcro:IngressBackend rdfs:comment "A relator reifying an Ingress rule routing to a backend Service; encodes spec.rules[].http.paths[].backend.service.name. Mediates the Ingress and the Service. Created when the ingress controller configures the route to the Service, and holds while both exist."@en .
+kcro:NetworkPolicyScope rdfs:comment "A relator reifying the set of pods a NetworkPolicy applies to; encodes spec.podSelector.matchLabels resolved against pod labels. Mediates the NetworkPolicy and each selected pod. Created when the network plugin enforces the policy on a selected pod, and holds while both exist; as for ServiceRouting, matching labels is the condition and not the relationship."@en .
+kcro:ServiceRouting rdfs:comment "A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod. The relationship is the Service's endpoint membership: the endpoints controller lists each selected pod in the Service's EndpointSlices, an entry with its own properties (readiness, ports) that exists while both the Service and the pod do. Matching labels is the condition under which it is created, not the relationship itself, so it is reified as a relator and not as a comparative relation."@en .
+kcro:VolumeMount rdfs:comment "A relator reifying a pod's mounting of a ConfigMap or Secret as a volume; encodes spec.volumes[].secret/.configMap. Mediates the pod and the referenced data resource. Created when the kubelet mounts the data into the pod, and holds while both exist."@en .
+kcro:WorkloadManagement rdfs:comment "A relator reifying a controller's management of a pod template; encodes spec.template. Mediates the workload controller and the managed pod. Created when the controller creates or adopts the pod (recorded in its ownerReferences), and holds while both exist."@en .
 kcro:ClusterIPExposure rdfs:comment "The exposure quality of a Service of type ClusterIP, reachable only within the cluster. A value-neutral fact, not a vulnerability."@en .
 kcro:ExternalNameExposure rdfs:comment "The exposure quality of a Service of type ExternalName, which maps to an external DNS name. A value-neutral fact, not a vulnerability."@en .
 kcro:LoadBalancerExposure rdfs:comment "The exposure quality of a Service of type LoadBalancer, provisioned with an external load balancer and reachable from outside the cluster. A value-neutral fact, not a vulnerability."@en .
@@ -1714,7 +1763,7 @@ kcro:cweId rdfs:comment "Associates a KCRO vulnerability class with the identifi
 ###  Descriptions added in 0.5.0 for terms that carried only a label
 kcro:AbsentIngressTLS rdfs:comment "An Ingress that declares no spec.tls section, so the routes it exposes are served without TLS. An omission: the vulnerability is the absence of the field."@en .
 kcro:AbsentResourceLimit rdfs:comment "A container that declares no resources.limits, so its CPU and memory use is unbounded. An omission: the vulnerability is the absence of the field."@en .
-kcro:AbsentRunAsNonRoot rdfs:comment "A pod whose securityContext does not set runAsNonRoot, so nothing prevents its containers from running as root. An omission: the vulnerability is the absence of the field."@en .
+kcro:AbsentRunAsNonRoot rdfs:comment "The disposition of a pod to run a container as root, grounded in a missing setting: for at least one container, neither the container's securityContext nor the pod's sets runAsNonRoot (a container's own value overrides the pod's). The absence itself does not inhere in anything; what inheres in the pod is the disposition it leaves. Recording it as an individual is a pragmatic choice so that queries about omissions need no negation."@en .
 kcro:AddedLinuxCapabilities rdfs:comment "A container whose securityContext adds Linux capabilities (capabilities.add is set) beyond the runtime default."@en .
 kcro:AutomountTokenEnabled rdfs:comment "A pod that does not set automountServiceAccountToken to false, so the ServiceAccount token is mounted into it by default. An omission: the vulnerability is the absence of the field."@en .
 kcro:ContainerRunAsRoot rdfs:comment "A container whose securityContext sets runAsUser to 0, i.e. explicitly runs as root."@en .

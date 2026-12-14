@@ -15,6 +15,12 @@ declarations for imported terms):
   kcro.nt       N-Triples
   kcro-logo.svg logo (copy of ontology/kcro-logo.svg, the foaf:logo of the ontology)
 
+Every class of KCRO is also an individual, an instance of its gUFO meta-type (gUFO's
+higher-order typing). WIDOCO then shows no description for any class, so the HTML is
+generated from a copy in which each class's meta-type is moved into its description
+("gUFO meta-type: Kind."). The serialisations are not affected: they hold the ontology
+as it is.
+
 The same files are written to docs/<version>/, a frozen copy for the version IRI.
 docs/ is served by GitHub Pages, and https://w3id.org/kcro redirects to it with
 content negotiation (rules in perma-id/w3id.org, ids/kcro/.htaccess).
@@ -27,8 +33,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from rdflib import Graph, URIRef
-from rdflib.namespace import OWL
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import OWL, RDF, RDFS
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "ontology" / "kcro.ttl"
@@ -38,10 +44,39 @@ OUT = ROOT / "docs"
 ONT = URIRef("https://w3id.org/kcro")
 
 
-def widoco(jar, dest):
+GUFO = "http://purl.org/nemo/gufo#"
+
+
+def docs_copy(g, path):
+    """The ontology as WIDOCO should render it: classes without their meta-type
+    individual, the meta-type stated in the description instead."""
+    d = Graph()
+    for t in g:
+        d.add(t)
+    for c in set(d.subjects(RDF.type, OWL.Class)):
+        metas = [m for m in d.objects(c, RDF.type) if str(m).startswith(GUFO)]
+        if not metas:
+            continue
+        note = "gUFO meta-type: " + ", ".join(sorted(str(m)[len(GUFO):] for m in metas)) + "."
+        for m in metas:
+            d.remove((c, RDF.type, m))
+        d.remove((c, RDF.type, OWL.NamedIndividual))
+        comments = list(d.objects(c, RDFS.comment))
+        if comments:
+            old = comments[0]
+            d.remove((c, RDFS.comment, old))
+            d.add((c, RDFS.comment, Literal(f"{old} {note}", lang=old.language)))
+        else:
+            d.add((c, RDFS.comment, Literal(note, lang="en")))
+    d.serialize(path, format="turtle")
+
+
+def widoco(jar, dest, g):
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "out"
-        subprocess.run(["java", "-jar", str(jar), "-ontFile", str(SRC), "-confFile", str(CONF),
+        ont = Path(tmp) / "kcro-docs.ttl"
+        docs_copy(g, ont)
+        subprocess.run(["java", "-jar", str(jar), "-ontFile", str(ont), "-confFile", str(CONF),
                         "-outFolder", str(out), "-webVowl", "-uniteSections",
                         "-includeAnnotationProperties", "-ignoreIndividuals",
                         "-excludeIntroduction", "-rewriteAll"],
@@ -76,13 +111,13 @@ def main():
     for p in versions:                       # earlier frozen versions survive a rebuild
         if p.name != version:
             shutil.move(str(p), tmp_versions / p.name)
-    widoco(a.widoco, OUT)
+    widoco(a.widoco, OUT, g)
     for p in tmp_versions.iterdir():
         shutil.move(str(p), OUT / p.name)
     keep.write_text("")
     serialise(g, OUT)
 
-    widoco(a.widoco, frozen)
+    widoco(a.widoco, frozen, g)
     serialise(g, frozen)
     print(f"docs/ and docs/{version}/ written from {SRC.name} ({len(g):,} triples)")
 

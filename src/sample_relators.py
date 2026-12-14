@@ -33,7 +33,7 @@ import instantiate_kcro as ik  # noqa: E402
 
 JUDGED = ("ServiceRouting", "NetworkPolicyScope", "IdentityAssignment", "VolumeMount",
           "EnvReference", "IngressBackend", "RoleBinding", "ClusterRoleBinding",
-          "SchemaConformance", "SourceReference")
+          "SourceReference")
 
 
 class Recording(ik.KCROGraph):

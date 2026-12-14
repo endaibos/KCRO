@@ -60,6 +60,7 @@ AI DISCLOSURE
 """
 
 import argparse, hashlib, json, sys
+from urllib.parse import quote
 from pathlib import Path
 import yaml
 from rdflib import Graph, Namespace, URIRef, Literal, RDF, RDFS, OWL
@@ -72,6 +73,9 @@ GUFO = Namespace("http://purl.org/nemo/gufo#")
 DATA = Namespace("https://w3id.org/kcro/data#")     # the ABox (instances)
 PROV = Namespace("http://www.w3.org/ns/prov#")      # provenance (v0.4.0)
 ABOX_IRI = URIRef("https://w3id.org/kcro/data")     # ontology header of the ABox file
+# Kinds generated from the data (0.5.2): one gufo:Kind per (API group, kind) of a custom
+# resource that KCRO does not model by hand, e.g. <https://w3id.org/kcro/type/cert-manager.io/Certificate>.
+TYPE = Namespace("https://w3id.org/kcro/type/")
 
 # ---------------------------------------------------------------- kind -> KCRO class
 KIND_CLASS = {
@@ -102,9 +106,14 @@ GROUP_KIND_CLASS = {
     ("argoproj.io",                 "ApplicationSet"): "ArgoApplicationSet",
 }
 
-# Every kind whose instances are custom resources: the kind for unmodelled types and
-# the eight typed Flux / Argo CD kinds (all under the category kcro:CustomResource). All of them are checked against their defining CRD.
-CUSTOM_RESOURCE_CLASSES = ("UnmodelledCustomResource",) + tuple(
+# Marker returned by kcro_class_for() for a custom resource of a type KCRO does not model
+# by hand. Such an object is typed with a kind generated for its (API group, kind), not
+# with a class of the ontology (see KCROGraph.cr_kind).
+GENERATED = "GeneratedKind"
+
+# Every class whose instances are custom resources: the generated kinds and the eight
+# typed Flux / Argo CD kinds, all under the category kcro:CustomResource.
+CUSTOM_RESOURCE_CLASSES = (GENERATED,) + tuple(
     c for c in GROUP_KIND_CLASS.values() if c != "CustomResourceDefinition")
 
 # Flux source kinds a delivery resource can point at. Indexed per repository, so a
@@ -165,12 +174,14 @@ ENABLE_OPEN_CATEGORY = True
 RELATOR_CLASSES = (
     "RoleBinding", "ClusterRoleBinding", "WorkloadManagement", "IdentityAssignment",
     "VolumeMount", "EnvReference", "ImageReference", "ServiceRouting",
-    "NetworkPolicyScope", "IngressBackend", "SourceReference", "SchemaConformance")
+    "NetworkPolicyScope", "IngressBackend", "SourceReference")
 
-# Relators added in v0.5.0. They are only minted when their target is found, so they
-# can never be under-mediated; their quality is reported as the share of references
-# that resolve, separately from the original relators.
-NEW_RELATOR_CLASSES = ("SourceReference", "SchemaConformance")
+# Relator added in v0.5.0. It is only minted when its target is found, so it can never
+# be under-mediated; its quality is reported as the share of references that resolve,
+# separately from the original relators. (0.5.0 also had a SchemaConformance relator
+# between a custom resource and its CRD; since 0.5.2 that link is instantiation: the
+# resource instantiates a kind, and the CRD kcro:definesType that kind.)
+NEW_RELATOR_CLASSES = ("SourceReference",)
 
 # ---------------------------------------------------------------- IRI minting
 def _h(*parts):
@@ -205,7 +216,7 @@ def kcro_class_for(kind, doc):
         return KIND_CLASS[kind]               # unchanged 17-kind behaviour
     if ENABLE_OPEN_CATEGORY and "." in g \
             and g not in NATIVE_GROUPS and g not in NON_CLUSTER_GROUPS:
-        return "UnmodelledCustomResource"     # a gufo:Kind under the category CustomResource
+        return GENERATED                      # a generated gufo:Kind under kcro:CustomResource
     return None
 
 def pod_template(kind, spec):
@@ -219,6 +230,12 @@ def pod_template(kind, spec):
     if kind == "CronJob":
         spec = d(d(spec.get("jobTemplate")).get("spec"))
     return d(spec.get("template"))
+
+def type_iri(group, kind):
+    """The generated kind for a custom resource type, keyed on (API group, kind).
+    Both parts are percent-encoded: a manifest's kind can be anything, including an
+    unrendered template such as ${KIND}."""
+    return TYPE[f"{quote(group, safe='.-')}/{quote(kind, safe='.-_')}"]
 
 def child_iri(parent, suffix, *extra):
     return DATA[f"{suffix}-{_h(parent, suffix, *extra)}"]
@@ -237,7 +254,7 @@ class KCROGraph:
         # indexes for second-pass reference resolution, scoped per (repo, namespace)
         self.by_name = {}                 # (repo, ns, kind, name) -> IRI
         self.by_gk = {}                   # (repo, ns, group, kind, name) -> IRI, group-keyed
-        self.crd_by_gk = {}               # (repo, group, kind) -> CRD IRI, for SchemaConformance
+        self.kinds_minted = set()         # generated kinds already declared in this graph
         self.flux_src = {}                # (repo, ns, kind, name) -> IRI, Flux sources
         self.unnameable = 0               # new-class objects skipped for want of a name
         self.pods_by_label = {}           # (repo, ns) -> [(labels_dict, pod_iri)]
@@ -251,6 +268,32 @@ class KCROGraph:
         if (indiv, RDF.type, KCRO[cls]) not in self.g:
             self.counts[cls] = self.counts.get(cls, 0) + 1
         self.g.add((indiv, RDF.type, KCRO[cls]))
+
+    def cr_kind(self, group, kind):
+        """Declare (once) the generated kind of a custom resource type and return it.
+
+        The kind is a class (owl:Class), and also an instance of gufo:Kind, as every
+        class of the ontology is: gUFO's higher-order typing. It specialises the
+        category kcro:CustomResource, so every custom resource instantiates exactly one
+        kind. Its IRI depends on the type only, so every graph and every part of a
+        partitioned build declares the same class with the same triples."""
+        t = type_iri(group, kind)
+        if t not in self.kinds_minted:
+            self.kinds_minted.add(t)
+            self.g.add((t, RDF.type, OWL.Class))
+            self.g.add((t, RDF.type, OWL.NamedIndividual))
+            self.g.add((t, RDF.type, GUFO.Kind))
+            self.g.add((t, RDFS.subClassOf, KCRO.CustomResource))
+            # only a label: kcro:apiGroup and kcro:resourceKind have the domain
+            # gufo:Endurant, and a type is not an endurant
+            self.g.add((t, RDFS.label, Literal(f"{group}/{kind}")))
+        return t
+
+    def unresolved(self, src, kind, name):
+        """Record a reference whose target has no manifest in the corpus. The reference
+        is a fact about the referring object; no relator is minted for it."""
+        if src is not None and name:
+            self.g.add((src, KCRO.unresolvedReference, Literal(f"{kind}/{name}")))
 
     def repo(self, repo_name):
         """Mint (once) the Repository individual for a source repo and return it.
@@ -312,9 +355,15 @@ class KCROGraph:
             o = obj_iri(repo, kind, ns, name)         # unchanged IRIs for the 17
             self.by_name[(repo, ns, kind, name)] = o
         else:
-            o = ext_obj_iri(cls, repo, group, kind, ns, name)
+            o = ext_obj_iri("CustomResource" if cls == GENERATED else cls, repo, group, kind, ns, name)
             self.by_gk[(repo, ns, group, kind, name)] = o
-        self.add_type(o, cls)
+        if cls == GENERATED:
+            t = self.cr_kind(group, kind)
+            if (o, RDF.type, t) not in self.g:
+                self.counts[GENERATED] = self.counts.get(GENERATED, 0) + 1
+            self.g.add((o, RDF.type, t))
+        else:
+            self.add_type(o, cls)
         self.g.add((o, RDFS.label, Literal(f"{kind}/{name}", lang="en")))
         self.provenance(o, repo, ns)              # source repo + namespace
         if src:                                   # file and commit, where the corpus has them
@@ -340,8 +389,6 @@ class KCROGraph:
             self.flux_src[(repo, ns, kind, name)] = o
         if cls in ("FluxKustomization", "HelmRelease"):
             self._defer_source(repo, ns, o, spec)
-        if cls in CUSTOM_RESOURCE_CLASSES:
-            self.deferred.append(("crdtype", o, repo, group, kind))
 
         if not native17:
             # The rules below read the spec of the 17 native kinds. An object that only
@@ -363,12 +410,13 @@ class KCROGraph:
             self._defer_netpol(repo, ns, o, spec)
 
     def _crd(self, repo, o, spec):
-        """Record the type a CustomResourceDefinition declares and index it.
+        """Record the type a CustomResourceDefinition declares.
 
-        The index stays REPO-SCOPED on purpose. A corpus-wide index would raise
-        CRD linkage, but build_abox_partitioned.py is exact only because no edge
-        crosses a repository boundary, so a global index would make the
-        partitioned and unpartitioned builds disagree."""
+        The CRD kcro:definesType the kind its instances instantiate: a hand-modelled
+        class for the eight Flux / Argo CD types, else the generated kind. This is
+        instantiation, not a relator: a custom resource is an instance of the type the
+        CRD defines. The link needs no lookup, so it crosses no repository boundary
+        and the partitioned build stays exact."""
         group = spec.get("group")
         names = spec.get("names") or {}
         declared = names.get("kind") if isinstance(names, dict) else None
@@ -379,7 +427,11 @@ class KCROGraph:
             # values written in ingest() so the join key is the declared type.
             self.g.set((o, KCRO.apiGroup, Literal(group)))
             self.g.set((o, KCRO.resourceKind, Literal(declared)))
-            self.crd_by_gk[(repo, group, declared)] = o
+            known = GROUP_KIND_CLASS.get((group, declared))
+            if known and known != "CustomResourceDefinition":
+                self.g.add((o, KCRO.definesType, KCRO[known]))
+            elif "." in group and group not in NATIVE_GROUPS and group not in NON_CLUSTER_GROUPS:
+                self.g.add((o, KCRO.definesType, self.cr_kind(group, declared)))
         if isinstance(scope, str):
             self.g.add((o, KCRO.datasetKey, Literal(f"crd.scope={scope}")))
 
@@ -417,11 +469,20 @@ class KCROGraph:
         psc = podspec.get("securityContext")
         if not isinstance(psc, dict):
             psc = {}
-        if "runAsNonRoot" not in psc:
+        # runAsNonRoot and runAsUser can be set on the pod and on each container, and a
+        # container's own value overrides the pod's. A pod-level finding is recorded only
+        # if some container is left with it: a pod whose containers all set
+        # runAsNonRoot: true is not flagged (until 0.5.1 it was).
+        def csc_of(c):
+            x = c.get("securityContext") if isinstance(c, dict) else None
+            return x if isinstance(x, dict) else {}
+        conts = [c for c in (podspec.get("containers") or []) if isinstance(c, dict)] or [{}]
+        nonroot = [csc_of(c).get("runAsNonRoot", psc.get("runAsNonRoot")) for c in conts]
+        if any(v is None for v in nonroot):
             self.aspect(pod, "AbsentRunAsNonRoot", "pod.securityContext.runAsNonRoot=missing")
-        elif psc.get("runAsNonRoot") is False:
+        if any(v is False for v in nonroot):
             self.aspect(pod, "RunAsNonRootDisabled", "pod.securityContext.runAsNonRoot=false")
-        if psc.get("runAsUser") == 0:
+        if psc.get("runAsUser") == 0 and any("runAsUser" not in csc_of(c) for c in conts):
             self.aspect(pod, "PodRunAsRoot", "pod.securityContext.runAsUser=0")
 
         # volumes -> VolumeMount relators (Secret / ConfigMap).
@@ -574,39 +635,42 @@ class KCROGraph:
                 _, pod, repo, ns, saname = ref
                 sa = self.by_name.get((repo, ns, "ServiceAccount", saname))
                 if sa: self.relator("IdentityAssignment", pod, sa)
+                else: self.unresolved(pod, "ServiceAccount", saname)
             elif tag in ("volume", "env"):
                 _, pod, repo, ns, tkind, tname = ref
                 tgt = self.by_name.get((repo, ns, tkind, tname))
                 if tgt:
                     self.relator("VolumeMount" if tag == "volume" else "EnvReference", pod, tgt)
+                else:
+                    self.unresolved(pod, tkind, tname)
             elif tag == "bindrole":
                 binding, repo, ns, rk, rn = ref[1], ref[2], ref[3], ref[4], ref[5]
                 tgt = self.by_name.get((repo, ns, rk, rn)) or self.by_name.get((repo, "default", rk, rn))
                 if tgt: self.g.add((binding, GUFO.mediates, tgt))
+                else: self.unresolved(binding, rk, rn)
             elif tag == "bindsubj":
                 binding, repo, ns, saname = ref[1], ref[2], ref[3], ref[4]
                 sa = self.by_name.get((repo, ns, "ServiceAccount", saname))
                 if sa: self.g.add((binding, GUFO.mediates, sa))
+                else: self.unresolved(binding, "ServiceAccount", saname)
             elif tag in ("route", "netpol"):
                 src, repo, ns, sel = ref[1], ref[2], ref[3], ref[4]
                 cls = "ServiceRouting" if tag == "route" else "NetworkPolicyScope"
                 for labels, pod in self.pods_by_label.get((repo, ns), []):
                     if sel and all(labels.get(k) == v for k, v in sel.items()):
                         self.relator(cls, src, pod, key=str(sorted(sel.items())))
-            elif tag == "crdtype":
-                _, cr, repo, group, kind = ref
-                tgt = self.crd_by_gk.get((repo, group, kind))
-                if tgt:
-                    self.relator("SchemaConformance", cr, tgt)
             elif tag == "fluxsrc":
                 _, src, repo, ns, tkind, tname = ref
                 tgt = self.flux_src.get((repo, ns, tkind, tname))
                 if tgt:
                     self.relator("SourceReference", src, tgt)
+                else:
+                    self.unresolved(src, tkind, tname)
             elif tag == "ingress":
                 ing, repo, ns, svc = ref[1], ref[2], ref[3], ref[4]
                 tgt = self.by_name.get((repo, ns, "Service", svc))
                 if tgt: self.relator("IngressBackend", ing, tgt)
+                else: self.unresolved(ing, "Service", svc)
 
     # -- audit: relators mediating fewer than two entities ------------------
     def under_mediated(self):
