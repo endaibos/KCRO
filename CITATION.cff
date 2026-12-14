@@ -4,8 +4,11 @@ title: "KCRO: Kubernetes Cybersecurity Research Ontology"
 type: dataset
 version: "0.5.1"
 date-released: "2026-12-14"
-doi: "10.5281/zenodo.24981011"
+doi: "10.5281/zenodo.25207397"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25207397"
+    description: "This version (0.5.1)"
   - type: doi
     value: "10.5281/zenodo.24981012"
     description: "Version 0.5.0, the version evaluated in the ESWC 2027 submission"
