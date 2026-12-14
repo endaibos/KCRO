@@ -10,6 +10,8 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @base <https://w3id.org/kcro#> .
 
 <https://w3id.org/kcro> rdf:type owl:Ontology ;
@@ -28,12 +30,18 @@ vulnerability as a special disposition."""@en ;
 literature grounding are the author's. Claude (Anthropic) was used as an assistant for ontology review
 and refactoring (the v0.3.0 meta-typing and existential bearer restrictions), for formalising and
 executing the competency-question SPARQL queries, and for documentation. All AI-assisted changes were reviewed by the author; OWL 2 DL consistency was verified by the author with HermiT in Protege."""@en ;
-                         owl:versionIRI <https://w3id.org/kcro/0.5.0> ;
-                         owl:versionInfo "0.5.0" ;
-                         dcterms:identifier "https://doi.org/10.5281/zenodo.24981012" ;
+                         owl:versionIRI <https://w3id.org/kcro/0.5.1> ;
+                         owl:priorVersion <https://w3id.org/kcro/0.5.0> ;
+                         owl:versionInfo "0.5.1" ;
+                         dcterms:identifier "https://doi.org/10.5281/zenodo.24981011" ;
+                         dcterms:bibliographicCitation "Dorneanu, A. C. (2026). KCRO: Kubernetes Cybersecurity Research Ontology. Zenodo. https://doi.org/10.5281/zenodo.24981011" ;
+                         dcterms:created "2026-05" ;
+                         bibo:status "Released"@en ;
+                         foaf:logo <https://endaibos.github.io/KCRO/kcro-logo.svg> ;
+                         dcterms:source <https://doi.org/10.1145/3793302.3793317> , <https://github.com/TheGrella/KubeObjects> ;
                          dcterms:issued "2026-06-10"^^xsd:date ;
-                         dcterms:modified "2026-12-08"^^xsd:date ;
-                         dcterms:description "An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 20 inter-resource relationship types reified as relators, with a COVER-style risk layer."@en ;
+                         dcterms:modified "2026-12-14"^^xsd:date ;
+                         dcterms:description "An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 18 inter-resource reference types, modelled through ten relator classes and the two RBAC binding kinds, with a COVER-style risk layer."@en ;
                          dcterms:publisher "University of Twente"@en ;
                          vann:preferredNamespacePrefix "kcro" ;
                          vann:preferredNamespaceUri "https://w3id.org/kcro#" ;
@@ -42,6 +50,22 @@ executing the competency-question SPARQL queries, and for documentation. All AI-
 #################################################################
 #    Annotation properties
 #################################################################
+
+###  http://purl.org/dc/terms/bibliographicCitation
+dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+dcterms:created rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/status
+bibo:status rdf:type owl:AnnotationProperty .
+
+
+###  http://xmlns.com/foaf/0.1/logo
+foaf:logo rdf:type owl:AnnotationProperty .
+
 
 ###  http://purl.org/dc/terms/creator
 dcterms:creator rdf:type owl:AnnotationProperty .

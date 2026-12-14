@@ -2,13 +2,13 @@ cff-version: 1.2.0
 message: "If you use KCRO, please cite it as below, together with the KubeObjects corpus."
 title: "KCRO: Kubernetes Cybersecurity Research Ontology"
 type: dataset
-version: "0.5.0"
-date-released: "2026-12-08"
-doi: "10.5281/zenodo.24981012"
+version: "0.5.1"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.24981011"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24981012"
-    description: "This version (0.5.0)"
+    description: "Version 0.5.0, the version evaluated in the ESWC 2027 submission"
   - type: doi
     value: "10.5281/zenodo.24981011"
     description: "All versions; resolves to the latest"
@@ -32,6 +32,7 @@ abstract: >-
   a knowledge graph instantiated from the KubeObjects corpus and a deterministic mapping
   pipeline. Version 0.5.0 adds custom resources, GitOps delivery kinds and
   instance-level provenance, and is validated on three further corpora.
+  Version 0.5.1 adds ontology header metadata (creation date, citation, status, source and logo) and corrects the count of reference types in the description; the classes, axioms and graphs are those of 0.5.0.
 references:
   - type: conference-paper
     title: "KubeObjects: A Dataset of Real-World Kubernetes Objects"

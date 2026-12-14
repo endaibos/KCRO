@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/kcro#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/kcro#","name":"KCRO: Kubernetes Cybersecurity Research Ontology", "headline":"KCRO is an OWL 2 DL ontology of Kubernetes configuration security, grounded in the gUFO foundational ontology. It types Kubernetes resources, models security findings as aspects that inhere in their bearer (so that a missing field is a fact in the graph), and models resolved references between resources as relators. A deterministic pipeline maps manifests into knowledge graphs; see the repository.", "datePublished":"2026-06-10", "dateModified":"2026-12-08", "version":"0.5.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Andrei Cristian Dorneanu","url":"https://orcid.org/0009-0000-0969-772X"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/kcro#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/kcro#","name":"KCRO: Kubernetes Cybersecurity Research Ontology", "headline":"KCRO is an OWL 2 DL ontology of Kubernetes configuration security, grounded in the gUFO foundational ontology. It types Kubernetes resources, models security findings as aspects that inhere in their bearer (so that a missing field is a fact in the graph), and models resolved references between resources as relators. A deterministic pipeline maps manifests into knowledge graphs; see the repository.", "datePublished":"2026-06-10", "dateModified":"2026-12-14", "version":"0.5.1", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Andrei Cristian Dorneanu","url":"https://orcid.org/0009-0000-0969-772X"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
@@ -75,17 +75,20 @@ $(function(){
 <div class="head">
 <div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
 <h1>KCRO: Kubernetes Cybersecurity Research Ontology</h1>
-<h2>Release: 2026-12-08</h2>
+<img src="https://endaibos.github.io/KCRO/kcro-logo.svg" width="50/">
+<h2>Release: 2026-12-14</h2>
 
 
 <dl>
-<dt>Modified on: 2026-12-08</dt>
+<dt>Modified on: 2026-12-14</dt>
 <dt>This version:</dt>
-<dd><a href="https://w3id.org/kcro/0.5.0">https://w3id.org/kcro/0.5.0</a></dd>
+<dd><a href="https://w3id.org/kcro/0.5.1">https://w3id.org/kcro/0.5.1</a></dd>
 <dt>Latest version:</dt>
 <dd><a href="https://w3id.org/kcro">https://w3id.org/kcro</a></dd>
+<dt>Previous version:</dt>
+<dd><a href="https://w3id.org/kcro/0.5.0">https://w3id.org/kcro/0.5.0</a></dd>
 <dt>Revision:</dt>
-<dd>0.5.0</dd>
+<dd>0.5.1</dd>
 <dt>Issued on:</dt>
 <dd>2026-06-10</dd>
 <dt>Authors:</dt>
@@ -108,9 +111,9 @@ $(function(){
 </a>
 <br/></dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
 <!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
-<dd>Dorneanu, A. C. (2026). KCRO: Kubernetes Cybersecurity Research Ontology (version 0.5.0). Zenodo. https://doi.org/10.5281/zenodo.24981012</dd>
+<dd>Dorneanu, A. C. (2026). KCRO: Kubernetes Cybersecurity Research Ontology. Zenodo. https://doi.org/10.5281/zenodo.24981011</dd>
 <dt>DOI:</dt>
-<dd><a href="http://dx.doi.org/10.5281/zenodo.24981012"><img src ="https://img.shields.io/badge/DOI-10.5281/zenodo.24981012-blue.svg" alt="10.5281/zenodo.24981012" /></a></dd>
+<dd><a href="http://dx.doi.org/10.5281/zenodo.24981011"><img src ="https://img.shields.io/badge/DOI-10.5281/zenodo.24981011-blue.svg" alt="10.5281/zenodo.24981011" /></a></dd>
 </dl>
 
 <a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
@@ -632,7 +635,17 @@ This ontology has the following classes and properties.</span>
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     class="hlist">
    <li>
+      <a href="#http://purl.org/dc/terms/bibliographicCitation" title="http://purl.org/dc/terms/bibliographicCitation">
+         <span>bibliographic Citation</span>
+      </a>
+   </li>
+   <li>
       <a href="#corpusCount" title="https://w3id.org/kcro#corpusCount">corpus count</a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/created" title="http://purl.org/dc/terms/created">
+         <span>created</span>
+      </a>
    </li>
    <li>
       <a href="#http://purl.org/dc/terms/creator" title="http://purl.org/dc/terms/creator">
@@ -648,7 +661,8 @@ This ontology has the following classes and properties.</span>
       </a>
    </li>
    <li>
-      <a href="#http://www.w3.org/2004/02/skos/core#editorialNote" title="http://www.w3.org/2004/02/skos/core#editorialNote">
+      <a href="#http://www.w3.org/2004/02/skos/core#editorialNote"
+         title="http://www.w3.org/2004/02/skos/core#editorialNote">
          <span>editorial Note</span>
       </a>
    </li>
@@ -663,6 +677,11 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#http://purl.org/dc/terms/issued" title="http://purl.org/dc/terms/issued">
          <span>issued</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://xmlns.com/foaf/0.1/logo" title="http://xmlns.com/foaf/0.1/logo">
+         <span>logo</span>
       </a>
    </li>
    <li>
@@ -697,6 +716,11 @@ This ontology has the following classes and properties.</span>
       </a>
    </li>
    <li>
+      <a href="#http://purl.org/ontology/bibo/status" title="http://purl.org/ontology/bibo/status">
+         <span>status</span>
+      </a>
+   </li>
+   <li>
       <a href="#http://purl.org/dc/terms/title" title="http://purl.org/dc/terms/title">
          <span>title</span>
       </a>
@@ -709,7 +733,7 @@ This ontology has the following classes and properties.</span>
 <!--DESCRIPTION SECTION-->
     <div id="description"><h2 id="desc" class="list">KCRO: Kubernetes Cybersecurity Research Ontology: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
 
-<span class="markdown">An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 20 inter-resource relationship types reified as relators, with a COVER-style risk layer.</span></div>
+<span class="markdown">An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 18 inter-resource reference types, modelled through ten relator classes and the two RBAC binding kinds, with a COVER-style risk layer.</span></div>
    
 
 <!--CROSSREF SECTION-->
@@ -2543,7 +2567,9 @@ This section provides details for each class and property defined by KCRO: Kuber
 </div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="annotationproperties">
  <h3 id="annotationproperties" class="list">Annotation Properties</h3>
  <ul class="hlist">
+  <li><a href="#http://purl.org/dc/terms/bibliographicCitation" title="http://purl.org/dc/terms/bibliographicCitation"> <span>bibliographic Citation</span> </a></li>
   <li><a href="#corpusCount" title="https://w3id.org/kcro#corpusCount">corpus count</a></li>
+  <li><a href="#http://purl.org/dc/terms/created" title="http://purl.org/dc/terms/created"> <span>created</span> </a></li>
   <li><a href="#http://purl.org/dc/terms/creator" title="http://purl.org/dc/terms/creator"> <span>creator</span> </a></li>
   <li><a href="#datasetKey" title="https://w3id.org/kcro#datasetKey">dataset key</a></li>
   <li><a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description"> <span>description</span> </a></li>
@@ -2551,20 +2577,30 @@ This section provides details for each class and property defined by KCRO: Kuber
   <li><a href="#groundingNote" title="https://w3id.org/kcro#groundingNote">grounding note</a></li>
   <li><a href="#http://purl.org/dc/terms/identifier" title="http://purl.org/dc/terms/identifier"> <span>identifier</span> </a></li>
   <li><a href="#http://purl.org/dc/terms/issued" title="http://purl.org/dc/terms/issued"> <span>issued</span> </a></li>
+  <li><a href="#http://xmlns.com/foaf/0.1/logo" title="http://xmlns.com/foaf/0.1/logo"> <span>logo</span> </a></li>
   <li><a href="#http://www.w3.org/2004/02/skos/core#note" title="http://www.w3.org/2004/02/skos/core#note"> <span>note</span> </a></li>
   <li><a href="#http://purl.org/vocab/vann/preferredNamespacePrefix" title="http://purl.org/vocab/vann/preferredNamespacePrefix"> <span>preferred Namespace Prefix</span> </a></li>
   <li><a href="#http://purl.org/vocab/vann/preferredNamespaceUri" title="http://purl.org/vocab/vann/preferredNamespaceUri"> <span>preferred Namespace Uri</span> </a></li>
   <li><a href="#http://purl.org/dc/terms/publisher" title="http://purl.org/dc/terms/publisher"> <span>publisher</span> </a></li>
   <li><a href="#http://www.w3.org/2004/02/skos/core#scopeNote" title="http://www.w3.org/2004/02/skos/core#scopeNote"> <span>scope Note</span> </a></li>
   <li><a href="#http://purl.org/dc/terms/source" title="http://purl.org/dc/terms/source"> <span>source</span> </a></li>
+  <li><a href="#http://purl.org/ontology/bibo/status" title="http://purl.org/ontology/bibo/status"> <span>status</span> </a></li>
   <li><a href="#http://purl.org/dc/terms/title" title="http://purl.org/dc/terms/title"> <span>title</span> </a></li>
  </ul>
+ <div class="entity" id="http://purl.org/dc/terms/bibliographicCitation">
+  <h3>bibliographic Citation<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/bibliographicCitation</p>
+ </div>
  <div class="entity" id="corpusCount">
   <h3>corpus count<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/kcro#corpusCount</p>
   <div class="comment">
    <span class="markdown">Number of objects/manifests exhibiting this finding in the KubeObjects corpus (75,390 deduplicated objects).</span>
   </div>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/created">
+  <h3>created<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/created</p>
  </div>
  <div class="entity" id="http://purl.org/dc/terms/creator">
   <h3>creator<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
@@ -2600,6 +2636,10 @@ This section provides details for each class and property defined by KCRO: Kuber
   <h3>issued<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> http://purl.org/dc/terms/issued</p>
  </div>
+ <div class="entity" id="http://xmlns.com/foaf/0.1/logo">
+  <h3>logo<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://xmlns.com/foaf/0.1/logo</p>
+ </div>
  <div class="entity" id="http://www.w3.org/2004/02/skos/core#note">
   <h3>note<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#note</p>
@@ -2624,6 +2664,10 @@ This section provides details for each class and property defined by KCRO: Kuber
   <h3>source<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> http://purl.org/dc/terms/source</p>
  </div>
+ <div class="entity" id="http://purl.org/ontology/bibo/status">
+  <h3>status<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/ontology/bibo/status</p>
+ </div>
  <div class="entity" id="http://purl.org/dc/terms/title">
   <h3>title<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> http://purl.org/dc/terms/title</p>
@@ -2645,6 +2689,13 @@ This section provides details for each class and property defined by KCRO: Kuber
 <span class="markdown">
 Add your references here. It is recommended to have them as a list.</span>
 
+</div>
+   
+
+<!--CHANGELOG SECTION-->
+   <div id="changelog"><div id="changelog">
+<h2 id="changes" class="list">Changes from last version</h2>
+</div>
 </div>
 <div id="acknowledgments">
 <h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>

@@ -344,9 +344,19 @@ The released graph `ontology/kcro-abox.ttl` is untouched (537,947 triples, check
 `src/verify_counts.py`). Since the first two fixes change the mapper, it is rebuilt
 exactly only from tag `v0.3.0`.
 
+## 7a2. Release 0.5.1: ontology metadata (2026-12-14)
+
+The ontology header gains `dcterms:created` (2026-05), `dcterms:bibliographicCitation`,
+`bibo:status`, `foaf:logo`, `dcterms:source` (the KubeObjects paper and repository) and
+`owl:priorVersion` 0.5.0, and its description now counts 18 reference types modelled
+through ten relator classes and the two RBAC binding kinds (it said 20). These are the
+metadata FOOPS! asked for. The prefix `kcro` is registered on prefix.cc and the ontology
+was submitted to LOV on the same day. Classes, axioms and graphs are unchanged: 912 triples
+(901 + 11 metadata), consistent with gUFO under HermiT. `docs/0.5.0/` stays as released.
+
 ## 7b. Known gaps
 
-- **Released as 0.5.0 on 2026-12-08** (tag `v0.5.0`). Since 2026-12-09 the w3id redirects with
+- **Released as 0.5.0 on 2026-12-08** (tag `v0.5.0`), and as 0.5.1 on 2026-12-14 (metadata only). Since 2026-12-09 the w3id redirects with
   content negotiation to the documentation and serialisations in `docs/` (GitHub Pages).
 - **No single-ABox consistency result** for KubeObjects or stack (per-part only).
 - **CQ9 is a lower bound**, and KubeObjects is deduplicated within repositories, not

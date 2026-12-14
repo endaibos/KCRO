@@ -21,9 +21,10 @@ the corpus into machine-reasonable facts. **This repository is that layer.**
 |---|---|---|
 | 0.3.0 | tag [`v0.3.0`](https://github.com/endaibos/KCRO/releases/tag/v0.3.0) | The released ontology (72 classes) and the knowledge graph built from KubeObjects (537,947 triples), as evaluated in the thesis (TScIT 45). |
 | 0.4.0 | branch `v0.4.0-provenance` | Experimental. Adds instance-level provenance (source repository, namespace) and the graph explorer. Superseded by 0.5.0, which contains it. |
-| **0.5.0** | branch `main`, tag [`v0.5.0`](https://github.com/endaibos/KCRO/releases/tag/v0.5.0), DOI [10.5281/zenodo.24981012](https://doi.org/10.5281/zenodo.24981012) | Extends the ontology to Kubernetes custom resources (87 classes) and evaluates it on four corpora. The current release. |
+| 0.5.0 | tag [`v0.5.0`](https://github.com/endaibos/KCRO/releases/tag/v0.5.0), DOI [10.5281/zenodo.24981012](https://doi.org/10.5281/zenodo.24981012) | Extends the ontology to Kubernetes custom resources (87 classes) and evaluates it on four corpora. |
+| **0.5.1** | branch `main`, tag [`v0.5.1`](https://github.com/endaibos/KCRO/releases/tag/v0.5.1) | 0.5.0 with fuller ontology metadata (creation date, citation, status, source, logo) and a corrected description. Same classes, axioms and graphs. The current release. |
 
-- Persistent ontology IRI: <https://w3id.org/kcro>. With content negotiation it returns the [documentation](https://endaibos.github.io/KCRO/) to a browser and Turtle, RDF/XML, JSON-LD or N-Triples to a client; `https://w3id.org/kcro/0.5.0` returns that release.
+- Persistent ontology IRI: <https://w3id.org/kcro>. With content negotiation it returns the [documentation](https://endaibos.github.io/KCRO/) to a browser and Turtle, RDF/XML, JSON-LD or N-Triples to a client; `https://w3id.org/kcro/0.5.0` and `https://w3id.org/kcro/0.5.1` return those releases.
 - Code and artefacts: <https://github.com/endaibos/KCRO>
 - Built on KubeObjects: <https://github.com/TheGrella/KubeObjects>
 - Licence: CC BY 4.0 for the ontology and graphs, MIT for the code; see [`LICENSE.md`](LICENSE.md)
@@ -147,8 +148,8 @@ corpus:
   author       = {Dorneanu, Andrei},
   title        = {KCRO: Kubernetes Cybersecurity Research Ontology},
   year         = {2026},
-  version      = {0.5.0},
-  doi          = {10.5281/zenodo.24981012},
+  version      = {0.5.1},
+  doi          = {10.5281/zenodo.24981011},
   howpublished = {\url{https://w3id.org/kcro}},
   note         = {Code: \url{https://github.com/endaibos/KCRO}. ORCID: 0009-0000-0969-772X}
 }

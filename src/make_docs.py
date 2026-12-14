@@ -13,6 +13,7 @@ declarations for imported terms):
   kcro.owl      RDF/XML
   kcro.jsonld   JSON-LD
   kcro.nt       N-Triples
+  kcro-logo.svg logo (copy of ontology/kcro-logo.svg, the foaf:logo of the ontology)
 
 The same files are written to docs/<version>/, a frozen copy for the version IRI.
 docs/ is served by GitHub Pages, and https://w3id.org/kcro redirects to it with
@@ -31,6 +32,7 @@ from rdflib.namespace import OWL
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "ontology" / "kcro.ttl"
+LOGO = ROOT / "ontology" / "kcro-logo.svg"
 CONF = ROOT / "ontology" / "widoco.properties"
 OUT = ROOT / "docs"
 ONT = URIRef("https://w3id.org/kcro")
@@ -56,6 +58,7 @@ def serialise(g, dest):
     g.serialize(dest / "kcro.owl", format="pretty-xml")
     g.serialize(dest / "kcro.jsonld", format="json-ld", indent=1)
     g.serialize(dest / "kcro.nt", format="nt", encoding="utf-8")
+    shutil.copyfile(LOGO, dest / "kcro-logo.svg")
 
 
 def main():
