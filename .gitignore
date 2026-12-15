@@ -36,3 +36,6 @@ ontology/kcro-abox-kubeobjects-v050.ttl
 ontology/kcro-abox-stack-v050.nt
 ontology/kcro-abox-kubeobjects-v052.ttl
 ontology/kcro-abox-stack-v052.nt
+
+# run logs (the status summaries rebuild-v05x-status.txt are kept)
+results/*.log

@@ -1,0 +1,61 @@
+{
+  "kubeobjects": {
+    "original_relators": 66134,
+    "resolved_relators": 65514,
+    "under_mediated_bindings": 620,
+    "missed_references_not_relators": 1469,
+    "missed_by_target_kind": {
+      "Secret": 903,
+      "ConfigMap": 301,
+      "ServiceAccount": 180,
+      "Service": 85
+    },
+    "references": 67603,
+    "relator_rate": 0.9906,
+    "reference_rate": 0.9691
+  },
+  "rahman": {
+    "original_relators": 1660,
+    "resolved_relators": 1638,
+    "under_mediated_bindings": 22,
+    "missed_references_not_relators": 49,
+    "missed_by_target_kind": {
+      "Secret": 29,
+      "ConfigMap": 11,
+      "ServiceAccount": 9
+    },
+    "references": 1709,
+    "relator_rate": 0.9867,
+    "reference_rate": 0.9585
+  },
+  "gitops": {
+    "original_relators": 3078,
+    "resolved_relators": 2970,
+    "under_mediated_bindings": 108,
+    "missed_references_not_relators": 211,
+    "missed_by_target_kind": {
+      "Secret": 124,
+      "ConfigMap": 61,
+      "Service": 20,
+      "ServiceAccount": 6
+    },
+    "references": 3289,
+    "relator_rate": 0.9649,
+    "reference_rate": 0.903
+  },
+  "stack": {
+    "original_relators": 236923,
+    "resolved_relators": 229793,
+    "under_mediated_bindings": 7130,
+    "missed_references_not_relators": 80341,
+    "missed_by_target_kind": {
+      "ConfigMap": 32409,
+      "Secret": 23717,
+      "ServiceAccount": 20056,
+      "Service": 4159
+    },
+    "references": 317264,
+    "relator_rate": 0.9699,
+    "reference_rate": 0.7243
+  }
+}

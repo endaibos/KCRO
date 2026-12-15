@@ -94,10 +94,13 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 | [`src/`](src/) | The mapper and the evaluation scripts (table below). |
 | [`results/`](results/) | Outputs of the evaluation. Start with [`results/README.md`](results/README.md). |
 | [`data/k8s_dataset/`](data/k8s_dataset/) | The KubeObjects corpus (Arrow, stored with Git LFS). |
-| [`rahman/`](rahman/), [`stack/`](stack/), [`gitops/`](gitops/) | One builder script per additional corpus, with its input lists and collection protocol. |
+| [`rahman/`](rahman/), [`stack/`](stack/), [`gitops/`](gitops/) | One builder script per additional corpus, with its input lists and collection protocol. `gitops/STRATA.json` splits the GitOps repositories into the 30 with Flux or Argo CD resources and the 27 without. |
 | [`web/`](web/), [`figures/`](figures/) | The graph explorer pages and the figures. |
 | [`corpus/`](corpus/) | The KubeObjects scraper, kept from the upstream repository. |
-| [`archive/`](archive/), `*/earlier-runs/` | Superseded scripts and outputs, kept for the record. |
+| `*/earlier-runs/` | Outputs of the first round on the new corpora (0.3.0 vocabulary), kept for the record. |
+| [`DECISIONS.md`](DECISIONS.md) | Why KCRO is built the way it is: every design decision from 0.3.0 to 0.5.2, with its context and consequences. |
+| [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md) | Dated work log of the corpora and releases, with the measurements behind each change. |
+| [`MAPPER.md`](MAPPER.md) | How the mapper turns a manifest into triples. |
 
 | Script | Purpose |
 |---|---|
@@ -106,9 +109,15 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 | [`smoke_corpus.py`](src/smoke_corpus.py) | Checks a corpus file before it is mapped. |
 | [`portability_report.py`](src/portability_report.py) | Coverage and relator resolution per corpus. |
 | [`cq_runner.py`](src/cq_runner.py) | Answers the 14 competency questions. |
+| [`sparql_cqs.py`](src/sparql_cqs.py) | The 14 competency questions in SPARQL, run in Oxigraph and compared with `cq_runner.py`. |
+| [`crosscheck_cqs.py`](src/crosscheck_cqs.py) | Recomputes CQ1 to CQ8 from the raw manifests, without the ontology. |
+| [`reference_resolution.py`](src/reference_resolution.py) | Share of original references that find a target, counted per reference rather than per relator. |
+| [`sample_relators.py`](src/sample_relators.py), [`check_precision_v052.py`](src/check_precision_v052.py) | Random relator samples for judging by hand (run once), and the check that every judged link is in the 0.5.2 graphs. |
 | [`consistency_check.py`](src/consistency_check.py), [`consistency_by_parts.py`](src/consistency_by_parts.py) | HermiT consistency of the ontology with one graph, or with a large graph split by repository. |
 | [`survey.py`](src/survey.py), [`srq3.py`](src/srq3.py), [`verify_counts.py`](src/verify_counts.py) | The 0.3.0 analysis: security-field survey, full report, and a check that the released graph still has its published counts. |
 | [`kcro_server.py`](src/kcro_server.py), [`compute_layout.py`](src/compute_layout.py) | Local SPARQL server and layout for the graph explorer. |
+| [`make_docs.py`](src/make_docs.py) | Builds the HTML documentation and serialisations in `docs/` with WIDOCO. |
+| [`rebuild_v052.sh`](src/rebuild_v052.sh), [`rebuild_v050.sh`](src/rebuild_v050.sh) | Rebuild every graph and result file of a release. |
 
 ---
 

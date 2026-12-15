@@ -19,6 +19,7 @@ questions on the four corpora. Every figure in it comes from one of the files be
 | `crosscheck-<corpus>-v05x.json` | `src/crosscheck_cqs.py` | CQ1 to CQ8 recomputed from the raw manifests without the mapper, next to the graph's answers. |
 | `precision/relators-<corpus>.md`, `.json` | `src/sample_relators.py` | Random samples of relators, each with the two manifests it links, for judging by hand. Verdicts are filled in on the `.md` sheets. |
 | `precision/README.md` | sheets above | Precision per corpus with 95% Wilson lower bounds: 91 of 91 correct. |
+| `reference-resolution-v052.json` | `src/reference_resolution.py` | Resolution per reference: relators plus the references recorded as `kcro:unresolvedReference` (KubeObjects 96.9%, Rahman 95.8%, GitOps 90.3%, Stack 72.4%). |
 | `foops-v050.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-09 | FAIR assessment of the published ontology: overall score 0.8125 and every check. |
 | `foops-v051.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-14 | FOOPS! assessment of release 0.5.1: 91.7%. Only the two public-registry checks fail (LOV submission under review). |
 | `foops-v052.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-15 | FOOPS! assessment of release 0.5.2: 91.7%. Only the two public-registry checks fail (LOV submission under review). |
