@@ -32,10 +32,12 @@ Coverage and relators: unchanged on every corpus (for example gitops 83.02%, 3,0
 
 | Corpus | Load | Slowest query | All answers equal the indexed implementation |
 |---|---:|---:|---|
-| stack | 5.0 s | 86.8 ms (CQ9) | yes |
+| stack | 4.8 s | 77.1 ms (CQ2) | yes (compared since 2026-12-15, see below) |
 | kubeobjects | 1.2 s | 16.3 ms (CQ11) | yes |
 | gitops | 0.1 s | 8.9 ms (CQ13) | yes |
 | rahman | 0.0 s | 0.5 ms (CQ9) | yes |
+
+Timings are medians of three runs after one warm-up run, for the COUNT form of each query, on an Apple M3 Max (64 GB, macOS) with pyoxigraph 0.5.13. **Correction (2026-12-15).** The first version of this table said "yes" for stack, but the stack run had no indexed answers to compare with (`indexed` was null for every question), so "no mismatch" meant nothing was compared. `src/cq_runner.py` has now been run on the stack graph (`cqs-stack-v052.json`), and the SPARQL run repeated with `--compare`: all 14 answers are equal. The repeated run also replaced the timings (before: load 5.0 s, slowest 86.8 ms, CQ9).
 
 CQ13 now joins a custom resource with the CRD that `kcro:definesType` its kind in the same repository (it used the SchemaConformance relator). Its answers are unchanged: kubeobjects 132, gitops 1,039, rahman 0, stack 0.
 

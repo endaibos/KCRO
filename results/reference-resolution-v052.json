@@ -12,7 +12,9 @@
     },
     "references": 67603,
     "relator_rate": 0.9906,
-    "reference_rate": 0.9691
+    "reference_rate": 0.9691,
+    "single_declaration_relators": 30213,
+    "lookup_rate": 0.9441
   },
   "rahman": {
     "original_relators": 1660,
@@ -26,7 +28,9 @@
     },
     "references": 1709,
     "relator_rate": 0.9867,
-    "reference_rate": 0.9585
+    "reference_rate": 0.9585,
+    "single_declaration_relators": 953,
+    "lookup_rate": 0.9061
   },
   "gitops": {
     "original_relators": 3078,
@@ -41,7 +45,9 @@
     },
     "references": 3289,
     "relator_rate": 0.9649,
-    "reference_rate": 0.903
+    "reference_rate": 0.903,
+    "single_declaration_relators": 1733,
+    "lookup_rate": 0.795
   },
   "stack": {
     "original_relators": 236923,
@@ -56,6 +62,8 @@
     },
     "references": 317264,
     "relator_rate": 0.9699,
-    "reference_rate": 0.7243
+    "reference_rate": 0.7243,
+    "single_declaration_relators": 189210,
+    "lookup_rate": 0.3169
   }
 }

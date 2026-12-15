@@ -14,6 +14,16 @@ kcro:unresolvedReference on the referring object. This script adds those back:
 Label selectors that match nothing are not recorded anywhere, so the rate is
 still an upper bound on resolution among all references.
 
+ImageReference and WorkloadManagement never need a second manifest: the image
+individual is created from the image name and the pod template from its workload,
+so they always resolve. lookup_rate leaves both out of numerator and denominator:
+
+    lookup_rate = (resolved - single) / (relators + missed - single)
+
+where single counts the relators of those two classes. It is a sensitivity
+figure over the same graph units, not a count per source reference: one selector
+can give several relators, and a selector that matches nothing gives none.
+
 Usage: python src/reference_resolution.py  -> results/reference-resolution-v052.json
 """
 import json
@@ -27,6 +37,7 @@ K = "https://w3id.org/kcro#"
 KN = Namespace(K)
 ROOT = Path(__file__).resolve().parent.parent
 BINDINGS = {K + "RoleBinding", K + "ClusterRoleBinding"}
+SINGLE_DECLARATION = ("ImageReference", "WorkloadManagement")
 FLUX_SOURCES = {"GitRepository", "OCIRepository", "HelmRepository", "Bucket",
                 "ExternalArtifact", "HelmChart"}
 CORPORA = {
@@ -74,6 +85,7 @@ def main():
         n_missed = sum(missed.values())
         resolved = total - under
         refs = total + n_missed
+        single = sum(port["relators_by_class"].get(c, 0) for c in SINGLE_DECLARATION)
         out[corpus] = {
             "original_relators": total,
             "resolved_relators": resolved,
@@ -83,10 +95,13 @@ def main():
             "references": refs,
             "relator_rate": round(resolved / total, 4),
             "reference_rate": round(resolved / refs, 4),
+            "single_declaration_relators": single,
+            "lookup_rate": round((resolved - single) / (refs - single), 4),
         }
         print(f"{corpus:12} relators {total:>7} resolved {resolved:>7} "
               f"missed {n_missed:>6} -> relator rate {resolved/total:.1%}, "
-              f"reference rate {resolved/refs:.1%}  {dict(missed.most_common())}")
+              f"reference rate {resolved/refs:.1%}, lookup rate {(resolved-single)/(refs-single):.1%}  "
+              f"{dict(missed.most_common())}")
     dest = ROOT / "results/reference-resolution-v052.json"
     dest.write_text(json.dumps(out, indent=2) + "\n")
     print("wrote", dest.relative_to(ROOT))

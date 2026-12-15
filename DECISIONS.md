@@ -442,6 +442,12 @@ and the pipeline, not explained away in text, and every graph and result was reb
   14 CQs in both implementations, the cross-check, consistency including the long
   by-parts runs, precision presence, FOOPS!). Each result is then compared with the
   previous release before tagging. A difference must be explained or fixed.
+- **Correction (2026-12-15).** Until this date the Stack SPARQL answers were never compared:
+  the indexed implementation had not been run on the Stack graph, and the comparison step
+  reports a mismatch only when there is something to compare with, so the empty mismatch
+  list meant no comparison. The indexed answers were then computed (`cqs-stack-v052.json`)
+  and all 14 are equal; `src/rebuild_v052.sh` now runs both. Lesson: a check must fail
+  when its input is missing, not pass.
 - **0.5.2 outcome.** Coverage, relator counts, resolution and all 14 CQ answers are
   identical to 0.5.0. Every graph is consistent (Rahman and GitOps whole, KubeObjects in
   50 parts, the Stack in 175). KubeObjects as one graph still gives no result after
@@ -460,6 +466,12 @@ and the pipeline, not explained away in text, and every graph and result was reb
   separately. Per reference: KubeObjects 96.9%, Rahman 95.8%, GitOps 90.3%, Stack 72.4%
   (`results/reference-resolution-v052.json`). The Stack is low because it holds single
   files, not whole repositories. Both rates are reported.
+- **Second review (same day).** `ImageReference` and `WorkloadManagement` never need a
+  second manifest (an image is created from its name, a pod template from its workload),
+  so they always resolve and dominate the denominator on GitOps and Stack. Without them
+  (`lookup_rate`): KubeObjects 94.4%, Rahman 90.6%, GitOps 79.5%, Stack 31.7%. The paper
+  reports all three rates with the formula and drops the resolution figure from the
+  abstract. None of them is a count per source reference.
 - **Consequences.** Label selectors that match nothing are not recorded, so the rate per
   reference is still an upper bound. Recording them would change the graphs and is left
   for the next release. The same review led to stating that relators such as
@@ -500,4 +512,4 @@ and the pipeline, not explained away in text, and every graph and result was reb
 | Selectors that match nothing | Not recorded; would complete the rate of ADR-29 |
 | Pod templates vs running Pods; one individual per manifest occurrence | Not separated; the graph describes declared configuration |
 | Visualizer | Checked over HTTP only; layout file predates 0.5.x (ADR-07) |
-| CQ9 | A lower bound; KubeObjects deduplicated within, not across, repositories |
+| CQ9 | Candidates declared in the configuration, not a bound on a deployed system; KubeObjects deduplicated within, not across, repositories |

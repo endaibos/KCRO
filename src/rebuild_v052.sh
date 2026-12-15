@@ -52,7 +52,10 @@ for c in rahman gitops kubeobjects; do
     step "cqs $c"         $PY src/cq_runner.py --cqs --abox $ONT/kcro-abox-$c-v052.ttl --out $RES/cqs-$c-v052.json
     step "sparql $c"      $PY src/sparql_cqs.py --abox $ONT/kcro-abox-$c-v052.ttl --compare $RES/cqs-$c-v052.json --out $RES/sparql-$c-v052.json
 done
-step "sparql stack"       $PY src/sparql_cqs.py --abox $ONT/kcro-abox-stack-v052.nt --out $RES/sparql-stack-v052.json
+# the indexed implementation needs about 7 GB for the Stack graph (added 2026-12-15;
+# before that the Stack SPARQL answers had no comparison)
+step "cqs stack"          $PY src/cq_runner.py --cqs --abox $ONT/kcro-abox-stack-v052.nt --out $RES/cqs-stack-v052.json
+step "sparql stack"       $PY src/sparql_cqs.py --abox $ONT/kcro-abox-stack-v052.nt --compare $RES/cqs-stack-v052.json --out $RES/sparql-stack-v052.json
 step "crosscheck rahman"  $PY src/crosscheck_cqs.py --jsonl $J_RAHMAN --compare $RES/cqs-rahman-v052.json --out $RES/crosscheck-rahman-v052.json
 step "crosscheck gitops"  $PY src/crosscheck_cqs.py --jsonl $J_GITOPS --compare $RES/cqs-gitops-v052.json --out $RES/crosscheck-gitops-v052.json
 step "crosscheck kubeobjects" $PY src/crosscheck_cqs.py --arrow $ARROW --compare $RES/cqs-kubeobjects-v052.json --out $RES/crosscheck-kubeobjects-v052.json

@@ -128,7 +128,10 @@ def main():
 
     out = {"abox": a.abox, "store": "Oxigraph (pyoxigraph, in memory)", "triples": n_triples,
            "load_seconds": round(load_s, 1), "runs": a.runs, "answers": rows,
-           "mismatches": mismatches}
+           "compared": bool(expected), "mismatches": mismatches}
+    if not expected:
+        # an empty mismatch list then means nothing was compared, not agreement
+        print("no --compare file: answers were NOT checked against the indexed implementation")
     if a.out:
         Path(a.out).write_text(json.dumps(out, indent=2))
         print(f"wrote {a.out}")
