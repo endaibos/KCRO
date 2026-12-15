@@ -11,9 +11,14 @@ yet exist is the **semantic layer** that should sit on top of it: a formal
 vocabulary for the security findings, and a queryable knowledge graph that turns
 the corpus into machine-reasonable facts. **This repository is that layer.**
 
-> KCRO does **not** modify or re-publish KubeObjects. It builds *on top of* the
-> corpus: the manifests remain the authoritative data source (credit and
-> provenance below); KCRO adds the ontology, the mapping, and the graph.
+> KCRO builds *on top of* KubeObjects and does not modify it. The repository includes an
+> unmodified copy of the KubeObjects corpus (`data/k8s_dataset/`, SHA-256
+> `f5e07c68f5fa0d4663463b7c2172431b139a5619aec73969a2c1fc2663e376e0`), identical to the
+> one in [TheGrella/KubeObjects](https://github.com/TheGrella/KubeObjects), so that every
+> graph can be rebuilt. The manifests remain the authoritative data source (credit and
+> provenance below); KCRO adds the ontology, the mapping, and the graphs. The copy is
+> stored with Git LFS, so archives that keep only LFS pointers (such as a Zenodo snapshot
+> of a GitHub release) need the file from GitHub or from the KubeObjects repository.
 
 ## Versions
 
@@ -101,6 +106,8 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 | [`DECISIONS.md`](DECISIONS.md) | Why KCRO is built the way it is: every design decision from 0.3.0 to 0.5.2, with its context and consequences. |
 | [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md) | Dated work log of the corpora and releases, with the measurements behind each change. |
 | [`MAPPER.md`](MAPPER.md) | How the mapper turns a manifest into triples. |
+| [`AGENTS.md`](AGENTS.md) | A short guide to querying the graphs (prefixes, the five main patterns, example queries, pitfalls), written so that an AI assistant can query them correctly. |
+| [`benchmark/`](benchmark/) | The 14 competency questions as a text-to-SPARQL test set: questions, gold queries and verified answers on the four graphs. |
 
 | Script | Purpose |
 |---|---|
@@ -110,6 +117,7 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 | [`portability_report.py`](src/portability_report.py) | Coverage and relator resolution per corpus. |
 | [`cq_runner.py`](src/cq_runner.py) | Answers the 14 competency questions. |
 | [`sparql_cqs.py`](src/sparql_cqs.py) | The 14 competency questions in SPARQL, run in Oxigraph and compared with `cq_runner.py`. |
+| [`make_cq_benchmark.py`](src/make_cq_benchmark.py) | Builds `benchmark/` and checks every gold query against the published answers. |
 | [`crosscheck_cqs.py`](src/crosscheck_cqs.py) | Recomputes CQ1 to CQ8 from the raw manifests, without the ontology. |
 | [`reference_resolution.py`](src/reference_resolution.py) | Share of original references that find a target, counted per reference rather than per relator. |
 | [`sample_relators.py`](src/sample_relators.py), [`check_precision_v052.py`](src/check_precision_v052.py) | Random relator samples for judging by hand (run once), and the check that every judged link is in the 0.5.2 graphs. |

@@ -1,0 +1,220 @@
+{
+  "name": "KCRO competency questions: a text-to-SPARQL test set for Kubernetes configuration security",
+  "release": "0.5.2",
+  "ontology": "https://w3id.org/kcro/0.5.2",
+  "licence": "CC BY 4.0",
+  "prefixes": {
+    "kcro": "https://w3id.org/kcro#",
+    "gufo": "http://purl.org/nemo/gufo#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+  },
+  "reasoning": "none; every query uses asserted rdf:type triples, which the mapper writes for the most specific class",
+  "scoring": "Run the predicted query on a graph and compare its rows with the gold rows as a set (answer-set match), or compare the row count with the gold count. Gold rows are in answers-<corpus>.json for the graphs stored in the repository; the other two graphs are rebuilt with src/rebuild_v052.sh and have gold counts only.",
+  "graphs": {
+    "kubeobjects": {
+      "file": "ontology/kcro-abox-kubeobjects-v052.ttl",
+      "in_repository": false,
+      "triples": 998286
+    },
+    "rahman": {
+      "file": "ontology/kcro-abox-rahman-v052.ttl",
+      "in_repository": true,
+      "triples": 31004
+    },
+    "gitops": {
+      "file": "ontology/kcro-abox-gitops-v052.ttl",
+      "in_repository": true,
+      "triples": 115611
+    },
+    "stack": {
+      "file": "ontology/kcro-abox-stack-v052.nt",
+      "in_repository": false,
+      "triples": 4841868
+    }
+  },
+  "questions": [
+    {
+      "id": "CQ1",
+      "question": "Which containers run in privileged mode?",
+      "answer_unit": "container",
+      "level": "one bearer",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?container WHERE {\n  ?finding a kcro:PrivilegedContainer ; gufo:inheresIn ?container .\n}",
+      "gold_count": {
+        "kubeobjects": 296,
+        "rahman": 16,
+        "gitops": 15,
+        "stack": 3879
+      }
+    },
+    {
+      "id": "CQ2",
+      "question": "Which containers declare no resource limits?",
+      "answer_unit": "container",
+      "level": "one bearer",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?container WHERE {\n  ?finding a kcro:AbsentResourceLimit ; gufo:inheresIn ?container .\n}",
+      "gold_count": {
+        "kubeobjects": 11755,
+        "rahman": 376,
+        "gitops": 508,
+        "stack": 87260
+      }
+    },
+    {
+      "id": "CQ3",
+      "question": "Which pods run under the default ServiceAccount?",
+      "answer_unit": "pod",
+      "level": "one bearer",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?pod WHERE {\n  ?finding a kcro:DefaultServiceAccount ; gufo:inheresIn ?pod .\n}",
+      "gold_count": {
+        "kubeobjects": 8130,
+        "rahman": 358,
+        "gitops": 600,
+        "stack": 75732
+      }
+    },
+    {
+      "id": "CQ4",
+      "question": "Which containers use an image without a pinned tag, that is, tagged latest or not tagged at all? Give each finding and its container.",
+      "answer_unit": "image-tag finding (a container declared in several files can have one per declaration)",
+      "level": "one bearer",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?finding ?container WHERE {\n  ?finding a ?tag ; gufo:inheresIn ?container .\n  VALUES ?tag { kcro:ImageTagLatest kcro:ImageTagMissing }\n}",
+      "gold_count": {
+        "kubeobjects": 4054,
+        "rahman": 233,
+        "gitops": 210,
+        "stack": 50042
+      }
+    },
+    {
+      "id": "CQ5",
+      "question": "Which RBAC rules use a wildcard for verbs, resources or API groups? Give each wildcard finding and the role that has it.",
+      "answer_unit": "wildcard finding (one per rule and field)",
+      "level": "one bearer",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?finding ?role WHERE {\n  ?finding a ?wildcard ; gufo:inheresIn ?role .\n  VALUES ?wildcard { kcro:WildcardVerbs kcro:WildcardResources kcro:WildcardAPIGroups }\n}",
+      "gold_count": {
+        "kubeobjects": 2535,
+        "rahman": 65,
+        "gitops": 360,
+        "stack": 9624
+      }
+    },
+    {
+      "id": "CQ6",
+      "question": "Which ServiceAccounts are granted the cluster-admin role, and by which binding?",
+      "answer_unit": "(binding, ServiceAccount) pair",
+      "level": "one reference",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?binding ?serviceAccount WHERE {\n  ?finding a kcro:ClusterAdminBinding ; gufo:inheresIn ?binding .\n  ?binding gufo:mediates ?serviceAccount .\n  ?serviceAccount a kcro:ServiceAccount .\n}",
+      "gold_count": {
+        "kubeobjects": 79,
+        "rahman": 5,
+        "gitops": 11,
+        "stack": 295
+      }
+    },
+    {
+      "id": "CQ7",
+      "question": "Which Services are exposed outside the cluster, as NodePort, LoadBalancer or ExternalName?",
+      "answer_unit": "Service",
+      "level": "one bearer",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?service WHERE {\n  ?exposure a ?level ; gufo:inheresIn ?service .\n  VALUES ?level { kcro:NodePortExposure kcro:LoadBalancerExposure kcro:ExternalNameExposure }\n}",
+      "gold_count": {
+        "kubeobjects": 1210,
+        "rahman": 119,
+        "gitops": 112,
+        "stack": 15768
+      }
+    },
+    {
+      "id": "CQ8",
+      "question": "Which Ingresses do not configure TLS?",
+      "answer_unit": "Ingress",
+      "level": "one bearer",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?ingress WHERE {\n  ?finding a kcro:AbsentIngressTLS ; gufo:inheresIn ?ingress .\n}",
+      "gold_count": {
+        "kubeobjects": 607,
+        "rahman": 38,
+        "gitops": 36,
+        "stack": 3196
+      }
+    },
+    {
+      "id": "CQ9",
+      "question": "Which privileged containers run in a pod that a NodePort or LoadBalancer Service routes to?",
+      "answer_unit": "container",
+      "level": "several references",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?container WHERE {\n  ?e a ?exposure ; gufo:inheresIn ?service .\n  VALUES ?exposure { kcro:NodePortExposure kcro:LoadBalancerExposure }\n  ?routing a kcro:ServiceRouting ; gufo:mediates ?service, ?pod .\n  ?pod a kcro:Pod .\n  ?container gufo:isProperPartOf ?pod .\n  ?finding a kcro:PrivilegedContainer ; gufo:inheresIn ?container .\n}",
+      "gold_count": {
+        "kubeobjects": 6,
+        "rahman": 2,
+        "gitops": 0,
+        "stack": 83
+      }
+    },
+    {
+      "id": "CQ10",
+      "question": "Which pods that a NodePort or LoadBalancer Service routes to mount a Secret as a volume, and which Secret?",
+      "answer_unit": "(pod, Secret) pair",
+      "level": "several references",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?pod ?secret WHERE {\n  ?mount a kcro:VolumeMount ; gufo:mediates ?pod, ?secret .\n  ?pod a kcro:Pod .\n  ?secret a kcro:Secret .\n  ?routing a kcro:ServiceRouting ; gufo:mediates ?service, ?pod .\n  ?e a ?exposure ; gufo:inheresIn ?service .\n  VALUES ?exposure { kcro:NodePortExposure kcro:LoadBalancerExposure }\n}",
+      "gold_count": {
+        "kubeobjects": 78,
+        "rahman": 12,
+        "gitops": 9,
+        "stack": 83
+      }
+    },
+    {
+      "id": "CQ11",
+      "question": "Which ServiceAccounts are used by a pod with a privileged container and bound to a role that grants a wildcard permission?",
+      "answer_unit": "ServiceAccount",
+      "level": "several references",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?serviceAccount WHERE {\n  ?finding a kcro:PrivilegedContainer ; gufo:inheresIn ?container .\n  ?container gufo:isProperPartOf ?pod .\n  ?assignment a kcro:IdentityAssignment ; gufo:mediates ?pod, ?serviceAccount .\n  ?serviceAccount a kcro:ServiceAccount .\n  ?binding gufo:mediates ?serviceAccount, ?role .\n  ?w a ?wildcard ; gufo:inheresIn ?role .\n  VALUES ?wildcard { kcro:WildcardVerbs kcro:WildcardResources kcro:WildcardAPIGroups }\n}",
+      "gold_count": {
+        "kubeobjects": 39,
+        "rahman": 0,
+        "gitops": 0,
+        "stack": 10
+      }
+    },
+    {
+      "id": "CQ12",
+      "question": "Which source repositories contain a privileged container?",
+      "answer_unit": "repository",
+      "level": "provenance",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?repository WHERE {\n  ?finding a kcro:PrivilegedContainer ; gufo:inheresIn ?container .\n  ?container prov:wasDerivedFrom ?repository .\n}",
+      "gold_count": {
+        "kubeobjects": 179,
+        "rahman": 4,
+        "gitops": 4,
+        "stack": 2501
+      }
+    },
+    {
+      "id": "CQ13",
+      "question": "Which custom resources have the CRD that defines their type in the same repository?",
+      "answer_unit": "custom resource",
+      "level": "custom resources",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?resource WHERE {\n  ?crd kcro:definesType ?type .\n  ?resource a ?type .\n  FILTER EXISTS { ?crd prov:wasDerivedFrom ?repository . ?resource prov:wasDerivedFrom ?repository }\n}",
+      "gold_count": {
+        "kubeobjects": 132,
+        "rahman": 0,
+        "gitops": 1039,
+        "stack": 0
+      }
+    },
+    {
+      "id": "CQ14",
+      "question": "Which sources (Git, OCI or Helm repositories, Helm charts) do Flux delivery resources pull from?",
+      "answer_unit": "source object",
+      "level": "custom resources",
+      "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?source WHERE {\n  ?reference a kcro:SourceReference ; gufo:mediates ?source .\n  ?source a ?type .\n  VALUES ?type { kcro:GitRepository kcro:OCIRepository kcro:HelmRepository kcro:HelmChart }\n}",
+      "gold_count": {
+        "kubeobjects": 41,
+        "rahman": 0,
+        "gitops": 349,
+        "stack": 0
+      }
+    }
+  ]
+}

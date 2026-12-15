@@ -466,6 +466,23 @@ and the pipeline, not explained away in text, and every graph and result was reb
   `ServiceRouting` are derived from the manifests and describe declared, not observed,
   relationships, and that CQ9 lists candidates rather than a lower bound.
 
+### ADR-30. Make the graphs easy to query for AI assistants, without claiming more
+
+- **Date:** 2026-12-15. **Status:** Accepted.
+- **Context.** Assistants built on language models are increasingly used to ask questions
+  of security data. KCRO's graphs are a checkable source of facts for them, but only if
+  an assistant can write correct queries, and nothing measured that.
+- **Decision.** Two additions, no change to the ontology or graphs: `AGENTS.md`, a short
+  guide to the query patterns and their pitfalls, with examples that run on the stored
+  graphs; and `benchmark/`, the 14 competency questions as a text-to-SPARQL test set
+  with gold queries and answers. `src/make_cq_benchmark.py` checks every gold query
+  against the published answers, so the test set cannot drift from the paper. CQ4
+  returns findings, not containers: a container declared in several files can carry a
+  tag finding from each declaration, and the published answer counts findings.
+- **Rejected.** Presenting KCRO as an "AI-first" resource. That would be a claim without
+  an evaluation. Whether grounding in KCRO improves an assistant's answers is a
+  question for a later experiment that uses this test set.
+
 ---
 
 ## Part F. Open questions and known gaps
