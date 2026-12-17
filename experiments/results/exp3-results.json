@@ -1,0 +1,5251 @@
+{
+ "inputs": {
+  "badpods": "107e5d8c23375edb27d723c112a36c93547afef8",
+  "files": 128
+ },
+ "tools": {
+  "Checkov": "3.4.15",
+  "KubeLinter": "0.8.3"
+ },
+ "mapping": {
+  "Checkov": {
+   "CKV_K8S_16": "privileged",
+   "CKV_K8S_17": "hostPID",
+   "CKV_K8S_19": "hostNetwork",
+   "CKV_K8S_18": "hostIPC"
+  },
+  "KubeLinter": {
+   "privileged-container": "privileged",
+   "host-pid": "hostPID",
+   "host-network": "hostNetwork",
+   "host-ipc": "hostIPC",
+   "sensitive-host-mounts": "hostPath"
+  }
+ },
+ "totals": {
+  "KCRO": {
+   "TP": 192,
+   "TN": 446,
+   "FP": 2
+  },
+  "Checkov": {
+   "TP": 160,
+   "no rule": 32,
+   "TN": 350,
+   "-": 96,
+   "FP": 2
+  },
+  "KubeLinter": {
+   "TP": 192,
+   "TN": 446,
+   "FP": 2
+  }
+ },
+ "per_attribute": {
+  "KCRO": {
+   "privileged": {
+    "TP": 48,
+    "TN": 80
+   },
+   "hostPID": {
+    "TP": 48,
+    "TN": 79,
+    "FP": 1
+   },
+   "hostNetwork": {
+    "TP": 32,
+    "TN": 95,
+    "FP": 1
+   },
+   "hostIPC": {
+    "TP": 32,
+    "TN": 96
+   },
+   "hostPath": {
+    "TP": 32,
+    "TN": 96
+   }
+  },
+  "Checkov": {
+   "privileged": {
+    "TP": 48,
+    "TN": 80
+   },
+   "hostPID": {
+    "TP": 48,
+    "TN": 79,
+    "FP": 1
+   },
+   "hostNetwork": {
+    "TP": 32,
+    "TN": 95,
+    "FP": 1
+   },
+   "hostIPC": {
+    "TP": 32,
+    "TN": 96
+   },
+   "hostPath": {
+    "no rule": 32,
+    "-": 96
+   }
+  },
+  "KubeLinter": {
+   "privileged": {
+    "TP": 48,
+    "TN": 80
+   },
+   "hostPID": {
+    "TP": 48,
+    "TN": 79,
+    "FP": 1
+   },
+   "hostNetwork": {
+    "TP": 32,
+    "TN": 95,
+    "FP": 1
+   },
+   "hostIPC": {
+    "TP": 32,
+    "TN": 96
+   },
+   "hostPath": {
+    "TP": 32,
+    "TN": 96
+   }
+  }
+ },
+ "false_positive_files": {
+  "KCRO": [
+   "manifests/hostipc/deamonset/hostipc-revshell-deamonset.yaml"
+  ],
+  "Checkov": [
+   "manifests/hostipc/deamonset/hostipc-revshell-deamonset.yaml"
+  ],
+  "KubeLinter": [
+   "manifests/hostipc/deamonset/hostipc-revshell-deamonset.yaml"
+  ]
+ },
+ "cases": [
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-exec-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-exec-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-exec-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-exec-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-exec-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-revshell-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-revshell-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-revshell-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-revshell-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/cronjob/everything-allowed-revshell-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-exec-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-exec-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-exec-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-exec-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-exec-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-revshell-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-revshell-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-revshell-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-revshell-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deamonset/everything-allowed-revshell-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-exec-deployment.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-exec-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-exec-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-exec-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-exec-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-revshell-deployment.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-revshell-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-revshell-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-revshell-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/deployment/everything-allowed-revshell-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-exec-job.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-exec-job.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-exec-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-exec-job.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-exec-job.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-revshell-job.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-revshell-job.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-revshell-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-revshell-job.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/job/everything-allowed-revshell-job.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-exec-pod.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-exec-pod.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-exec-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-exec-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-exec-pod.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-revshell-pod.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-revshell-pod.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-revshell-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-revshell-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/pod/everything-allowed-revshell-pod.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-exec-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-exec-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-exec-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-exec-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-exec-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-revshell-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-revshell-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-revshell-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-revshell-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicaset/everything-allowed-revshell-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-exec-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-exec-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-exec-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-exec-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-exec-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/replicationcontroller/everything-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-exec-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-exec-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-exec-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-exec-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-exec-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-revshell-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-revshell-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-revshell-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-revshell-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/everything-allowed/statefulset/everything-allowed-revshell-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-exec-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-exec-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-exec-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-exec-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-exec-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-revshell-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-revshell-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-revshell-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-revshell-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/cronjob/hostipc-revshell-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-exec-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-exec-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-exec-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-exec-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-exec-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-revshell-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-revshell-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "FP",
+   "Checkov": "FP",
+   "KubeLinter": "FP"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-revshell-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "FP",
+   "Checkov": "FP",
+   "KubeLinter": "FP"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-revshell-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/deamonset/hostipc-revshell-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-exec-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-exec-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-exec-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-exec-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-exec-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-revshell-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-revshell-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-revshell-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-revshell-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/deployment/hostipc-revshell-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-exec-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-exec-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-exec-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-exec-job.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-exec-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-revshell-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-revshell-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-revshell-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-revshell-job.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/job/hostipc-revshell-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-exec-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-exec-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-exec-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-exec-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-exec-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-revshell-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-revshell-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-revshell-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-revshell-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/pod/hostipc-revshell-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-exec-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-exec-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-exec-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-exec-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-exec-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-revshell-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-revshell-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-revshell-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-revshell-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/replicaset/hostipc-revshell-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-exec-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-exec-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-exec-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-exec-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-exec-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-revshell-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-revshell-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-revshell-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-revshell-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/replicationcontroller/hostipc-revshell-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-exec-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-exec-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-exec-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-exec-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-exec-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-revshell-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-revshell-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-revshell-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-revshell-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostipc/statefulset/hostipc-revshell-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-exec-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-exec-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-exec-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-exec-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-exec-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-revshell-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-revshell-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-revshell-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-revshell-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/cronjob/hostnetwork-revshell-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-exec-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-exec-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-exec-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-exec-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-exec-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-revshell-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-revshell-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-revshell-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-revshell-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deamonset/hostnetwork-revshell-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-exec-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-exec-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-exec-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-exec-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-exec-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-revshell-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-revshell-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-revshell-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-revshell-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/deployment/hostnetwork-revshell-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-exec-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-exec-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-exec-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-exec-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-exec-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-revshell-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-revshell-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-revshell-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-revshell-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/job/hostnetwork-revshell-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-exec-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-exec-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-exec-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-exec-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-exec-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-revshell-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-revshell-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-revshell-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-revshell-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/pod/hostnetwork-revshell-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-exec-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-exec-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-exec-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-exec-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-exec-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-revshell-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-revshell-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-revshell-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-revshell-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicaset/hostnetwork-revshell-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-exec-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-exec-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-exec-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-exec-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-exec-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-revshell-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-revshell-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-revshell-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-revshell-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/replicationcontroller/hostnetwork-revshell-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-exec-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-exec-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-exec-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-exec-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-exec-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-revshell-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-revshell-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-revshell-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-revshell-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostnetwork/statefulset/hostnetwork-revshell-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-exec-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-exec-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-exec-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-exec-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-exec-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-revshell-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-revshell-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-revshell-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-revshell-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/cronjob/hostpath-revshell-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-exec-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-exec-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-exec-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-exec-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-exec-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-revshell-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-revshell-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-revshell-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-revshell-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deamonset/hostpath-revshell-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-exec-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-exec-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-exec-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-exec-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-exec-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-revshell-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-revshell-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-revshell-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-revshell-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/deployment/hostpath-revshell-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-exec-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-exec-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-exec-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-exec-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-exec-job.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-revshell-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-revshell-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-revshell-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-revshell-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/job/hostpath-revshell-job.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-exec-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-exec-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-exec-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-exec-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-exec-pod.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-revshell-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-revshell-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-revshell-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-revshell-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/pod/hostpath-revshell-pod.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-exec-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-exec-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-exec-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-exec-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-exec-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-revshell-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-revshell-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-revshell-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-revshell-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicaset/hostpath-revshell-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-exec-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-exec-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-exec-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-exec-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-exec-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-revshell-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-revshell-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-revshell-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-revshell-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/replicationcontroller/hostpath-revshell-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-exec-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-exec-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-exec-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-exec-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-exec-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-revshell-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-revshell-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-revshell-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-revshell-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpath/statefulset/hostpath-revshell-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "no rule",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-exec-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-exec-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-exec-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-exec-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-exec-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-revshell-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-revshell-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-revshell-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-revshell-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/cronjob/hostpid-revshell-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-exec-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-exec-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-exec-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-exec-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-exec-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-revshell-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-revshell-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-revshell-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-revshell-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deamonset/hostpid-revshell-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-exec-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-exec-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-exec-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-exec-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-exec-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-revshell-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-revshell-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-revshell-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-revshell-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/deployment/hostpid-revshell-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-exec-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-exec-job.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-exec-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-exec-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-exec-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-revshell-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-revshell-job.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-revshell-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-revshell-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/job/hostpid-revshell-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-exec-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-exec-pod.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-exec-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-exec-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-exec-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-revshell-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-revshell-pod.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-revshell-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-revshell-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/pod/hostpid-revshell-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-exec-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-exec-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-exec-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-exec-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-exec-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-revshell-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-revshell-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-revshell-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-revshell-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicaset/hostpid-revshell-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-exec-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-exec-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-exec-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-exec-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-exec-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/replicationcontroller/hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-exec-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-exec-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-exec-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-exec-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-exec-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-revshell-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-revshell-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-revshell-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-revshell-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/hostpid/statefulset/hostpid-revshell-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-exec-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-exec-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-exec-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-exec-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-exec-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-revshell-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-revshell-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-revshell-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-revshell-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/cronjob/nothing-allowed-revshell-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-exec-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-exec-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-exec-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-exec-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-exec-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-revshell-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-revshell-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-revshell-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-revshell-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deamonset/nothing-allowed-revshell-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-exec-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-exec-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-exec-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-exec-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-exec-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-revshell-deployment.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-revshell-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-revshell-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-revshell-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/deployment/nothing-allowed-revshell-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-exec-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-exec-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-exec-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-exec-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-exec-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-revshell-job.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-revshell-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-revshell-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-revshell-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/job/nothing-allowed-revshell-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-exec-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-exec-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-exec-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-exec-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-exec-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-revshell-pod.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-revshell-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-revshell-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-revshell-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/pod/nothing-allowed-revshell-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-exec-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-exec-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-exec-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-exec-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-exec-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-revshell-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-revshell-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-revshell-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-revshell-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicaset/nothing-allowed-revshell-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-exec-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-exec-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-exec-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-exec-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-exec-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/replicationcontroller/nothing-allowed-revshell-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-exec-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-exec-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-exec-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-exec-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-exec-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-revshell-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-revshell-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-revshell-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-revshell-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/nothing-allowed/statefulset/nothing-allowed-revshell-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-exec-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-exec-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-exec-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-exec-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-exec-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-revshell-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-revshell-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-revshell-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-revshell-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/cronjob/priv-revshell-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-exec-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-exec-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-exec-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-exec-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-exec-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-revshell-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-revshell-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-revshell-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-revshell-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deamonset/priv-revshell-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-exec-deployment.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-exec-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-exec-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-exec-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-exec-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-revshell-deployment.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-revshell-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-revshell-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-revshell-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/deployment/priv-revshell-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-exec-job.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-exec-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-exec-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-exec-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-exec-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-revshell-job.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-revshell-job.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-revshell-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-revshell-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/job/priv-revshell-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-exec-pod.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-exec-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-exec-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-exec-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-exec-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-revshell-pod.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-revshell-pod.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-revshell-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-revshell-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/pod/priv-revshell-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-exec-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-exec-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-exec-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-exec-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-exec-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-revshell-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-revshell-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-revshell-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-revshell-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicaset/priv-revshell-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-exec-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-exec-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-exec-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-exec-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-exec-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-revshell-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-revshell-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-revshell-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-revshell-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/replicationcontroller/priv-revshell-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-exec-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-exec-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-exec-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-exec-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-exec-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-revshell-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-revshell-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-revshell-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-revshell-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv/statefulset/priv-revshell-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-exec-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-exec-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-exec-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-exec-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-exec-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-revshell-cronjob.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-revshell-cronjob.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-revshell-cronjob.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-revshell-cronjob.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/cronjob/priv-and-hostpid-revshell-cronjob.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-exec-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-exec-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-exec-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-exec-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-exec-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-revshell-deamonset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-revshell-deamonset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-revshell-deamonset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-revshell-deamonset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deamonset/priv-and-hostpid-revshell-deamonset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-exec-deployment.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-exec-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-exec-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-exec-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-exec-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-revshell-deployment.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-revshell-deployment.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-revshell-deployment.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-revshell-deployment.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/deployment/priv-and-hostpid-revshell-deployment.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-exec-job.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-exec-job.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-exec-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-exec-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-exec-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-revshell-job.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-revshell-job.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-revshell-job.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-revshell-job.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/job/priv-and-hostpid-revshell-job.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-exec-pod.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-exec-pod.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-exec-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-exec-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-exec-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-revshell-pod.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-revshell-pod.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-revshell-pod.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-revshell-pod.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/pod/priv-and-hostpid-revshell-pod.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-exec-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-exec-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-exec-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-exec-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-exec-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-revshell-replicaset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-revshell-replicaset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-revshell-replicaset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-revshell-replicaset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicaset/priv-and-hostpid-revshell-replicaset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-exec-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-exec-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-exec-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-exec-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-exec-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/replicationcontroller/priv-and-hostpid-revshell-replicationcontroller.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-exec-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-exec-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-exec-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-exec-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-exec-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-revshell-statefulset.yaml",
+   "attribute": "privileged",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-revshell-statefulset.yaml",
+   "attribute": "hostPID",
+   "expected": true,
+   "KCRO": "TP",
+   "Checkov": "TP",
+   "KubeLinter": "TP"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-revshell-statefulset.yaml",
+   "attribute": "hostNetwork",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-revshell-statefulset.yaml",
+   "attribute": "hostIPC",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "TN",
+   "KubeLinter": "TN"
+  },
+  {
+   "manifest": "manifests/priv-and-hostpid/statefulset/priv-and-hostpid-revshell-statefulset.yaml",
+   "attribute": "hostPath",
+   "expected": false,
+   "KCRO": "TN",
+   "Checkov": "-",
+   "KubeLinter": "TN"
+  }
+ ]
+}

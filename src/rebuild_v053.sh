@@ -79,6 +79,7 @@ for c in rahman gitops kubeobjects; do
     step "sparql $c"       $PY src/sparql_cqs.py --abox $ONT/kcro-abox-$c-$V.ttl --compare $RES/cqs-$c-$V.json --out $RES/sparql-$c-$V.json
 done
 step "sparql stack"        $PY src/sparql_cqs.py --abox $ONT/kcro-abox-stack-$V.nt --compare $RES/cqs-stack-$V.json --out $RES/sparql-stack-$V.json
+step "void description" $PY src/make_void.py --version $V --out $ONT/kcro-void.ttl
 echo "$(date '+%H:%M:%S') all steps done" | tee -a "$STATUS"
 # The reasoner run on the whole KubeObjects graph is expected to time out (paper, Table 7);
 # any other failed step makes the script exit with status 1.

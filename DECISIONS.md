@@ -578,6 +578,25 @@ and the pipeline, not explained away in text, and every graph and result was reb
   step fails, other than the expected timeout of the reasoner on the whole KubeObjects graph.
 - **Consequences.** No number in the graphs or result files changed.
 
+### ADR-34. A VoID and DCAT description of the graphs; a comparison with two scanners (2026-12-17)
+
+- **Context.** The paper listed a DCAT description of the graphs as missing, and the third
+  review, like the earlier ones, noted that KCRO had not been compared with the
+  configuration scanners practitioners use.
+- **Decision.** `src/make_void.py` writes `ontology/kcro-void.ttl`: a `dcat:Catalog` of the
+  four 0.5.3 graphs, each a `dcat:Dataset` and `void:Dataset` with its source corpus,
+  licence, conformance to the version IRI, and statistics computed from the graph (triples,
+  entities, classes, properties, and the instances of each KCRO class). Graphs in the
+  repository have a download URL; the two large ones point to the rebuild script. The
+  identifiers are fragments of the file on GitHub, because `w3id.org/kcro/graphs` is not
+  redirected. `experiments/exp3_scanners.py` runs Checkov 3.4.15 and KubeLinter 0.8.3 on
+  the 128 Bad Pods manifests and compares their checks for the five documented attributes
+  with KCRO: KCRO and KubeLinter report all 192 documented settings, Checkov 160 (it has
+  no hostPath rule), and all three report the same two settings on the mislabelled file.
+- **Consequences.** On single-file settings KCRO matches the scanners; the comparison says
+  nothing about the other checks of the tools or about real-world corpora, which remain
+  future work. A public SPARQL endpoint is still missing.
+
 ---
 
 ## Part F. Open questions and known gaps
@@ -588,12 +607,13 @@ and the pipeline, not explained away in text, and every graph and result was reb
 | Security aspects derived from custom resources | None yet (ADR-12) |
 | Consistency of KubeObjects and the Stack as single graphs | Only by parts (ADR-16) |
 | Alignment axioms to UCO, STIX, CWE | Attachment points only (`ThreatIntelDescriptor`, `describedBy`); no axioms |
-| Public SPARQL endpoint, VoID/DCAT description | Not provided |
+| Public SPARQL endpoint | Not provided (VoID/DCAT description added, ADR-34) |
 | LOV listing | Submitted 2026-12-14, awaiting review; FOOPS! rises when listed |
 | GitOps selection | Topic-based only; code search would test the Flux/Argo rule (ADR-09) |
 | Archived copy of the corpora | Needs a redaction decision (ADR-10) |
 | Selectors that match nothing | Not recorded; would complete the rate of ADR-29 |
 | Pod templates vs running Pods; one individual per manifest occurrence | Not separated; the graph describes declared configuration |
 | Omission rules and RBAC findings against labelled data | Not yet tested independently (ADR-31 covers four pod settings, hostPath and one RBAC case) |
+| Comparison with scanners on real-world corpora | Only on Bad Pods (ADR-34) |
 | Visualizer | Checked over HTTP only; layout file predates 0.5.x (ADR-07) |
 | CQ9 | Candidates declared in the configuration, not a bound on a deployed system; KubeObjects deduplicated within, not across, repositories |

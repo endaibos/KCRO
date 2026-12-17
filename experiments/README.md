@@ -1,7 +1,7 @@
 # Validation experiments
 
-Two experiments test KCRO against evidence it did not produce (decision record, ADR-31).
-Both were run on 17 December 2026, and repeated with the ontology and mapper of release 0.5.3. The inputs are public repositories fetched at pinned
+Three experiments test KCRO against evidence it did not produce (decision record, ADR-31
+and ADR-34). All were run on 17 December 2026, and repeated with the ontology and mapper of release 0.5.3. The inputs are public repositories fetched at pinned
 commits; they are not redistributed here (`results/*.jsonl` and `results/*.ttl` are
 rebuilt by the scripts and not committed).
 
@@ -71,6 +71,34 @@ with `LoadBalancerExposure`, received no external address in the cluster. Limits
 application, equality selectors, one namespace, all pods ready. It was first run with the mapper of release
 0.5.2 and repeated with 0.5.3 on a fresh cluster, with the same result.
 
+## 3. KCRO against two configuration scanners (`exp3_scanners.py`)
+
+The 128 Bad Pods manifests of Experiment 1 were also scanned with Checkov 3.4.15 and
+KubeLinter 0.8.3 (all built-in checks enabled). Only the checks for the five documented
+attributes are compared:
+
+| Attribute | Checkov | KubeLinter |
+|---|---|---|
+| privileged | `CKV_K8S_16` | `privileged-container` |
+| hostPID | `CKV_K8S_17` | `host-pid` |
+| hostNetwork | `CKV_K8S_19` | `host-network` |
+| hostIPC | `CKV_K8S_18` | `host-ipc` |
+| hostPath | no rule | `sensitive-host-mounts` (only sensitive paths; Bad Pods mounts `/`) |
+
+| Outcome (manifest × attribute) | KCRO 0.5.3 | KubeLinter | Checkov |
+|---|---:|---:|---:|
+| Expected setting reported | 192 | 192 | 160 |
+| Expected setting missed | 0 | 0 | 0 |
+| Expected, no rule | 0 | 0 | 32 |
+| Reported where none expected | 2 | 2 | 2 |
+
+All three tools report the same two unexpected settings, on the same mislabelled file
+(`hostipc-revshell-deamonset.yaml`), which supports the correction of its label. On these
+single-file settings KCRO agrees with the scanners; what it adds is the graph that joins
+settings across resources (CQ6, CQ9 to CQ11), which a per-file scanner does not answer.
+Not compared: the many other checks of the tools (probes, requests, seccomp, ...), which
+have no labels here, and real-world corpora.
+
 ## Reproduce
 
 ```bash
@@ -87,6 +115,9 @@ kubectl --context kind-kcro-exp wait --for=condition=Ready pod --all --timeout=6
 python experiments/exp2_routing.py --repo microservices-demo \
     --commit bf5eb8237cf98aa42c3c94fd331c038738843646
 kind delete cluster --name kcro-exp
+
+pip install checkov==3.4.15; brew install kube-linter    # 0.8.3
+python experiments/exp3_scanners.py --badpods badPods   # after exp1_labelled.py
 ```
 
-Results: `results/exp1-results.json`, `results/exp2-results.json`.
+Results: `results/exp1-results.json`, `results/exp2-results.json`, `results/exp3-results.json`.
