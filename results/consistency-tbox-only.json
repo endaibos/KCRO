@@ -1,14 +1,14 @@
 {
   "corpus": "tbox-only",
-  "abox": "/var/folders/rb/76p0l6p551x247lrp6n0j71h0000gn/T/empty.pXhfL1tgFP.nt",
+  "abox": "/var/folders/rb/76p0l6p551x247lrp6n0j71h0000gn/T/tmp.Y8FNxf5atS/empty.nt",
   "verdict": "consistent",
   "removed_for_reasoning": [
+    "http://purl.org/nemo/gufo# http://purl.org/dc/terms/modified 2021-11-01",
     "http://purl.org/nemo/gufo#hasBeginPointInXSDDate http://www.w3.org/2000/01/rdf-schema#range http://www.w3.org/2001/XMLSchema#date",
-    "https://w3id.org/kcro http://purl.org/dc/terms/modified 2026-12-14",
-    "http://purl.org/nemo/gufo# http://purl.org/dc/terms/created 2019-11-11",
     "http://purl.org/nemo/gufo#hasEndPointInXSDDate http://www.w3.org/2000/01/rdf-schema#range http://www.w3.org/2001/XMLSchema#date",
-    "https://w3id.org/kcro http://purl.org/dc/terms/issued 2026-06-10",
-    "http://purl.org/nemo/gufo# http://purl.org/dc/terms/modified 2021-11-01"
+    "https://w3id.org/kcro http://purl.org/dc/terms/modified 2026-12-15",
+    "http://purl.org/nemo/gufo# http://purl.org/dc/terms/created 2019-11-11",
+    "https://w3id.org/kcro http://purl.org/dc/terms/issued 2026-06-10"
   ],
   "unsatisfiable_classes": [],
   "detail": "",
