@@ -189,6 +189,46 @@ The GitOps corpus is pinned to commit SHAs recorded in
 The mapper is deterministic: IRIs are derived from content, so a second run gives
 the same graph.
 
+**If `data/k8s_dataset/` holds only Git LFS pointers** (small text files starting with
+`version https://git-lfs.github.com/spec/v1`, as in a source archive of a release), fetch
+the real file with `git lfs install && git lfs pull` in a clone, or copy it from
+[TheGrella/KubeObjects](https://github.com/TheGrella/KubeObjects). Check it against the
+SHA-256 given at the top of this file.
+
+**Reasoner configuration.** `consistency_check.py` runs HermiT through owlready2 with a
+24 GB heap (`--java-memory`) and an optional timeout (`--timeout`). Because owlready2
+reads neither Turtle nor `owl:imports` chains, the script merges the ontology, gUFO (cached
+in `results/gufo.ttl`) and the graph into one N-Triples file, and removes from that
+reasoning copy only what HermiT cannot read or would fetch over the network:
+`owl:imports`, `rdfs:seeAlso`, and values typed `xsd:date` (ontology metadata, plus gUFO's
+`hasBeginPointInXSDDate` range, which KCRO does not use). Every removed triple is listed in
+the result file. `kcro.ttl` itself is not changed.
+
+### Map your own manifests
+
+The mapper reads JSON Lines: one manifest file per line. `content` (the YAML text, which
+may hold several documents) is required; `repo_full_name` decides the scope of
+reference resolution (references are never resolved across repositories); `path` and
+`commit` become `kcro:sourcePath` and `kcro:sourceCommit`. A made-up example, saved as
+`my-corpus.jsonl`:
+
+```json
+{"repo_full_name": "example/shop", "path": "deploy/web.yaml", "commit": "0123abc", "content": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  selector:\n    matchLabels: {app: web}\n  template:\n    metadata:\n      labels: {app: web}\n    spec:\n      containers:\n      - name: web\n        image: nginx:latest\n        securityContext: {privileged: true}\n"}
+{"repo_full_name": "example/shop", "path": "deploy/svc.yaml", "commit": "0123abc", "content": "apiVersion: v1\nkind: Service\nmetadata:\n  name: web\nspec:\n  type: NodePort\n  selector: {app: web}\n  ports:\n  - port: 80\n"}
+```
+
+```bash
+python src/instantiate_kcro.py --jsonl my-corpus.jsonl --out my-graph.ttl
+python src/portability_report.py --corpus mine --jsonl my-corpus.jsonl --abox my-graph.ttl --out my-report.json
+```
+
+The graph (58 triples) then holds, among others, a `PrivilegedContainer` and an
+`ImageTagLatest` finding on the container, a `NodePortExposure` on the Service, and a
+`ServiceRouting` relator between the Service and the pod template, so the CQ9 query in
+[`benchmark/kcro-cq-benchmark.json`](benchmark/kcro-cq-benchmark.json) returns the
+container. Files that do not parse as YAML (for example unrendered Helm templates) are
+skipped and counted.
+
 To browse a graph locally:
 
 ```bash
@@ -207,7 +247,7 @@ corpus:
   author       = {Dorneanu, Andrei},
   title        = {KCRO: Kubernetes Cybersecurity Research Ontology},
   year         = {2026},
-  version      = {0.5.2},
+  version      = {0.5.3},
   doi          = {10.5281/zenodo.24981011},
   howpublished = {\url{https://w3id.org/kcro}},
   note         = {Code: \url{https://github.com/endaibos/KCRO}. ORCID: 0009-0000-0969-772X}
