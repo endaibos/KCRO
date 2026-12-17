@@ -7,8 +7,8 @@
   "objects": 276520,
   "repositories": 52655,
   "triples_sum_of_parts": 5040512,
-  "reasoner_seconds_total": 2283.3,
-  "wall_clock_seconds": 2459.4,
+  "reasoner_seconds_total": 2500.4,
+  "wall_clock_seconds": 2655.5,
   "note": "each part is a set of whole repositories; per-part consistency, not a proof for the union",
   "records": [
     {
@@ -17,7 +17,7 @@
       "objects": 11424,
       "triples": 313823,
       "verdict": "consistent",
-      "reasoner_seconds": 540.5
+      "reasoner_seconds": 887.2
     },
     {
       "part": 2,
@@ -25,7 +25,7 @@
       "objects": 1523,
       "triples": 16673,
       "verdict": "consistent",
-      "reasoner_seconds": 4.3
+      "reasoner_seconds": 4.6
     },
     {
       "part": 3,
@@ -33,7 +33,7 @@
       "objects": 1624,
       "triples": 12190,
       "verdict": "consistent",
-      "reasoner_seconds": 3.7
+      "reasoner_seconds": 3.5
     },
     {
       "part": 4,
@@ -41,7 +41,7 @@
       "objects": 1673,
       "triples": 26739,
       "verdict": "consistent",
-      "reasoner_seconds": 14.7
+      "reasoner_seconds": 12.8
     },
     {
       "part": 5,
@@ -49,7 +49,7 @@
       "objects": 1514,
       "triples": 21490,
       "verdict": "consistent",
-      "reasoner_seconds": 7.7
+      "reasoner_seconds": 6.9
     },
     {
       "part": 6,
@@ -57,7 +57,7 @@
       "objects": 1581,
       "triples": 17619,
       "verdict": "consistent",
-      "reasoner_seconds": 4.4
+      "reasoner_seconds": 4.1
     },
     {
       "part": 7,
@@ -65,7 +65,7 @@
       "objects": 2463,
       "triples": 34507,
       "verdict": "consistent",
-      "reasoner_seconds": 16.5
+      "reasoner_seconds": 14.1
     },
     {
       "part": 8,
@@ -73,7 +73,7 @@
       "objects": 1507,
       "triples": 21605,
       "verdict": "consistent",
-      "reasoner_seconds": 7.9
+      "reasoner_seconds": 6.9
     },
     {
       "part": 9,
@@ -81,7 +81,7 @@
       "objects": 1530,
       "triples": 22147,
       "verdict": "consistent",
-      "reasoner_seconds": 10.6
+      "reasoner_seconds": 9.2
     },
     {
       "part": 10,
@@ -89,7 +89,7 @@
       "objects": 1534,
       "triples": 26604,
       "verdict": "consistent",
-      "reasoner_seconds": 9.5
+      "reasoner_seconds": 10.3
     },
     {
       "part": 11,
@@ -97,7 +97,7 @@
       "objects": 1615,
       "triples": 18158,
       "verdict": "consistent",
-      "reasoner_seconds": 5.4
+      "reasoner_seconds": 5.3
     },
     {
       "part": 12,
@@ -105,7 +105,7 @@
       "objects": 1506,
       "triples": 22502,
       "verdict": "consistent",
-      "reasoner_seconds": 8.7
+      "reasoner_seconds": 7.8
     },
     {
       "part": 13,
@@ -113,7 +113,7 @@
       "objects": 1544,
       "triples": 17584,
       "verdict": "consistent",
-      "reasoner_seconds": 4.0
+      "reasoner_seconds": 3.7
     },
     {
       "part": 14,
@@ -121,7 +121,7 @@
       "objects": 1626,
       "triples": 23115,
       "verdict": "consistent",
-      "reasoner_seconds": 8.4
+      "reasoner_seconds": 7.7
     },
     {
       "part": 15,
@@ -129,7 +129,7 @@
       "objects": 1505,
       "triples": 21560,
       "verdict": "consistent",
-      "reasoner_seconds": 7.0
+      "reasoner_seconds": 6.6
     },
     {
       "part": 16,
@@ -137,7 +137,7 @@
       "objects": 1507,
       "triples": 22742,
       "verdict": "consistent",
-      "reasoner_seconds": 8.4
+      "reasoner_seconds": 7.5
     },
     {
       "part": 17,
@@ -145,7 +145,7 @@
       "objects": 1518,
       "triples": 21678,
       "verdict": "consistent",
-      "reasoner_seconds": 7.1
+      "reasoner_seconds": 6.5
     },
     {
       "part": 18,
@@ -153,7 +153,7 @@
       "objects": 1538,
       "triples": 20143,
       "verdict": "consistent",
-      "reasoner_seconds": 6.2
+      "reasoner_seconds": 5.6
     },
     {
       "part": 19,
@@ -161,7 +161,7 @@
       "objects": 1502,
       "triples": 22199,
       "verdict": "consistent",
-      "reasoner_seconds": 7.6
+      "reasoner_seconds": 7.2
     },
     {
       "part": 20,
@@ -169,7 +169,7 @@
       "objects": 1713,
       "triples": 37366,
       "verdict": "consistent",
-      "reasoner_seconds": 26.6
+      "reasoner_seconds": 23.4
     },
     {
       "part": 21,
@@ -177,7 +177,7 @@
       "objects": 1555,
       "triples": 24861,
       "verdict": "consistent",
-      "reasoner_seconds": 9.5
+      "reasoner_seconds": 9.1
     },
     {
       "part": 22,
@@ -185,7 +185,7 @@
       "objects": 1602,
       "triples": 23251,
       "verdict": "consistent",
-      "reasoner_seconds": 7.9
+      "reasoner_seconds": 7.7
     },
     {
       "part": 23,
@@ -193,7 +193,7 @@
       "objects": 2129,
       "triples": 37758,
       "verdict": "consistent",
-      "reasoner_seconds": 14.9
+      "reasoner_seconds": 13.6
     },
     {
       "part": 24,
@@ -201,7 +201,7 @@
       "objects": 1503,
       "triples": 21937,
       "verdict": "consistent",
-      "reasoner_seconds": 7.7
+      "reasoner_seconds": 7.0
     },
     {
       "part": 25,
@@ -209,7 +209,7 @@
       "objects": 1556,
       "triples": 19664,
       "verdict": "consistent",
-      "reasoner_seconds": 4.9
+      "reasoner_seconds": 4.8
     },
     {
       "part": 26,
@@ -217,7 +217,7 @@
       "objects": 1508,
       "triples": 28752,
       "verdict": "consistent",
-      "reasoner_seconds": 11.9
+      "reasoner_seconds": 10.3
     },
     {
       "part": 27,
@@ -225,7 +225,7 @@
       "objects": 1509,
       "triples": 24434,
       "verdict": "consistent",
-      "reasoner_seconds": 10.1
+      "reasoner_seconds": 9.4
     },
     {
       "part": 28,
@@ -233,7 +233,7 @@
       "objects": 1641,
       "triples": 24895,
       "verdict": "consistent",
-      "reasoner_seconds": 9.8
+      "reasoner_seconds": 8.8
     },
     {
       "part": 29,
@@ -241,7 +241,7 @@
       "objects": 1503,
       "triples": 23263,
       "verdict": "consistent",
-      "reasoner_seconds": 8.9
+      "reasoner_seconds": 8.2
     },
     {
       "part": 30,
@@ -249,7 +249,7 @@
       "objects": 1531,
       "triples": 22733,
       "verdict": "consistent",
-      "reasoner_seconds": 7.9
+      "reasoner_seconds": 7.2
     },
     {
       "part": 31,
@@ -257,7 +257,7 @@
       "objects": 1503,
       "triples": 20295,
       "verdict": "consistent",
-      "reasoner_seconds": 6.4
+      "reasoner_seconds": 6.0
     },
     {
       "part": 32,
@@ -265,7 +265,7 @@
       "objects": 1513,
       "triples": 24796,
       "verdict": "consistent",
-      "reasoner_seconds": 9.2
+      "reasoner_seconds": 8.4
     },
     {
       "part": 33,
@@ -273,7 +273,7 @@
       "objects": 1523,
       "triples": 23097,
       "verdict": "consistent",
-      "reasoner_seconds": 8.4
+      "reasoner_seconds": 7.8
     },
     {
       "part": 34,
@@ -281,7 +281,7 @@
       "objects": 1501,
       "triples": 25204,
       "verdict": "consistent",
-      "reasoner_seconds": 9.8
+      "reasoner_seconds": 8.8
     },
     {
       "part": 35,
@@ -289,7 +289,7 @@
       "objects": 1503,
       "triples": 22165,
       "verdict": "consistent",
-      "reasoner_seconds": 7.4
+      "reasoner_seconds": 6.9
     },
     {
       "part": 36,
@@ -297,7 +297,7 @@
       "objects": 1548,
       "triples": 23067,
       "verdict": "consistent",
-      "reasoner_seconds": 8.8
+      "reasoner_seconds": 7.8
     },
     {
       "part": 37,
@@ -305,7 +305,7 @@
       "objects": 1545,
       "triples": 27253,
       "verdict": "consistent",
-      "reasoner_seconds": 10.7
+      "reasoner_seconds": 10.2
     },
     {
       "part": 38,
@@ -313,7 +313,7 @@
       "objects": 1527,
       "triples": 25741,
       "verdict": "consistent",
-      "reasoner_seconds": 11.5
+      "reasoner_seconds": 10.4
     },
     {
       "part": 39,
@@ -321,7 +321,7 @@
       "objects": 1702,
       "triples": 24559,
       "verdict": "consistent",
-      "reasoner_seconds": 8.4
+      "reasoner_seconds": 7.7
     },
     {
       "part": 40,
@@ -329,7 +329,7 @@
       "objects": 1501,
       "triples": 26897,
       "verdict": "consistent",
-      "reasoner_seconds": 10.2
+      "reasoner_seconds": 9.9
     },
     {
       "part": 41,
@@ -337,7 +337,7 @@
       "objects": 1574,
       "triples": 26472,
       "verdict": "consistent",
-      "reasoner_seconds": 10.0
+      "reasoner_seconds": 9.0
     },
     {
       "part": 42,
@@ -345,7 +345,7 @@
       "objects": 1502,
       "triples": 24211,
       "verdict": "consistent",
-      "reasoner_seconds": 9.2
+      "reasoner_seconds": 8.3
     },
     {
       "part": 43,
@@ -353,7 +353,7 @@
       "objects": 1501,
       "triples": 23591,
       "verdict": "consistent",
-      "reasoner_seconds": 8.4
+      "reasoner_seconds": 8.1
     },
     {
       "part": 44,
@@ -361,7 +361,7 @@
       "objects": 1508,
       "triples": 25054,
       "verdict": "consistent",
-      "reasoner_seconds": 9.1
+      "reasoner_seconds": 10.0
     },
     {
       "part": 45,
@@ -369,7 +369,7 @@
       "objects": 1551,
       "triples": 25509,
       "verdict": "consistent",
-      "reasoner_seconds": 10.2
+      "reasoner_seconds": 9.5
     },
     {
       "part": 46,
@@ -377,7 +377,7 @@
       "objects": 1504,
       "triples": 25544,
       "verdict": "consistent",
-      "reasoner_seconds": 10.5
+      "reasoner_seconds": 8.9
     },
     {
       "part": 47,
@@ -385,7 +385,7 @@
       "objects": 1501,
       "triples": 26071,
       "verdict": "consistent",
-      "reasoner_seconds": 9.6
+      "reasoner_seconds": 9.2
     },
     {
       "part": 48,
@@ -393,7 +393,7 @@
       "objects": 1500,
       "triples": 24526,
       "verdict": "consistent",
-      "reasoner_seconds": 9.5
+      "reasoner_seconds": 8.6
     },
     {
       "part": 49,
@@ -401,7 +401,7 @@
       "objects": 1502,
       "triples": 25757,
       "verdict": "consistent",
-      "reasoner_seconds": 11.3
+      "reasoner_seconds": 10.3
     },
     {
       "part": 50,
@@ -409,7 +409,7 @@
       "objects": 1502,
       "triples": 26810,
       "verdict": "consistent",
-      "reasoner_seconds": 10.4
+      "reasoner_seconds": 9.7
     },
     {
       "part": 51,
@@ -417,7 +417,7 @@
       "objects": 1517,
       "triples": 29062,
       "verdict": "consistent",
-      "reasoner_seconds": 11.3
+      "reasoner_seconds": 10.7
     },
     {
       "part": 52,
@@ -425,7 +425,7 @@
       "objects": 1506,
       "triples": 26086,
       "verdict": "consistent",
-      "reasoner_seconds": 9.3
+      "reasoner_seconds": 8.8
     },
     {
       "part": 53,
@@ -433,7 +433,7 @@
       "objects": 1557,
       "triples": 26717,
       "verdict": "consistent",
-      "reasoner_seconds": 8.9
+      "reasoner_seconds": 8.4
     },
     {
       "part": 54,
@@ -441,7 +441,7 @@
       "objects": 1506,
       "triples": 27222,
       "verdict": "consistent",
-      "reasoner_seconds": 10.6
+      "reasoner_seconds": 9.4
     },
     {
       "part": 55,
@@ -449,7 +449,7 @@
       "objects": 1505,
       "triples": 26182,
       "verdict": "consistent",
-      "reasoner_seconds": 9.0
+      "reasoner_seconds": 8.5
     },
     {
       "part": 56,
@@ -457,7 +457,7 @@
       "objects": 1520,
       "triples": 26683,
       "verdict": "consistent",
-      "reasoner_seconds": 10.0
+      "reasoner_seconds": 8.8
     },
     {
       "part": 57,
@@ -465,7 +465,7 @@
       "objects": 1507,
       "triples": 26662,
       "verdict": "consistent",
-      "reasoner_seconds": 9.6
+      "reasoner_seconds": 9.2
     },
     {
       "part": 58,
@@ -473,7 +473,7 @@
       "objects": 1501,
       "triples": 26584,
       "verdict": "consistent",
-      "reasoner_seconds": 9.3
+      "reasoner_seconds": 8.4
     },
     {
       "part": 59,
@@ -481,7 +481,7 @@
       "objects": 1523,
       "triples": 24998,
       "verdict": "consistent",
-      "reasoner_seconds": 10.0
+      "reasoner_seconds": 9.5
     },
     {
       "part": 60,
@@ -489,7 +489,7 @@
       "objects": 1514,
       "triples": 23956,
       "verdict": "consistent",
-      "reasoner_seconds": 8.8
+      "reasoner_seconds": 8.0
     },
     {
       "part": 61,
@@ -497,7 +497,7 @@
       "objects": 1500,
       "triples": 25247,
       "verdict": "consistent",
-      "reasoner_seconds": 10.6
+      "reasoner_seconds": 10.2
     },
     {
       "part": 62,
@@ -505,7 +505,7 @@
       "objects": 1523,
       "triples": 25716,
       "verdict": "consistent",
-      "reasoner_seconds": 9.9
+      "reasoner_seconds": 8.1
     },
     {
       "part": 63,
@@ -513,7 +513,7 @@
       "objects": 1503,
       "triples": 24543,
       "verdict": "consistent",
-      "reasoner_seconds": 9.2
+      "reasoner_seconds": 7.5
     },
     {
       "part": 64,
@@ -521,7 +521,7 @@
       "objects": 1510,
       "triples": 24913,
       "verdict": "consistent",
-      "reasoner_seconds": 9.4
+      "reasoner_seconds": 8.1
     },
     {
       "part": 65,
@@ -529,7 +529,7 @@
       "objects": 1536,
       "triples": 28336,
       "verdict": "consistent",
-      "reasoner_seconds": 10.8
+      "reasoner_seconds": 10.1
     },
     {
       "part": 66,
@@ -537,7 +537,7 @@
       "objects": 1506,
       "triples": 27139,
       "verdict": "consistent",
-      "reasoner_seconds": 10.8
+      "reasoner_seconds": 10.2
     },
     {
       "part": 67,
@@ -545,7 +545,7 @@
       "objects": 1504,
       "triples": 24811,
       "verdict": "consistent",
-      "reasoner_seconds": 9.9
+      "reasoner_seconds": 9.3
     },
     {
       "part": 68,
@@ -553,7 +553,7 @@
       "objects": 1524,
       "triples": 24038,
       "verdict": "consistent",
-      "reasoner_seconds": 9.0
+      "reasoner_seconds": 8.2
     },
     {
       "part": 69,
@@ -561,7 +561,7 @@
       "objects": 1500,
       "triples": 26975,
       "verdict": "consistent",
-      "reasoner_seconds": 9.3
+      "reasoner_seconds": 8.9
     },
     {
       "part": 70,
@@ -569,7 +569,7 @@
       "objects": 1504,
       "triples": 27886,
       "verdict": "consistent",
-      "reasoner_seconds": 10.2
+      "reasoner_seconds": 9.5
     },
     {
       "part": 71,
@@ -577,7 +577,7 @@
       "objects": 1503,
       "triples": 28072,
       "verdict": "consistent",
-      "reasoner_seconds": 10.1
+      "reasoner_seconds": 9.7
     },
     {
       "part": 72,
@@ -585,7 +585,7 @@
       "objects": 1507,
       "triples": 22947,
       "verdict": "consistent",
-      "reasoner_seconds": 8.0
+      "reasoner_seconds": 7.3
     },
     {
       "part": 73,
@@ -593,7 +593,7 @@
       "objects": 1508,
       "triples": 25970,
       "verdict": "consistent",
-      "reasoner_seconds": 9.7
+      "reasoner_seconds": 8.7
     },
     {
       "part": 74,
@@ -601,7 +601,7 @@
       "objects": 1503,
       "triples": 26171,
       "verdict": "consistent",
-      "reasoner_seconds": 9.2
+      "reasoner_seconds": 8.3
     },
     {
       "part": 75,
@@ -609,7 +609,7 @@
       "objects": 1503,
       "triples": 25385,
       "verdict": "consistent",
-      "reasoner_seconds": 9.5
+      "reasoner_seconds": 8.5
     },
     {
       "part": 76,
@@ -617,7 +617,7 @@
       "objects": 1505,
       "triples": 26175,
       "verdict": "consistent",
-      "reasoner_seconds": 9.5
+      "reasoner_seconds": 8.5
     },
     {
       "part": 77,
@@ -625,7 +625,7 @@
       "objects": 1505,
       "triples": 25293,
       "verdict": "consistent",
-      "reasoner_seconds": 8.7
+      "reasoner_seconds": 8.3
     },
     {
       "part": 78,
@@ -633,7 +633,7 @@
       "objects": 1501,
       "triples": 28157,
       "verdict": "consistent",
-      "reasoner_seconds": 10.9
+      "reasoner_seconds": 10.1
     },
     {
       "part": 79,
@@ -641,7 +641,7 @@
       "objects": 1502,
       "triples": 26530,
       "verdict": "consistent",
-      "reasoner_seconds": 10.1
+      "reasoner_seconds": 8.3
     },
     {
       "part": 80,
@@ -649,7 +649,7 @@
       "objects": 1526,
       "triples": 25007,
       "verdict": "consistent",
-      "reasoner_seconds": 9.9
+      "reasoner_seconds": 8.4
     },
     {
       "part": 81,
@@ -657,7 +657,7 @@
       "objects": 1521,
       "triples": 26907,
       "verdict": "consistent",
-      "reasoner_seconds": 9.6
+      "reasoner_seconds": 8.6
     },
     {
       "part": 82,
@@ -665,7 +665,7 @@
       "objects": 1508,
       "triples": 27859,
       "verdict": "consistent",
-      "reasoner_seconds": 10.9
+      "reasoner_seconds": 9.9
     },
     {
       "part": 83,
@@ -673,7 +673,7 @@
       "objects": 1505,
       "triples": 26440,
       "verdict": "consistent",
-      "reasoner_seconds": 9.5
+      "reasoner_seconds": 8.5
     },
     {
       "part": 84,
@@ -681,7 +681,7 @@
       "objects": 1509,
       "triples": 26505,
       "verdict": "consistent",
-      "reasoner_seconds": 9.4
+      "reasoner_seconds": 8.4
     },
     {
       "part": 85,
@@ -689,7 +689,7 @@
       "objects": 1507,
       "triples": 29477,
       "verdict": "consistent",
-      "reasoner_seconds": 11.1
+      "reasoner_seconds": 11.3
     },
     {
       "part": 86,
@@ -697,7 +697,7 @@
       "objects": 1504,
       "triples": 27339,
       "verdict": "consistent",
-      "reasoner_seconds": 9.4
+      "reasoner_seconds": 9.1
     },
     {
       "part": 87,
@@ -705,7 +705,7 @@
       "objects": 1508,
       "triples": 27323,
       "verdict": "consistent",
-      "reasoner_seconds": 11.0
+      "reasoner_seconds": 9.9
     },
     {
       "part": 88,
@@ -713,7 +713,7 @@
       "objects": 1503,
       "triples": 26855,
       "verdict": "consistent",
-      "reasoner_seconds": 8.9
+      "reasoner_seconds": 8.5
     },
     {
       "part": 89,
@@ -721,7 +721,7 @@
       "objects": 1524,
       "triples": 27154,
       "verdict": "consistent",
-      "reasoner_seconds": 10.5
+      "reasoner_seconds": 9.4
     },
     {
       "part": 90,
@@ -729,7 +729,7 @@
       "objects": 1502,
       "triples": 25911,
       "verdict": "consistent",
-      "reasoner_seconds": 9.3
+      "reasoner_seconds": 8.2
     },
     {
       "part": 91,
@@ -737,7 +737,7 @@
       "objects": 1501,
       "triples": 27017,
       "verdict": "consistent",
-      "reasoner_seconds": 9.2
+      "reasoner_seconds": 8.7
     },
     {
       "part": 92,
@@ -745,7 +745,7 @@
       "objects": 1503,
       "triples": 29333,
       "verdict": "consistent",
-      "reasoner_seconds": 11.8
+      "reasoner_seconds": 11.1
     },
     {
       "part": 93,
@@ -753,7 +753,7 @@
       "objects": 1503,
       "triples": 25991,
       "verdict": "consistent",
-      "reasoner_seconds": 9.7
+      "reasoner_seconds": 8.4
     },
     {
       "part": 94,
@@ -761,7 +761,7 @@
       "objects": 1501,
       "triples": 27783,
       "verdict": "consistent",
-      "reasoner_seconds": 10.3
+      "reasoner_seconds": 9.7
     },
     {
       "part": 95,
@@ -769,7 +769,7 @@
       "objects": 1501,
       "triples": 27817,
       "verdict": "consistent",
-      "reasoner_seconds": 10.4
+      "reasoner_seconds": 9.6
     },
     {
       "part": 96,
@@ -777,7 +777,7 @@
       "objects": 1512,
       "triples": 25497,
       "verdict": "consistent",
-      "reasoner_seconds": 9.7
+      "reasoner_seconds": 8.9
     },
     {
       "part": 97,
@@ -785,7 +785,7 @@
       "objects": 1500,
       "triples": 27578,
       "verdict": "consistent",
-      "reasoner_seconds": 9.4
+      "reasoner_seconds": 8.4
     },
     {
       "part": 98,
@@ -793,7 +793,7 @@
       "objects": 1501,
       "triples": 28563,
       "verdict": "consistent",
-      "reasoner_seconds": 10.8
+      "reasoner_seconds": 9.5
     },
     {
       "part": 99,
@@ -801,7 +801,7 @@
       "objects": 1502,
       "triples": 26523,
       "verdict": "consistent",
-      "reasoner_seconds": 9.0
+      "reasoner_seconds": 8.1
     },
     {
       "part": 100,
@@ -809,7 +809,7 @@
       "objects": 1505,
       "triples": 26640,
       "verdict": "consistent",
-      "reasoner_seconds": 9.0
+      "reasoner_seconds": 8.4
     },
     {
       "part": 101,
@@ -817,7 +817,7 @@
       "objects": 1509,
       "triples": 26826,
       "verdict": "consistent",
-      "reasoner_seconds": 9.4
+      "reasoner_seconds": 8.4
     },
     {
       "part": 102,
@@ -825,7 +825,7 @@
       "objects": 1502,
       "triples": 27307,
       "verdict": "consistent",
-      "reasoner_seconds": 10.5
+      "reasoner_seconds": 9.3
     },
     {
       "part": 103,
@@ -833,7 +833,7 @@
       "objects": 1506,
       "triples": 29299,
       "verdict": "consistent",
-      "reasoner_seconds": 10.8
+      "reasoner_seconds": 11.0
     },
     {
       "part": 104,
@@ -841,7 +841,7 @@
       "objects": 1506,
       "triples": 27490,
       "verdict": "consistent",
-      "reasoner_seconds": 10.1
+      "reasoner_seconds": 9.4
     },
     {
       "part": 105,
@@ -849,7 +849,7 @@
       "objects": 1501,
       "triples": 26884,
       "verdict": "consistent",
-      "reasoner_seconds": 9.2
+      "reasoner_seconds": 8.0
     },
     {
       "part": 106,
@@ -857,7 +857,7 @@
       "objects": 1528,
       "triples": 28293,
       "verdict": "consistent",
-      "reasoner_seconds": 10.4
+      "reasoner_seconds": 9.7
     },
     {
       "part": 107,
@@ -865,7 +865,7 @@
       "objects": 1518,
       "triples": 28133,
       "verdict": "consistent",
-      "reasoner_seconds": 10.1
+      "reasoner_seconds": 9.1
     },
     {
       "part": 108,
@@ -873,7 +873,7 @@
       "objects": 1502,
       "triples": 28384,
       "verdict": "consistent",
-      "reasoner_seconds": 10.4
+      "reasoner_seconds": 9.7
     },
     {
       "part": 109,
@@ -881,7 +881,7 @@
       "objects": 1500,
       "triples": 27677,
       "verdict": "consistent",
-      "reasoner_seconds": 9.8
+      "reasoner_seconds": 9.0
     },
     {
       "part": 110,
@@ -889,7 +889,7 @@
       "objects": 1519,
       "triples": 27081,
       "verdict": "consistent",
-      "reasoner_seconds": 9.0
+      "reasoner_seconds": 8.4
     },
     {
       "part": 111,
@@ -897,7 +897,7 @@
       "objects": 1500,
       "triples": 27539,
       "verdict": "consistent",
-      "reasoner_seconds": 9.7
+      "reasoner_seconds": 9.2
     },
     {
       "part": 112,
@@ -905,7 +905,7 @@
       "objects": 1503,
       "triples": 26317,
       "verdict": "consistent",
-      "reasoner_seconds": 9.2
+      "reasoner_seconds": 8.5
     },
     {
       "part": 113,
@@ -913,7 +913,7 @@
       "objects": 1500,
       "triples": 27660,
       "verdict": "consistent",
-      "reasoner_seconds": 9.6
+      "reasoner_seconds": 9.2
     },
     {
       "part": 114,
@@ -921,7 +921,7 @@
       "objects": 1503,
       "triples": 29274,
       "verdict": "consistent",
-      "reasoner_seconds": 11.2
+      "reasoner_seconds": 10.6
     },
     {
       "part": 115,
@@ -929,7 +929,7 @@
       "objects": 1511,
       "triples": 29494,
       "verdict": "consistent",
-      "reasoner_seconds": 11.5
+      "reasoner_seconds": 10.4
     },
     {
       "part": 116,
@@ -937,7 +937,7 @@
       "objects": 1501,
       "triples": 28696,
       "verdict": "consistent",
-      "reasoner_seconds": 10.0
+      "reasoner_seconds": 9.2
     },
     {
       "part": 117,
@@ -945,7 +945,7 @@
       "objects": 1500,
       "triples": 28386,
       "verdict": "consistent",
-      "reasoner_seconds": 9.9
+      "reasoner_seconds": 9.3
     },
     {
       "part": 118,
@@ -953,7 +953,7 @@
       "objects": 1502,
       "triples": 28576,
       "verdict": "consistent",
-      "reasoner_seconds": 9.6
+      "reasoner_seconds": 9.3
     },
     {
       "part": 119,
@@ -961,7 +961,7 @@
       "objects": 1502,
       "triples": 27630,
       "verdict": "consistent",
-      "reasoner_seconds": 9.8
+      "reasoner_seconds": 9.0
     },
     {
       "part": 120,
@@ -969,7 +969,7 @@
       "objects": 1507,
       "triples": 30569,
       "verdict": "consistent",
-      "reasoner_seconds": 12.0
+      "reasoner_seconds": 11.1
     },
     {
       "part": 121,
@@ -977,7 +977,7 @@
       "objects": 1500,
       "triples": 29495,
       "verdict": "consistent",
-      "reasoner_seconds": 11.7
+      "reasoner_seconds": 10.1
     },
     {
       "part": 122,
@@ -985,7 +985,7 @@
       "objects": 1512,
       "triples": 26499,
       "verdict": "consistent",
-      "reasoner_seconds": 8.8
+      "reasoner_seconds": 8.2
     },
     {
       "part": 123,
@@ -993,7 +993,7 @@
       "objects": 1512,
       "triples": 27543,
       "verdict": "consistent",
-      "reasoner_seconds": 9.5
+      "reasoner_seconds": 8.9
     },
     {
       "part": 124,
@@ -1001,7 +1001,7 @@
       "objects": 1500,
       "triples": 28139,
       "verdict": "consistent",
-      "reasoner_seconds": 9.6
+      "reasoner_seconds": 9.1
     },
     {
       "part": 125,
@@ -1009,7 +1009,7 @@
       "objects": 1510,
       "triples": 27748,
       "verdict": "consistent",
-      "reasoner_seconds": 9.9
+      "reasoner_seconds": 9.4
     },
     {
       "part": 126,
@@ -1017,7 +1017,7 @@
       "objects": 1500,
       "triples": 27790,
       "verdict": "consistent",
-      "reasoner_seconds": 9.6
+      "reasoner_seconds": 9.1
     },
     {
       "part": 127,
@@ -1025,7 +1025,7 @@
       "objects": 1500,
       "triples": 28841,
       "verdict": "consistent",
-      "reasoner_seconds": 9.8
+      "reasoner_seconds": 9.7
     },
     {
       "part": 128,
@@ -1033,7 +1033,7 @@
       "objects": 1500,
       "triples": 26821,
       "verdict": "consistent",
-      "reasoner_seconds": 8.9
+      "reasoner_seconds": 8.5
     },
     {
       "part": 129,
@@ -1041,7 +1041,7 @@
       "objects": 1501,
       "triples": 29537,
       "verdict": "consistent",
-      "reasoner_seconds": 10.5
+      "reasoner_seconds": 10.3
     },
     {
       "part": 130,
@@ -1049,7 +1049,7 @@
       "objects": 1501,
       "triples": 27876,
       "verdict": "consistent",
-      "reasoner_seconds": 9.8
+      "reasoner_seconds": 9.2
     },
     {
       "part": 131,
@@ -1057,7 +1057,7 @@
       "objects": 1501,
       "triples": 26616,
       "verdict": "consistent",
-      "reasoner_seconds": 8.9
+      "reasoner_seconds": 8.3
     },
     {
       "part": 132,
@@ -1065,7 +1065,7 @@
       "objects": 1501,
       "triples": 30164,
       "verdict": "consistent",
-      "reasoner_seconds": 11.3
+      "reasoner_seconds": 10.8
     },
     {
       "part": 133,
@@ -1073,7 +1073,7 @@
       "objects": 1502,
       "triples": 29077,
       "verdict": "consistent",
-      "reasoner_seconds": 10.1
+      "reasoner_seconds": 9.8
     },
     {
       "part": 134,
@@ -1081,7 +1081,7 @@
       "objects": 1503,
       "triples": 28290,
       "verdict": "consistent",
-      "reasoner_seconds": 10.2
+      "reasoner_seconds": 9.4
     },
     {
       "part": 135,
@@ -1089,7 +1089,7 @@
       "objects": 1500,
       "triples": 28469,
       "verdict": "consistent",
-      "reasoner_seconds": 10.2
+      "reasoner_seconds": 10.1
     },
     {
       "part": 136,
@@ -1097,7 +1097,7 @@
       "objects": 1503,
       "triples": 27959,
       "verdict": "consistent",
-      "reasoner_seconds": 9.5
+      "reasoner_seconds": 9.2
     },
     {
       "part": 137,
@@ -1105,7 +1105,7 @@
       "objects": 1509,
       "triples": 29199,
       "verdict": "consistent",
-      "reasoner_seconds": 11.1
+      "reasoner_seconds": 9.7
     },
     {
       "part": 138,
@@ -1113,7 +1113,7 @@
       "objects": 1505,
       "triples": 28642,
       "verdict": "consistent",
-      "reasoner_seconds": 10.2
+      "reasoner_seconds": 9.6
     },
     {
       "part": 139,
@@ -1121,7 +1121,7 @@
       "objects": 1503,
       "triples": 28555,
       "verdict": "consistent",
-      "reasoner_seconds": 10.2
+      "reasoner_seconds": 10.0
     },
     {
       "part": 140,
@@ -1129,7 +1129,7 @@
       "objects": 1501,
       "triples": 29683,
       "verdict": "consistent",
-      "reasoner_seconds": 10.3
+      "reasoner_seconds": 10.5
     },
     {
       "part": 141,
@@ -1137,7 +1137,7 @@
       "objects": 1501,
       "triples": 29709,
       "verdict": "consistent",
-      "reasoner_seconds": 11.4
+      "reasoner_seconds": 11.1
     },
     {
       "part": 142,
@@ -1145,7 +1145,7 @@
       "objects": 1501,
       "triples": 28515,
       "verdict": "consistent",
-      "reasoner_seconds": 10.3
+      "reasoner_seconds": 9.6
     },
     {
       "part": 143,
@@ -1153,7 +1153,7 @@
       "objects": 1502,
       "triples": 29369,
       "verdict": "consistent",
-      "reasoner_seconds": 9.7
+      "reasoner_seconds": 10.1
     },
     {
       "part": 144,
@@ -1161,7 +1161,7 @@
       "objects": 1501,
       "triples": 29208,
       "verdict": "consistent",
-      "reasoner_seconds": 10.8
+      "reasoner_seconds": 9.5
     },
     {
       "part": 145,
@@ -1169,7 +1169,7 @@
       "objects": 1505,
       "triples": 29116,
       "verdict": "consistent",
-      "reasoner_seconds": 9.7
+      "reasoner_seconds": 9.2
     },
     {
       "part": 146,
@@ -1177,7 +1177,7 @@
       "objects": 1500,
       "triples": 29678,
       "verdict": "consistent",
-      "reasoner_seconds": 11.3
+      "reasoner_seconds": 10.7
     },
     {
       "part": 147,
@@ -1185,7 +1185,7 @@
       "objects": 1506,
       "triples": 29864,
       "verdict": "consistent",
-      "reasoner_seconds": 11.0
+      "reasoner_seconds": 11.1
     },
     {
       "part": 148,
@@ -1193,7 +1193,7 @@
       "objects": 1501,
       "triples": 28266,
       "verdict": "consistent",
-      "reasoner_seconds": 9.8
+      "reasoner_seconds": 9.9
     },
     {
       "part": 149,
@@ -1201,7 +1201,7 @@
       "objects": 1500,
       "triples": 28896,
       "verdict": "consistent",
-      "reasoner_seconds": 9.7
+      "reasoner_seconds": 9.2
     },
     {
       "part": 150,
@@ -1209,7 +1209,7 @@
       "objects": 1500,
       "triples": 29199,
       "verdict": "consistent",
-      "reasoner_seconds": 9.4
+      "reasoner_seconds": 9.3
     },
     {
       "part": 151,
@@ -1217,7 +1217,7 @@
       "objects": 1501,
       "triples": 28778,
       "verdict": "consistent",
-      "reasoner_seconds": 9.6
+      "reasoner_seconds": 9.5
     },
     {
       "part": 152,
@@ -1225,7 +1225,7 @@
       "objects": 1500,
       "triples": 30816,
       "verdict": "consistent",
-      "reasoner_seconds": 10.6
+      "reasoner_seconds": 10.3
     },
     {
       "part": 153,
@@ -1233,7 +1233,7 @@
       "objects": 1503,
       "triples": 30568,
       "verdict": "consistent",
-      "reasoner_seconds": 10.7
+      "reasoner_seconds": 10.3
     },
     {
       "part": 154,
@@ -1241,7 +1241,7 @@
       "objects": 1500,
       "triples": 30594,
       "verdict": "consistent",
-      "reasoner_seconds": 11.1
+      "reasoner_seconds": 10.6
     },
     {
       "part": 155,
@@ -1249,7 +1249,7 @@
       "objects": 1500,
       "triples": 30020,
       "verdict": "consistent",
-      "reasoner_seconds": 10.7
+      "reasoner_seconds": 10.0
     },
     {
       "part": 156,
@@ -1257,7 +1257,7 @@
       "objects": 1502,
       "triples": 29836,
       "verdict": "consistent",
-      "reasoner_seconds": 11.6
+      "reasoner_seconds": 10.5
     },
     {
       "part": 157,
@@ -1265,7 +1265,7 @@
       "objects": 1502,
       "triples": 30575,
       "verdict": "consistent",
-      "reasoner_seconds": 10.6
+      "reasoner_seconds": 10.1
     },
     {
       "part": 158,
@@ -1273,7 +1273,7 @@
       "objects": 1500,
       "triples": 30701,
       "verdict": "consistent",
-      "reasoner_seconds": 11.4
+      "reasoner_seconds": 10.4
     },
     {
       "part": 159,
@@ -1281,7 +1281,7 @@
       "objects": 1502,
       "triples": 31065,
       "verdict": "consistent",
-      "reasoner_seconds": 11.2
+      "reasoner_seconds": 10.3
     },
     {
       "part": 160,
@@ -1289,7 +1289,7 @@
       "objects": 1502,
       "triples": 30977,
       "verdict": "consistent",
-      "reasoner_seconds": 10.9
+      "reasoner_seconds": 9.8
     },
     {
       "part": 161,
@@ -1297,7 +1297,7 @@
       "objects": 1501,
       "triples": 31548,
       "verdict": "consistent",
-      "reasoner_seconds": 12.1
+      "reasoner_seconds": 10.7
     },
     {
       "part": 162,
@@ -1305,7 +1305,7 @@
       "objects": 1501,
       "triples": 31529,
       "verdict": "consistent",
-      "reasoner_seconds": 11.8
+      "reasoner_seconds": 10.6
     },
     {
       "part": 163,
@@ -1313,7 +1313,7 @@
       "objects": 1500,
       "triples": 31549,
       "verdict": "consistent",
-      "reasoner_seconds": 11.5
+      "reasoner_seconds": 10.6
     },
     {
       "part": 164,
@@ -1321,7 +1321,7 @@
       "objects": 1504,
       "triples": 32311,
       "verdict": "consistent",
-      "reasoner_seconds": 12.4
+      "reasoner_seconds": 11.4
     },
     {
       "part": 165,
@@ -1329,7 +1329,7 @@
       "objects": 1500,
       "triples": 31735,
       "verdict": "consistent",
-      "reasoner_seconds": 11.3
+      "reasoner_seconds": 10.1
     },
     {
       "part": 166,
@@ -1337,7 +1337,7 @@
       "objects": 1500,
       "triples": 33729,
       "verdict": "consistent",
-      "reasoner_seconds": 13.0
+      "reasoner_seconds": 11.8
     },
     {
       "part": 167,
@@ -1345,7 +1345,7 @@
       "objects": 1500,
       "triples": 32855,
       "verdict": "consistent",
-      "reasoner_seconds": 12.2
+      "reasoner_seconds": 12.3
     },
     {
       "part": 168,
@@ -1353,7 +1353,7 @@
       "objects": 1501,
       "triples": 32638,
       "verdict": "consistent",
-      "reasoner_seconds": 12.0
+      "reasoner_seconds": 10.9
     },
     {
       "part": 169,
@@ -1361,7 +1361,7 @@
       "objects": 1500,
       "triples": 34045,
       "verdict": "consistent",
-      "reasoner_seconds": 13.1
+      "reasoner_seconds": 11.9
     },
     {
       "part": 170,
@@ -1369,7 +1369,7 @@
       "objects": 1501,
       "triples": 32501,
       "verdict": "consistent",
-      "reasoner_seconds": 11.4
+      "reasoner_seconds": 10.6
     },
     {
       "part": 171,
@@ -1377,7 +1377,7 @@
       "objects": 1500,
       "triples": 34420,
       "verdict": "consistent",
-      "reasoner_seconds": 13.1
+      "reasoner_seconds": 11.9
     },
     {
       "part": 172,
@@ -1385,7 +1385,7 @@
       "objects": 1500,
       "triples": 34701,
       "verdict": "consistent",
-      "reasoner_seconds": 13.7
+      "reasoner_seconds": 12.4
     },
     {
       "part": 173,
@@ -1393,7 +1393,7 @@
       "objects": 1500,
       "triples": 35765,
       "verdict": "consistent",
-      "reasoner_seconds": 14.0
+      "reasoner_seconds": 11.8
     },
     {
       "part": 174,
@@ -1401,7 +1401,7 @@
       "objects": 1500,
       "triples": 36973,
       "verdict": "consistent",
-      "reasoner_seconds": 14.7
+      "reasoner_seconds": 12.9
     },
     {
       "part": 175,
@@ -1409,7 +1409,7 @@
       "objects": 1355,
       "triples": 33419,
       "verdict": "consistent",
-      "reasoner_seconds": 11.1
+      "reasoner_seconds": 10.3
     }
   ]
 }

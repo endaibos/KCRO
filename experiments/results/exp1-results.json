@@ -29,10 +29,10 @@
   "statefulset|TP": 24
  },
  "badpods_other_findings": {
-  "AbsentRunAsNonRoot": 128,
-  "AutomountTokenEnabled": 128,
-  "DefaultServiceAccount": 128,
   "ImageTagMissing": 128,
+  "DefaultServiceAccount": 128,
+  "AutomountTokenEnabled": 128,
+  "AbsentRunAsNonRoot": 128,
   "AbsentResourceLimit": 128,
   "ClusterIPExposure": 16
  },

@@ -54,7 +54,8 @@ links in the 0.5.3 graphs (`precision/check-v053.json`).
 | gitops | 115,677 | consistent | 81.5 s |
 | kubeobjects, in 50 parts | 1,015,386 in total | all 50 parts consistent | 395.3 s in total |
 | kubeobjects, as one graph | 1,000,846 | no result after 2,700 s | |
-| stack, in 175 parts | 5,040,512 in total | all 175 parts consistent | 2,283 s in total |
+| stack, in 175 parts | 5,040,512 in total | all 175 parts consistent | 2,500 s in total |
 
-The times for the ontology, rahman, gitops and the kubeobjects parts come from runs repeated
-alone after the parallel rebuild; the Stack parts ran during it.
+All times come from runs repeated alone after the parallel rebuild. The Stack parts took 2,283 s
+during the parallel rebuild and 2,500 s alone: run-to-run variation is of the same order as the
+effect of contention, so reasoning times are indicative to about 10%.

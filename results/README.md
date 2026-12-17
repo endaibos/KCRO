@@ -23,6 +23,7 @@ questions on the four corpora. Every figure in it comes from one of the files be
 | `foops-v050.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-09 | FAIR assessment of the published ontology: overall score 0.8125 and every check. |
 | `foops-v051.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-14 | FOOPS! assessment of release 0.5.1: 91.7%. Only the two public-registry checks fail (LOV submission under review). |
 | `foops-v052.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-15 | FOOPS! assessment of release 0.5.2: 91.7%. Only the two public-registry checks fail (LOV submission under review). |
+| `foops-v053.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-17 | FOOPS! assessment of release 0.5.3: 91.7%. Only the two public-registry checks fail (LOV submission under review). |
 | `rebuild-v05x-status.txt` | `src/rebuild_v050.sh`, `src/rebuild_v052.sh`, `src/rebuild_v053.sh` | One line per step of the last full rebuild, with its outcome and duration. |
 | `census-stack-v05x.json` | `src/build_abox_partitioned.py` | Individuals per class in the Stack graph. |
 

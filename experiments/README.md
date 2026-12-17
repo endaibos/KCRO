@@ -1,7 +1,7 @@
 # Validation experiments
 
 Two experiments test KCRO against evidence it did not produce (decision record, ADR-31).
-Both were run on 17 December 2026. The inputs are public repositories fetched at pinned
+Both were run on 17 December 2026, and repeated with the ontology and mapper of release 0.5.3. The inputs are public repositories fetched at pinned
 commits; they are not redistributed here (`results/*.jsonl` and `results/*.ttl` are
 rebuilt by the scripts and not committed).
 
@@ -68,8 +68,8 @@ The two extra links (`opentelemetrycollector`, `shoppingassistantservice`) come 
 Kustomize components that this deployment does not include: the effect of assuming that a
 repository is applied as a whole. `frontend-external`, a LoadBalancer Service that KCRO marks
 with `LoadBalancerExposure`, received no external address in the cluster. Limits: one
-application, equality selectors, one namespace, all pods ready. This experiment ran with the mapper of release
-0.5.2; the additions of 0.5.3 (a workload kind and a finding) do not change `ServiceRouting`.
+application, equality selectors, one namespace, all pods ready. It was first run with the mapper of release
+0.5.2 and repeated with 0.5.3 on a fresh cluster, with the same result.
 
 ## Reproduce
 

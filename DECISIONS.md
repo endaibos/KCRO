@@ -44,7 +44,8 @@ Status values: **Accepted** (in force), **Superseded** (replaced by a later reco
 | 2026-12-14 | | Ontological (UFO) review received | |
 | 2026-12-15 | 0.5.2 | Modelling revised after that review; full rebuild; DOI 10.5281/zenodo.25214857 | `4376131`, `c5810e2`, tag `v0.5.2` |
 | 2026-12-15 | | Two peer reviews of the paper draft; resolution counted per reference, Stack answers compared, test set and query guide | `0b8c9da`, `b094553`, `ca578c6` |
-| 2026-12-17 | 0.5.3 | Validation experiments; ReplicationController and hostPath added; two definitions corrected; parallel full rebuild | tag `v0.5.3` |
+| 2026-12-17 | | Number check of the paper before submission: two text errors and one stale result file corrected | `4f00648` |
+| 2026-12-17 | 0.5.3 | Validation experiments; ReplicationController and hostPath added; two definitions corrected; parallel full rebuild, timings repeated alone | `2cd9ba9`, tag `v0.5.3` |
 
 ---
 
@@ -525,6 +526,36 @@ and the pipeline, not explained away in text, and every graph and result was reb
   ReplicationController the check is no longer independent, since it motivated the fix.
   `src/rebuild_v053.sh` runs independent steps in parallel (about an hour instead of 2.5);
   reasoner and SPARQL timings are taken from runs repeated alone.
+
+### ADR-32. Every published number is checked against a file, and timings come from an idle machine
+
+- **Date:** 2026-12-17. **Status:** Accepted.
+- **Context.** Before submission, every number in the paper was checked against the result
+  files and, where needed, the corpora. Four problems surfaced that no earlier check had
+  caught: (1) the share of the twenty most frequent kinds was 93.1% in the text but 91.8% in
+  the data (`results/security_analysis.json`), probably carried over from an older draft;
+  (2) a coverage value had been rounded twice (1,900 / 2,697 = 70.449% was logged as 70.45%
+  and printed as 70.5%, correct is 70.4%); (3) the published "ontology alone" consistency
+  file had been produced before the 0.5.2 header was final; (4) the Stack SPARQL answers had
+  never been compared with the indexed implementation (ADR-28).
+- **Decision.**
+  - Every number in the paper is checked by a script against the result files, and every rate
+    is computed from raw counts, never from a value already rounded in a file (the check itself
+    first failed on 72.948% stored as 0.7295). For 0.5.3: 67 checks, all passing.
+  - A comparison step must fail when it has nothing to compare (`sparql_cqs.py` now records
+    whether a comparison was made).
+  - The rebuild may run steps in parallel (`src/rebuild_v053.sh`), but every reported time
+    comes from a run alone on an otherwise idle machine: the SPARQL timings run last and alone;
+    the reasoner checks of the ontology, Rahman, GitOps and the KubeObjects parts, and the
+    Stack parts, were repeated alone after the rebuild. Parallel contention had slowed some
+    reasoning by up to 50% (GitOps 123 s in parallel against 82 s alone). Run-to-run variation is of
+    a similar size for long runs (Stack parts: 2,283 s in parallel, 2,500 s alone), so reasoning times
+    are indicative to about 10%.
+- **Consequences.** The two text errors were corrected in the paper before submission. The
+  check script and the timing rule are part of the release procedure.
+- **Open.** The Zenodo archive of release 0.5.3 stayed at "Received" for hours on the day of
+  release; the paper can cite the concept DOI (10.5281/zenodo.24981011), which resolves to the
+  latest version, together with the version IRI.
 
 ---
 
