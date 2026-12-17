@@ -135,8 +135,10 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 | [`sparql_cqs.py`](src/sparql_cqs.py) | The 14 competency questions in SPARQL, run in Oxigraph and compared with `cq_runner.py`. |
 | [`make_cq_benchmark.py`](src/make_cq_benchmark.py) | Builds `benchmark/` and checks every gold query against the published answers. |
 | [`crosscheck_cqs.py`](src/crosscheck_cqs.py) | Recomputes CQ1 to CQ8 from the raw manifests, without the ontology. |
+| [`check_paper_numbers.py`](src/check_paper_numbers.py) | Checks every number of the ESWC paper against the result files (takes the paper's LaTeX source). |
+| [`make_void.py`](src/make_void.py) | Writes the DCAT/VoID catalogue of the graphs, with pinned download links and checksums. |
 | [`reference_resolution.py`](src/reference_resolution.py) | Share of original references that find a target, counted per reference rather than per relator. |
-| [`sample_relators.py`](src/sample_relators.py), [`check_precision_v053.py`](src/check_precision_v053.py) | Random relator samples for judging by hand (run once), and the check that every judged link is in the 0.5.2 graphs. |
+| [`sample_relators.py`](src/sample_relators.py), [`check_precision_v053.py`](src/check_precision_v053.py) | Random relator samples for judging by hand (run once), and the check that every judged link is in the 0.5.3 graphs. |
 | [`consistency_check.py`](src/consistency_check.py), [`consistency_by_parts.py`](src/consistency_by_parts.py) | HermiT consistency of the ontology with one graph, or with a large graph split by repository. |
 | [`survey.py`](src/survey.py), [`srq3.py`](src/srq3.py), [`verify_counts.py`](src/verify_counts.py) | The 0.3.0 analysis: security-field survey, full report, and a check that the released graph still has its published counts. |
 | [`kcro_server.py`](src/kcro_server.py), [`compute_layout.py`](src/compute_layout.py) | Local SPARQL server and layout for the graph explorer. |

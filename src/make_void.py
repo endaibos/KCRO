@@ -10,7 +10,7 @@ two large graphs (KubeObjects and Stack) are not in the repository; they are cou
 if they have been rebuilt with src/rebuild_v053.sh, and their distribution points to
 the script instead of a download.
 """
-import argparse
+import argparse, hashlib, os, subprocess
 from datetime import date
 from pathlib import Path
 
@@ -18,7 +18,7 @@ from pyoxigraph import RdfFormat, Store
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/endaibos/KCRO"
-RAW = "https://raw.githubusercontent.com/endaibos/KCRO/main/"
+RAW = "https://raw.githubusercontent.com/endaibos/KCRO/"   # + <commit>/<path>
 KCRO = "https://w3id.org/kcro#"
 BASE = REPO + "/blob/main/ontology/kcro-void.ttl#"   # resolvable IRIs for the catalogue and datasets
 
@@ -32,6 +32,25 @@ GRAPHS = {   # key -> title, corpus source, in the repository?
     "stack": ("KCRO knowledge graph of the the-stack-yaml-k8s corpus",
               "https://huggingface.co/datasets/substratusai/the-stack-yaml-k8s", False),
 }
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def last_commit(rel):
+    """The commit that last changed a file, so a download link stays valid when main moves."""
+    git = os.environ.get("GIT", "git")
+    try:
+        r = subprocess.run([git, "log", "-1", "--format=%H", "--", rel], cwd=ROOT,
+                           capture_output=True, text=True, check=True)
+        return r.stdout.strip() or None
+    except (OSError, subprocess.CalledProcessError):
+        return None
 
 
 def lit(s):
@@ -72,6 +91,7 @@ def main():
         "@prefix void: <http://rdfs.org/ns/void#> .",
         "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
         "@prefix foaf: <http://xmlns.com/foaf/0.1/> .",
+        "@prefix spdx: <http://spdx.org/rdf/terms#> .",
         "",
         f"<{BASE}catalogue> a dcat:Catalog ;",
         f"    dcterms:title {lit('KCRO knowledge graphs, release ' + release)}@en ;",
@@ -121,10 +141,15 @@ def main():
             out.append(f"    void:classPartition [ void:class <{c}> ; void:entities {n} ] ;")
         out[-1] = out[-1][:-2] + " ."
         out.append("")
+        digest = sha256(path)
+        check = (f"    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; "
+                 f"spdx:checksumValue \"{digest}\" ] ;")
+        commit = (last_commit(rel) or "main") if in_repo else None
         if in_repo:
             out += [
                 f"{dist} a dcat:Distribution ;",
-                f"    dcat:downloadURL <{RAW}{rel}> ;",
+                f"    dcat:downloadURL <{RAW}{commit}/{rel}> ;",
+                check,
                 "    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ;",
                 f"    dcat:byteSize \"{path.stat().st_size}\"^^xsd:nonNegativeInteger .",
                 "",
@@ -134,7 +159,8 @@ def main():
             out += [
                 f"{dist} a dcat:Distribution ;",
                 f"    dcat:accessURL <{REPO}/blob/main/src/rebuild_v053.sh> ;",
-                f"    dcterms:description {lit('Not stored in the repository because of its size; rebuilt from the corpus with src/rebuild_v053.sh.')}@en ;",
+                f"    dcterms:description {lit('Not stored in the repository because of its size; rebuilt from the corpus with src/rebuild_v053.sh. The checksum is that of the rebuild the paper reports.')}@en ;",
+                check,
                 f"    dcat:mediaType <https://www.iana.org/assignments/media-types/{mt}> .",
                 "",
             ]

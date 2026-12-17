@@ -93,7 +93,11 @@ attributes are compared:
 | Reported where none expected | 2 | 2 | 2 |
 
 All three tools report the same two unexpected settings, on the same mislabelled file
-(`hostipc-revshell-deamonset.yaml`), which supports the correction of its label. On these
+(`hostipc-revshell-deamonset.yaml`), which supports the correction of its label. Since
+Experiment 1 prompted the hostPath rule and ReplicationController, KCRO's result here is a
+retest on the same files, and the table reports agreement on these test files, not a
+ranking of the tools. KubeLinter's `sensitive-host-mounts` covers a narrower condition
+than KCRO's `HostPathVolume` (any hostPath volume). On these
 single-file settings KCRO agrees with the scanners; what it adds is the graph that joins
 settings across resources (CQ6, CQ9 to CQ11), which a per-file scanner does not answer.
 Not compared: the many other checks of the tools (probes, requests, seccomp, ...), which

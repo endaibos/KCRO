@@ -5,6 +5,7 @@
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
 
 <https://github.com/endaibos/KCRO/blob/main/ontology/kcro-void.ttl#catalogue> a dcat:Catalog ;
     dcterms:title "KCRO knowledge graphs, release 0.5.3"@en ;
@@ -85,7 +86,8 @@
     void:classPartition [ void:class <https://w3id.org/kcro#ReplicaSet> ; void:entities 1 ] .
 
 <https://github.com/endaibos/KCRO/blob/main/ontology/kcro-void.ttl#rahman-0.5.3-file> a dcat:Distribution ;
-    dcat:downloadURL <https://raw.githubusercontent.com/endaibos/KCRO/main/ontology/kcro-abox-rahman-v053.ttl> ;
+    dcat:downloadURL <https://raw.githubusercontent.com/endaibos/KCRO/2cd9ba94132d1d5ab5c0bf7cf20ddb55fd270552/ontology/kcro-abox-rahman-v053.ttl> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "234a09511c7edb1260f25c4de941d6b0177bb32f733f1088dd651d61a303cef7" ] ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ;
     dcat:byteSize "1503327"^^xsd:nonNegativeInteger .
 
@@ -166,7 +168,8 @@
     void:classPartition [ void:class <https://w3id.org/kcro#PodRunAsRoot> ; void:entities 2 ] .
 
 <https://github.com/endaibos/KCRO/blob/main/ontology/kcro-void.ttl#gitops-0.5.3-file> a dcat:Distribution ;
-    dcat:downloadURL <https://raw.githubusercontent.com/endaibos/KCRO/main/ontology/kcro-abox-gitops-v053.ttl> ;
+    dcat:downloadURL <https://raw.githubusercontent.com/endaibos/KCRO/2cd9ba94132d1d5ab5c0bf7cf20ddb55fd270552/ontology/kcro-abox-gitops-v053.ttl> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5f7a2e946ca9495f7adf2c848d3f829697f6141313bf847e5e9bf08f4ebf00a4" ] ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ;
     dcat:byteSize "6045704"^^xsd:nonNegativeInteger .
 
@@ -250,7 +253,8 @@
 
 <https://github.com/endaibos/KCRO/blob/main/ontology/kcro-void.ttl#kubeobjects-0.5.3-file> a dcat:Distribution ;
     dcat:accessURL <https://github.com/endaibos/KCRO/blob/main/src/rebuild_v053.sh> ;
-    dcterms:description "Not stored in the repository because of its size; rebuilt from the corpus with src/rebuild_v053.sh."@en ;
+    dcterms:description "Not stored in the repository because of its size; rebuilt from the corpus with src/rebuild_v053.sh. The checksum is that of the rebuild the paper reports."@en ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "8cdb6d5b9aca8df968e04baf7a971665cfbe3fbf64b59884a858d2f29e26b841" ] ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
 
 <https://github.com/endaibos/KCRO/blob/main/ontology/kcro-void.ttl#stack-0.5.3> a dcat:Dataset , void:Dataset ;
@@ -325,5 +329,6 @@
 
 <https://github.com/endaibos/KCRO/blob/main/ontology/kcro-void.ttl#stack-0.5.3-file> a dcat:Distribution ;
     dcat:accessURL <https://github.com/endaibos/KCRO/blob/main/src/rebuild_v053.sh> ;
-    dcterms:description "Not stored in the repository because of its size; rebuilt from the corpus with src/rebuild_v053.sh."@en ;
+    dcterms:description "Not stored in the repository because of its size; rebuilt from the corpus with src/rebuild_v053.sh. The checksum is that of the rebuild the paper reports."@en ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "3416dfee753a2fed79a0f211a1b5bdb2ff922d4e03db14871de8986bb0e841fc" ] ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-triples> .

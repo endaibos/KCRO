@@ -61,7 +61,7 @@ QUESTIONS = {
  "CQ6": ("Which ServiceAccounts are granted the cluster-admin role, and by which binding?",
          "(binding, ServiceAccount) pair", "one reference",
          "SELECT DISTINCT ?binding ?serviceAccount WHERE {\n  ?finding a kcro:ClusterAdminBinding ; gufo:inheresIn ?binding .\n  ?binding gufo:mediates ?serviceAccount .\n  ?serviceAccount a kcro:ServiceAccount .\n}"),
- "CQ7": ("Which Services are exposed outside the cluster, as NodePort, LoadBalancer or ExternalName?",
+ "CQ7": ("Which Services are declared as NodePort, LoadBalancer or ExternalName?",
          "Service", "one bearer",
          "SELECT DISTINCT ?service WHERE {\n  ?exposure a ?level ; gufo:inheresIn ?service .\n  VALUES ?level { kcro:NodePortExposure kcro:LoadBalancerExposure kcro:ExternalNameExposure }\n}"),
  "CQ8": ("Which Ingresses do not configure TLS?",

@@ -114,7 +114,7 @@
     },
     {
       "id": "CQ7",
-      "question": "Which Services are exposed outside the cluster, as NodePort, LoadBalancer or ExternalName?",
+      "question": "Which Services are declared as NodePort, LoadBalancer or ExternalName?",
       "answer_unit": "Service",
       "level": "one bearer",
       "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?service WHERE {\n  ?exposure a ?level ; gufo:inheresIn ?service .\n  VALUES ?level { kcro:NodePortExposure kcro:LoadBalancerExposure kcro:ExternalNameExposure }\n}",

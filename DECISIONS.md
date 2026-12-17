@@ -541,7 +541,7 @@ and the pipeline, not explained away in text, and every graph and result was reb
 - **Decision.**
   - Every number in the paper is checked by a script against the result files, and every rate
     is computed from raw counts, never from a value already rounded in a file (the check itself
-    first failed on 72.948% stored as 0.7295). For 0.5.3: 67 checks, all passing.
+    first failed on 72.948% stored as 0.7295). For 0.5.3: 67 checks, all passing; the script is `src/check_paper_numbers.py` (75 checks after ADR-35).
   - A comparison step must fail when it has nothing to compare (`sparql_cqs.py` now records
     whether a comparison was made).
   - The rebuild may run steps in parallel (`src/rebuild_v053.sh`), but every reported time
@@ -563,8 +563,10 @@ and the pipeline, not explained away in text, and every graph and result was reb
   checks were reproduced: an object declared in several files carries every path, so
   23.6% of the findings on Rahman (419 of 1,774) and 33.4% on GitOps (1,006 of 3,008) have
   more than one candidate file; the ontology has 21 existential restrictions on
-  `gufo:inheresIn`, not 20; the API group enters the IRI only for CRDs and the eight Flux and
-  Argo CD kinds, so not for ReplicationController; no competency question uses the risk
+  `gufo:inheresIn`, not 20; the API group enters the IRI for CRDs and every custom resource
+  (the eight Flux and Argo CD kinds and the generated kinds), not for native kinds such as
+  ReplicationController (corrected after a fourth review: an earlier version of this ADR said
+  "only for CRDs and the eight Flux and Argo CD kinds"); no competency question uses the risk
   layer; and CQ7 is a one-bearer question that also counts ExternalName Services.
 - **Decision.** The paper states these facts as measured. CQ7 is labelled by the three
   Service types it counts and listed with the one-bearer questions; Table 4 names its
@@ -597,6 +599,33 @@ and the pipeline, not explained away in text, and every graph and result was reb
   nothing about the other checks of the tools or about real-world corpora, which remain
   future work. A public SPARQL endpoint is still missing.
 
+### ADR-35. Claims narrowed after a fourth review; failure handling of the rebuild (2026-12-17)
+
+- **Context.** A fourth review re-ran the competency questions on both distributed graphs,
+  recounted the catalogue and the 640 scanner cases, and found every number correct. It
+  found claims stated more broadly than the graphs support, which were checked here:
+  workload pod templates carry no direct `prov:wasDerivedFrom` (411 on Rahman, 707 on
+  GitOps) and are reached through their workload; containers carry the repository but no
+  namespace; 15.9% of the Rahman findings (282) have several candidate commits as well as
+  several paths; the GitOps subgroups resolve 96.58% and 96.40% of their relators, similar
+  but not identical; the timed CQ9 counts container--pod pairs while the listing returns
+  containers (equal, since each container is part of one pod); and the generated type IRIs
+  (`https://w3id.org/kcro/type/...`) do not resolve.
+- **Decision.** The paper narrows R1 and the provenance text to findings and the resources
+  that declare them, with candidate files and commits; reports the Bad Pods comparison as
+  a retest on the files that prompted the 0.5.3 additions and as agreement on test files,
+  not a ranking of scanners; restores the whole-repository result of Online Boutique (14
+  links, the same 12 observed); and shows the generated type IRI as text, not a link. In
+  the repository, the rebuild script accepts the whole-KubeObjects reasoner run only when
+  the current run recorded a timeout (exit codes 1 and 127 were masked before), runs each
+  cross-check after its own competency-question job instead of waiting for a file that may
+  be left from an earlier run, and deletes those outputs first. The catalogue pins each
+  download link to the commit that last changed the graph and records SHA-256 checksums,
+  including those of the two rebuilt graphs. The benchmark JSON states CQ7 by the three
+  Service types. The paper's number check is `src/check_paper_numbers.py`.
+- **Consequences.** No number changed. Open: the graph files import the unversioned
+  ontology IRI; the generated type IRIs do not resolve; a public 0.5.3 Zenodo deposit.
+
 ---
 
 ## Part F. Open questions and known gaps
@@ -608,6 +637,7 @@ and the pipeline, not explained away in text, and every graph and result was reb
 | Consistency of KubeObjects and the Stack as single graphs | Only by parts (ADR-16) |
 | Alignment axioms to UCO, STIX, CWE | Attachment points only (`ThreatIntelDescriptor`, `describedBy`); no axioms |
 | Public SPARQL endpoint | Not provided (VoID/DCAT description added, ADR-34) |
+| Resolvable IRIs for generated kinds; versioned ontology import in the graph files | Not yet (ADR-35) |
 | LOV listing | Submitted 2026-12-14, awaiting review; FOOPS! rises when listed |
 | GitOps selection | Topic-based only; code search would test the Flux/Argo rule (ADR-09) |
 | Archived copy of the corpora | Needs a redaction decision (ADR-10) |

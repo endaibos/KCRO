@@ -53,24 +53,30 @@ step "report gitops-crd"   $PY src/portability_report.py --corpus gitops-crd --j
 step "report gitops-topic" $PY src/portability_report.py --corpus gitops-topic-only --jsonl $J_TOPIC --abox $ONT/kcro-abox-gitops-topic-only-$V.ttl --out $RES/portability-gitops-topic-only-$V.json &
 step "report kubeobjects"  $PY src/portability_report.py --corpus kubeobjects --arrow $ARROW --abox $ONT/kcro-abox-kubeobjects-$V.ttl --out $RES/portability-kubeobjects-$V.json &
 step "report stack"        $PY src/portability_report.py --corpus stack --jsonl $J_STACK --abox $ONT/kcro-abox-stack-$V.nt --out $RES/portability-stack-$V.json &
-for c in rahman gitops kubeobjects; do
-    step "cqs $c"          $PY src/cq_runner.py --cqs --abox $ONT/kcro-abox-$c-$V.ttl --out $RES/cqs-$c-$V.json &
+J_kubeobjects="--arrow $ARROW"; J_rahman="--jsonl $J_RAHMAN"; J_gitops="--jsonl $J_GITOPS"
+for c in rahman gitops kubeobjects; do       # each cross-check starts when its own CQ run has finished
+    eval "src_in=\$J_$c"
+    ( rm -f $RES/cqs-$c-$V.json
+      step "cqs $c"        $PY src/cq_runner.py --cqs --abox $ONT/kcro-abox-$c-$V.ttl --out $RES/cqs-$c-$V.json
+      if [ -s $RES/cqs-$c-$V.json ]; then
+          step "crosscheck $c" $PY src/crosscheck_cqs.py $src_in --compare $RES/cqs-$c-$V.json --out $RES/crosscheck-$c-$V.json
+      fi ) &
 done
-step "cqs stack"           $PY src/cq_runner.py --cqs --abox $ONT/kcro-abox-stack-$V.nt --out $RES/cqs-stack-$V.json &
-wait_cqs() { for c in rahman gitops kubeobjects; do while [ ! -s $RES/cqs-$c-$V.json ]; do sleep 5; done; done; }
-( wait_cqs
-  step "crosscheck rahman"      $PY src/crosscheck_cqs.py --jsonl $J_RAHMAN --compare $RES/cqs-rahman-$V.json --out $RES/crosscheck-rahman-$V.json &
-  step "crosscheck gitops"      $PY src/crosscheck_cqs.py --jsonl $J_GITOPS --compare $RES/cqs-gitops-$V.json --out $RES/crosscheck-gitops-$V.json &
-  step "crosscheck kubeobjects" $PY src/crosscheck_cqs.py --arrow $ARROW --compare $RES/cqs-kubeobjects-$V.json --out $RES/crosscheck-kubeobjects-$V.json &
-  wait ) &
+rm -f $RES/cqs-stack-$V.json; step "cqs stack" $PY src/cq_runner.py --cqs --abox $ONT/kcro-abox-stack-$V.nt --out $RES/cqs-stack-$V.json &
 EMPTY=$(mktemp -t empty).nt; : > "$EMPTY"
 step "hermit tbox"         $PY src/consistency_check.py --abox "$EMPTY" --corpus tbox-only --timeout 600 &
 step "hermit rahman"       $PY src/consistency_check.py --abox $ONT/kcro-abox-rahman-$V.ttl --corpus rahman-$V --timeout 1800 &
 step "hermit gitops"       $PY src/consistency_check.py --abox $ONT/kcro-abox-gitops-$V.ttl --corpus gitops-$V --timeout 1800 &
 step "hermit gitops-crd"   $PY src/consistency_check.py --abox $ONT/kcro-abox-gitops-crd-$V.ttl --corpus gitops-crd-$V --timeout 1800 &
 step "hermit gitops-topic" $PY src/consistency_check.py --abox $ONT/kcro-abox-gitops-topic-only-$V.ttl --corpus gitops-topic-only-$V --timeout 1800 &
-step "hermit kubeobjects one graph" $PY src/consistency_check.py --abox $ONT/kcro-abox-kubeobjects-$V.ttl \
-                               --corpus kubeobjects-$V --timeout 2700 &
+onegraph() {                   # expected to time out (paper, Table 7); only that outcome is accepted
+    local f=$RES/consistency-kubeobjects-$V.json; rm -f "$f"
+    $PY src/consistency_check.py --abox $ONT/kcro-abox-kubeobjects-$V.ttl --corpus kubeobjects-$V --timeout 2700
+    local rc=$?
+    if [ $rc -ne 0 ] && grep -q '"verdict": "timeout"' "$f" 2>/dev/null; then echo "expected timeout"; return 0; fi
+    return $rc
+}
+step "hermit kubeobjects one graph" onegraph &
 step "precision items"     $PY src/check_precision_v053.py &
 wait
 
@@ -79,9 +85,9 @@ for c in rahman gitops kubeobjects; do
     step "sparql $c"       $PY src/sparql_cqs.py --abox $ONT/kcro-abox-$c-$V.ttl --compare $RES/cqs-$c-$V.json --out $RES/sparql-$c-$V.json
 done
 step "sparql stack"        $PY src/sparql_cqs.py --abox $ONT/kcro-abox-stack-$V.nt --compare $RES/cqs-stack-$V.json --out $RES/sparql-stack-$V.json
-step "void description" $PY src/make_void.py --version $V --out $ONT/kcro-void.ttl
+step "void description" env GIT="${GIT:-git}" $PY src/make_void.py --version $V --out $ONT/kcro-void.ttl
 echo "$(date '+%H:%M:%S') all steps done" | tee -a "$STATUS"
-# The reasoner run on the whole KubeObjects graph is expected to time out (paper, Table 7);
-# any other failed step makes the script exit with status 1.
-n=$(grep FAILED "$STATUS" | grep -vc "kubeobjects one graph")
+# Any failed step makes the script exit with status 1. The reasoner run on the whole
+# KubeObjects graph counts as successful only if it ended in the expected timeout.
+n=$(grep -c FAILED "$STATUS")
 if [ "$n" -gt 0 ]; then echo "$n step(s) failed; see $LOG" | tee -a "$STATUS"; exit 1; fi
