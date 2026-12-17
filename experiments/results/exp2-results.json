@@ -1,0 +1,97 @@
+{
+ "repo_commit": "bf5eb8237cf98aa42c3c94fd331c038738843646",
+ "files_in_repo": 104,
+ "services": {
+  "adservice": "ClusterIP",
+  "cartservice": "ClusterIP",
+  "checkoutservice": "ClusterIP",
+  "currencyservice": "ClusterIP",
+  "emailservice": "ClusterIP",
+  "frontend": "ClusterIP",
+  "frontend-external": "LoadBalancer",
+  "kubernetes": "ClusterIP",
+  "paymentservice": "ClusterIP",
+  "productcatalogservice": "ClusterIP",
+  "recommendationservice": "ClusterIP",
+  "redis-cart": "ClusterIP",
+  "shippingservice": "ClusterIP"
+ },
+ "observed_pairs": [
+  [
+   "adservice",
+   "adservice"
+  ],
+  [
+   "cartservice",
+   "cartservice"
+  ],
+  [
+   "checkoutservice",
+   "checkoutservice"
+  ],
+  [
+   "currencyservice",
+   "currencyservice"
+  ],
+  [
+   "emailservice",
+   "emailservice"
+  ],
+  [
+   "frontend",
+   "frontend"
+  ],
+  [
+   "frontend-external",
+   "frontend"
+  ],
+  [
+   "paymentservice",
+   "paymentservice"
+  ],
+  [
+   "productcatalogservice",
+   "productcatalogservice"
+  ],
+  [
+   "recommendationservice",
+   "recommendationservice"
+  ],
+  [
+   "redis-cart",
+   "redis-cart"
+  ],
+  [
+   "shippingservice",
+   "shippingservice"
+  ]
+ ],
+ "observed_not_ready": [],
+ "a_deployed_file": {
+  "declared": 12,
+  "observed": 12,
+  "both": 12,
+  "declared_only": [],
+  "observed_only": [],
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "b_whole_repository": {
+  "declared": 14,
+  "observed": 12,
+  "both": 12,
+  "declared_only": [
+   [
+    "opentelemetrycollector",
+    "opentelemetrycollector"
+   ],
+   [
+    "shoppingassistantservice",
+    "shoppingassistantservice"
+   ]
+  ],
+  "observed_only": [],
+  "precision": 0.8571,
+  "recall": 1.0
+ }
+}

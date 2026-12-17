@@ -85,8 +85,13 @@ KIND_CLASS = {
     "ServiceAccount": "ServiceAccount", "Role": "Role", "ClusterRole": "ClusterRole",
     "RoleBinding": "RoleBinding", "ClusterRoleBinding": "ClusterRoleBinding",
     "ConfigMap": "ConfigMap", "Secret": "Secret",
+    # 0.5.3: the core-group predecessor of ReplicaSet. Still accepted by the API and
+    # common in older material (2,979 objects in the Stack corpus); its pod template is
+    # at spec.template like a ReplicaSet's. A new kind, so no existing IRI changes.
+    "ReplicationController": "ReplicationController",
 }
-WORKLOAD_KINDS = {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "Job", "CronJob"}
+WORKLOAD_KINDS = {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "Job", "CronJob",
+                  "ReplicationController"}
 
 # (apiGroup, kind) -> KCRO class, consulted BEFORE KIND_CLASS so a third-party kind
 # that shares a name with a native one can never be mistaken for it. In the gitops
@@ -131,7 +136,7 @@ FLUX_SOURCE_CLASSES = ("GitRepository", "OCIRepository", "HelmRepository", "Helm
 # workloads (44 in gitops, 95 in rahman).
 EXPECTED_GROUPS = {
     "Pod": {""}, "Service": {""}, "ConfigMap": {""}, "Secret": {""},
-    "ServiceAccount": {""},
+    "ServiceAccount": {""}, "ReplicationController": {""},
     "Deployment": {"apps", "extensions"}, "StatefulSet": {"apps", "extensions"},
     "DaemonSet": {"apps", "extensions"}, "ReplicaSet": {"apps", "extensions"},
     "Job": {"batch"}, "CronJob": {"batch"},
@@ -459,6 +464,10 @@ class KCROGraph:
             self.aspect(pod, "HostPIDPod", "pod.hostPID=true")
         if podspec.get("hostIPC") is True:
             self.aspect(pod, "HostIPCPod", "pod.hostIPC=true")
+        # 0.5.3: a volume from the node's file system (forbidden by the Pod Security
+        # Standards' baseline profile). One finding per pod, however many such volumes.
+        if any(isinstance(v, dict) and "hostPath" in v for v in (podspec.get("volumes") or [])):
+            self.aspect(pod, "HostPathVolume", "pod.volumes.hostPath=set")
         if "automountServiceAccountToken" not in podspec:
             self.aspect(pod, "AutomountTokenEnabled", "pod.automountServiceAccountToken=missing")
         sa = podspec.get("serviceAccountName") or podspec.get("serviceAccount")

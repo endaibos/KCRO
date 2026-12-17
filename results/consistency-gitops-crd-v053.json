@@ -1,0 +1,23 @@
+{
+  "corpus": "gitops-crd-v053",
+  "abox": "ontology/kcro-abox-gitops-crd-v053.ttl",
+  "verdict": "consistent",
+  "removed_for_reasoning": [
+    "http://purl.org/nemo/gufo#hasBeginPointInXSDDate http://www.w3.org/2000/01/rdf-schema#range http://www.w3.org/2001/XMLSchema#date",
+    "https://w3id.org/kcro http://purl.org/dc/terms/modified 2026-12-17",
+    "http://purl.org/nemo/gufo# http://purl.org/dc/terms/created 2019-11-11",
+    "https://w3id.org/kcro http://purl.org/dc/terms/issued 2026-06-10",
+    "http://purl.org/nemo/gufo#hasEndPointInXSDDate http://www.w3.org/2000/01/rdf-schema#range http://www.w3.org/2001/XMLSchema#date",
+    "http://purl.org/nemo/gufo# http://purl.org/dc/terms/modified 2021-11-01"
+  ],
+  "unsatisfiable_classes": [],
+  "detail": "",
+  "reasoner": "HermiT via owlready2 0.51",
+  "triples_total": 67153,
+  "triples_tbox": 1678,
+  "triples_abox": 65475,
+  "merge_seconds": 1.8,
+  "reasoner_seconds": 44.8,
+  "java_memory_mb": 24000,
+  "timeout_seconds": 1800
+}

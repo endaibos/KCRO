@@ -2,14 +2,14 @@
 """
 make_cq_benchmark.py --- package the 14 competency questions as a text-to-SPARQL test set.
 
-    python src/make_cq_benchmark.py
+    python src/make_cq_benchmark.py [--version v053]
 
 Writes benchmark/kcro-cq-benchmark.json (questions, gold SPARQL, gold answer counts on
-the four 0.5.2 graphs) and benchmark/answers-<corpus>.json (gold answer sets for the
+the four graphs of a release, default 0.5.3) and benchmark/answers-<corpus>.json (gold answer sets for the
 graphs that are in the repository).
 
 Each gold query is a SELECT DISTINCT over the variables that identify one answer. Its
-number of rows must equal the published answer in results/sparql-<corpus>-v052.json,
+number of rows must equal the published answer in results/sparql-<corpus>-<version>.json,
 which src/sparql_cqs.py and src/cq_runner.py agree on. The script stops if it does not,
 so the test set cannot drift from the paper. Graphs that are not present locally
 (KubeObjects and Stack are rebuilt, not stored) keep their published counts.
@@ -32,10 +32,10 @@ PREFIXES = {
 PREFIX_BLOCK = "".join(f"PREFIX {p}: <{u}>\n" for p, u in PREFIXES.items())
 
 GRAPHS = {
-    "kubeobjects": ("ontology/kcro-abox-kubeobjects-v052.ttl", False),
-    "rahman": ("ontology/kcro-abox-rahman-v052.ttl", True),
-    "gitops": ("ontology/kcro-abox-gitops-v052.ttl", True),
-    "stack": ("ontology/kcro-abox-stack-v052.nt", False),
+    "kubeobjects": ("ontology/kcro-abox-kubeobjects-{v}.ttl", False),
+    "rahman": ("ontology/kcro-abox-rahman-{v}.ttl", True),
+    "gitops": ("ontology/kcro-abox-gitops-{v}.ttl", True),
+    "stack": ("ontology/kcro-abox-stack-{v}.nt", False),
 }
 
 EXPOSED = "VALUES ?exposure { kcro:NodePortExposure kcro:LoadBalancerExposure }"
@@ -88,17 +88,22 @@ QUESTIONS = {
 }
 
 
-def published(corpus):
-    d = json.load(open(ROOT / f"results/sparql-{corpus}-v052.json"))
+def published(corpus, v):
+    d = json.load(open(ROOT / f"results/sparql-{corpus}-{v}.json"))
     return d["triples"], {k: v["count"] for k, v in d["answers"].items()}
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--version", default="v053")
+    v = ap.parse_args().version
+    release = f"{v[1]}.{v[2]}.{v[3]}"          # "v053" -> "0.5.3"
     OUT.mkdir(exist_ok=True)
     gold = {k: {} for k in QUESTIONS}
     graphs, problems = {}, []
     for corpus, (rel, in_repo) in GRAPHS.items():
-        triples, counts = published(corpus)
+        rel = rel.format(v=v)
+        triples, counts = published(corpus, v)
         graphs[corpus] = {"file": rel, "in_repository": in_repo, "triples": triples}
         path = ROOT / rel
         if not path.exists():
@@ -122,21 +127,21 @@ def main():
         print(f"{corpus}: checked {len(QUESTIONS)} questions")
         if in_repo:
             (OUT / f"answers-{corpus}.json").write_text(json.dumps(
-                {"graph": rel, "release": "0.5.2", "answers": answers}, indent=1) + "\n")
+                {"graph": rel, "release": release, "answers": answers}, indent=1) + "\n")
     if problems:
         sys.exit("gold queries disagree with the published answers:\n  " + "\n  ".join(problems))
 
     bench = {
         "name": "KCRO competency questions: a text-to-SPARQL test set for Kubernetes configuration security",
-        "release": "0.5.2",
-        "ontology": "https://w3id.org/kcro/0.5.2",
+        "release": release,
+        "ontology": "https://w3id.org/kcro/" + release,
         "licence": "CC BY 4.0",
         "prefixes": PREFIXES,
         "reasoning": "none; every query uses asserted rdf:type triples, which the mapper writes for the most specific class",
         "scoring": ("Run the predicted query on a graph and compare its rows with the gold rows as a set "
                     "(answer-set match), or compare the row count with the gold count. Gold rows are in "
                     "answers-<corpus>.json for the graphs stored in the repository; the other two graphs "
-                    "are rebuilt with src/rebuild_v052.sh and have gold counts only."),
+                    "are rebuilt with src/rebuild_<version>.sh and have gold counts only."),
         "graphs": graphs,
         "questions": [
             {"id": k, "question": q, "answer_unit": unit, "level": level,

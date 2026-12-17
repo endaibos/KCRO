@@ -1,6 +1,6 @@
 {
- "graph": "ontology/kcro-abox-gitops-v052.ttl",
- "release": "0.5.2",
+ "graph": "ontology/kcro-abox-gitops-v053.ttl",
+ "release": "0.5.3",
  "answers": {
   "CQ1": {
    "columns": [

@@ -35,6 +35,7 @@ import yaml
 # DNS-style group is a different (third-party) resource and is not counted.
 NATIVE = {
     "Pod": {""}, "Service": {""}, "ConfigMap": {""}, "Secret": {""}, "ServiceAccount": {""},
+    "ReplicationController": {""},
     "Deployment": {"apps", "extensions"}, "StatefulSet": {"apps", "extensions"},
     "DaemonSet": {"apps", "extensions"}, "ReplicaSet": {"apps", "extensions"},
     "Job": {"batch"}, "CronJob": {"batch"},
@@ -44,7 +45,8 @@ NATIVE = {
     "RoleBinding": {"rbac.authorization.k8s.io"},
     "ClusterRoleBinding": {"rbac.authorization.k8s.io"},
 }
-WORKLOADS = {"Pod", "Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "Job", "CronJob"}
+WORKLOADS = {"Pod", "Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "Job", "CronJob",
+             "ReplicationController"}
 
 
 def group_of(doc):

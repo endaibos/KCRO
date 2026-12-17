@@ -391,6 +391,23 @@ answers are unchanged; graph sizes, consistency and timings are in
 plain join took 117 ms on Stack. The judged relator samples were not redrawn;
 `src/check_precision_v052.py` finds all 91 in the 0.5.2 graphs.
 
+## 7d. Release 0.5.3: independent checks, ReplicationController and hostPath (2026-12-17)
+
+Two experiments test KCRO against evidence it did not produce (`experiments/`, ADR-31). On the
+128 Bad Pods manifests, labelled by their authors, release 0.5.2 matched every label except two
+gaps: hostPath volumes (no rule) and ReplicationControllers (kind not modelled); its two extra
+findings came from a mislabelled file. On Online Boutique in a kind cluster, the 12
+`ServiceRouting` links derived from the deployed manifest equal the 12 pairs in the
+EndpointSlices; mapping the whole repository adds 2.
+
+0.5.3 adds `kcro:ReplicationController` (workload kind, core group, pod template at
+`spec.template`) and `kcro:HostPathVolume` (one finding per pod with at least one hostPath
+volume; source: Pod Security Standards, baseline profile), and corrects the definitions of
+`ServiceRouting` (declared routing derived from manifests) and `kcro:namespace` (cluster-scoped
+kinds also receive 'default'). 90 classes. Every graph and result was rebuilt with the parallel
+`src/rebuild_v053.sh`; changes are listed in `results/portability-table-v053.md`. GitOps is
+unchanged apart from 22 hostPath findings; the Stack gains 2,979 workloads (coverage 88.1%).
+
 ## 7b. Known gaps
 
 - **Released as 0.5.0 on 2026-12-08** (tag `v0.5.0`), as 0.5.1 on 2026-12-14 (metadata only) and as 0.5.2 on 2026-12-15 (revised modelling, section 7c). Since 2026-12-09 the w3id redirects with

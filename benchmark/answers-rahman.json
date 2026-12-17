@@ -1,6 +1,6 @@
 {
- "graph": "ontology/kcro-abox-rahman-v052.ttl",
- "release": "0.5.2",
+ "graph": "ontology/kcro-abox-rahman-v053.ttl",
+ "release": "0.5.3",
  "answers": {
   "CQ1": {
    "columns": [
@@ -53,6 +53,7 @@
     "https://w3id.org/kcro/data#Container-0f42d347aebb",
     "https://w3id.org/kcro/data#Container-0fe216ec49df",
     "https://w3id.org/kcro/data#Container-100863a3748d",
+    "https://w3id.org/kcro/data#Container-10f025a20617",
     "https://w3id.org/kcro/data#Container-1185f5de187e",
     "https://w3id.org/kcro/data#Container-122335b5c794",
     "https://w3id.org/kcro/data#Container-13fb2b16e699",
@@ -198,6 +199,7 @@
     "https://w3id.org/kcro/data#Container-6dac573316df",
     "https://w3id.org/kcro/data#Container-6e1cbed1101a",
     "https://w3id.org/kcro/data#Container-6eb8819dc199",
+    "https://w3id.org/kcro/data#Container-6f2b66c56bab",
     "https://w3id.org/kcro/data#Container-6f9802020ed8",
     "https://w3id.org/kcro/data#Container-6ffde2060225",
     "https://w3id.org/kcro/data#Container-705daab9a592",
@@ -330,6 +332,7 @@
     "https://w3id.org/kcro/data#Container-c9a5a8fab637",
     "https://w3id.org/kcro/data#Container-ca7b3d1b08a3",
     "https://w3id.org/kcro/data#Container-cac7c653517d",
+    "https://w3id.org/kcro/data#Container-cb745d036a5a",
     "https://w3id.org/kcro/data#Container-cbb810657e6d",
     "https://w3id.org/kcro/data#Container-ccd2bde880a3",
     "https://w3id.org/kcro/data#Container-ccd74fdf001b",
@@ -420,6 +423,7 @@
     "https://w3id.org/kcro/data#Pod-019a3d4f3c90",
     "https://w3id.org/kcro/data#Pod-01c072c817f2",
     "https://w3id.org/kcro/data#Pod-023428135c9d",
+    "https://w3id.org/kcro/data#Pod-025d9e651b1b",
     "https://w3id.org/kcro/data#Pod-0287812937ec",
     "https://w3id.org/kcro/data#Pod-0389eae79dba",
     "https://w3id.org/kcro/data#Pod-03aaa5cb1600",
@@ -480,6 +484,7 @@
     "https://w3id.org/kcro/data#Pod-332cf97a8bdd",
     "https://w3id.org/kcro/data#Pod-3382b6fd0973",
     "https://w3id.org/kcro/data#Pod-3390ecd37891",
+    "https://w3id.org/kcro/data#Pod-3456cd1e734d",
     "https://w3id.org/kcro/data#Pod-35d3b117b520",
     "https://w3id.org/kcro/data#Pod-36018b072483",
     "https://w3id.org/kcro/data#Pod-36e08d9c7ae8",
@@ -539,6 +544,7 @@
     "https://w3id.org/kcro/data#Pod-5a68d66102e5",
     "https://w3id.org/kcro/data#Pod-5b362df74210",
     "https://w3id.org/kcro/data#Pod-5cfc71f5a532",
+    "https://w3id.org/kcro/data#Pod-5d30c8eb3f83",
     "https://w3id.org/kcro/data#Pod-5db472f7fb99",
     "https://w3id.org/kcro/data#Pod-5dc54ee18551",
     "https://w3id.org/kcro/data#Pod-5e883eb7be5b",
@@ -996,6 +1002,14 @@
      "https://w3id.org/kcro/data#Container-447adeb4bf11"
     ],
     [
+     "https://w3id.org/kcro/data#ImageTagLatest-c088aee28d0d",
+     "https://w3id.org/kcro/data#Container-6f2b66c56bab"
+    ],
+    [
+     "https://w3id.org/kcro/data#ImageTagLatest-c2526cbb2f64",
+     "https://w3id.org/kcro/data#Container-cb745d036a5a"
+    ],
+    [
      "https://w3id.org/kcro/data#ImageTagLatest-c5f39a4d5852",
      "https://w3id.org/kcro/data#Container-c0ce8c8082a3"
     ],
@@ -1226,6 +1240,10 @@
     [
      "https://w3id.org/kcro/data#ImageTagMissing-31e25badf747",
      "https://w3id.org/kcro/data#Container-e8dd61109a91"
+    ],
+    [
+     "https://w3id.org/kcro/data#ImageTagMissing-33fe66bddbe9",
+     "https://w3id.org/kcro/data#Container-10f025a20617"
     ],
     [
      "https://w3id.org/kcro/data#ImageTagMissing-34d4df9c0302",
@@ -2198,6 +2216,10 @@
     [
      "https://w3id.org/kcro/data#Pod-0e9bcbb49c50",
      "https://w3id.org/kcro/data#Secret-cf690df4fc80"
+    ],
+    [
+     "https://w3id.org/kcro/data#Pod-3456cd1e734d",
+     "https://w3id.org/kcro/data#Secret-512a38e4b10d"
     ],
     [
      "https://w3id.org/kcro/data#Pod-3e622e0f4c86",

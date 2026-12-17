@@ -1,0 +1,95 @@
+{
+  "abox": "ontology/kcro-abox-stack-v053.nt",
+  "store": "Oxigraph (pyoxigraph, in memory)",
+  "triples": 4960517,
+  "load_seconds": 4.3,
+  "runs": 3,
+  "answers": {
+    "CQ1": {
+      "question": "privileged containers",
+      "count": 3962,
+      "median_ms": 1.9,
+      "indexed": 3962
+    },
+    "CQ2": {
+      "question": "containers without resource limits",
+      "count": 89540,
+      "median_ms": 80.2,
+      "indexed": 89540
+    },
+    "CQ3": {
+      "question": "pods on the default ServiceAccount",
+      "count": 78222,
+      "median_ms": 69.3,
+      "indexed": 78222
+    },
+    "CQ4": {
+      "question": "unpinned image tags",
+      "count": 51253,
+      "median_ms": 10.4,
+      "indexed": 51253
+    },
+    "CQ5": {
+      "question": "wildcard RBAC rules",
+      "count": 9624,
+      "median_ms": 1.5,
+      "indexed": 9624
+    },
+    "CQ6": {
+      "question": "bindings granting cluster-admin to a ServiceAccount",
+      "count": 295,
+      "median_ms": 1.0,
+      "indexed": 295
+    },
+    "CQ7": {
+      "question": "externally exposed Services",
+      "count": 15768,
+      "median_ms": 11.1,
+      "indexed": 15768
+    },
+    "CQ8": {
+      "question": "Ingresses without TLS",
+      "count": 3196,
+      "median_ms": 1.7,
+      "indexed": 3196
+    },
+    "CQ9": {
+      "question": "privileged containers behind an exposed Service",
+      "count": 90,
+      "median_ms": 77.9,
+      "indexed": 90
+    },
+    "CQ10": {
+      "question": "exposed pods that mount a Secret",
+      "count": 86,
+      "median_ms": 75.5,
+      "indexed": 86
+    },
+    "CQ11": {
+      "question": "ServiceAccounts of privileged pods bound to a wildcard role",
+      "count": 10,
+      "median_ms": 23.8,
+      "indexed": 10
+    },
+    "CQ12": {
+      "question": "repositories that host a privileged container",
+      "count": 2548,
+      "median_ms": 4.4,
+      "indexed": 2548
+    },
+    "CQ13": {
+      "question": "custom resources whose CRD is in the same repository",
+      "count": 0,
+      "median_ms": 3.5,
+      "indexed": 0
+    },
+    "CQ14": {
+      "question": "distinct sources that delivery resources pull from",
+      "count": 0,
+      "median_ms": 0.0,
+      "indexed": 0
+    }
+  },
+  "compared": true,
+  "mismatches": []
+}

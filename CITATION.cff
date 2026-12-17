@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use KCRO, please cite it as below, together with the KubeObjects corpus."
 title: "KCRO: Kubernetes Cybersecurity Research Ontology"
 type: dataset
-version: "0.5.2"
-date-released: "2026-12-15"
+version: "0.5.3"
+date-released: "2026-12-17"
 doi: "10.5281/zenodo.25214857"
 identifiers:
   - type: doi
@@ -14,7 +14,7 @@ identifiers:
     description: "Version 0.5.1"
   - type: doi
     value: "10.5281/zenodo.24981012"
-    description: "Version 0.5.0, the version evaluated in the ESWC 2027 submission"
+    description: "Version 0.5.0"
   - type: doi
     value: "10.5281/zenodo.24981011"
     description: "All versions; resolves to the latest"
@@ -40,6 +40,7 @@ abstract: >-
   instance-level provenance, and is validated on three further corpora.
   Version 0.5.1 adds ontology header metadata (creation date, citation, status, source and logo) and corrects the count of reference types in the description; the classes, axioms and graphs are those of 0.5.0.
   Version 0.5.2 revises the modelling after an ontological review: every custom resource instantiates a kind generated for its API group and kind, a CRD defines that kind (higher-order typing) instead of being linked by a relator, the threat-agent role mixin gets the roles that specialise it, references without a target are recorded as unresolved references, and run-as-root findings take container-level settings into account. All graphs and results were rebuilt.
+  Version 0.5.3 adds ReplicationController as a workload kind and a finding for hostPath volumes, after a check against independently labelled manifests found both gaps; corrects the definitions of ServiceRouting (declared, not observed, routing) and kcro:namespace (cluster-scoped kinds); and adds two validation experiments, a competency-question test set and the decision record.
 references:
   - type: conference-paper
     title: "KubeObjects: A Dataset of Real-World Kubernetes Objects"

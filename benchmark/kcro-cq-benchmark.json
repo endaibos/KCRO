@@ -1,7 +1,7 @@
 {
   "name": "KCRO competency questions: a text-to-SPARQL test set for Kubernetes configuration security",
-  "release": "0.5.2",
-  "ontology": "https://w3id.org/kcro/0.5.2",
+  "release": "0.5.3",
+  "ontology": "https://w3id.org/kcro/0.5.3",
   "licence": "CC BY 4.0",
   "prefixes": {
     "kcro": "https://w3id.org/kcro#",
@@ -10,27 +10,27 @@
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
   },
   "reasoning": "none; every query uses asserted rdf:type triples, which the mapper writes for the most specific class",
-  "scoring": "Run the predicted query on a graph and compare its rows with the gold rows as a set (answer-set match), or compare the row count with the gold count. Gold rows are in answers-<corpus>.json for the graphs stored in the repository; the other two graphs are rebuilt with src/rebuild_v052.sh and have gold counts only.",
+  "scoring": "Run the predicted query on a graph and compare its rows with the gold rows as a set (answer-set match), or compare the row count with the gold count. Gold rows are in answers-<corpus>.json for the graphs stored in the repository; the other two graphs are rebuilt with src/rebuild_<version>.sh and have gold counts only.",
   "graphs": {
     "kubeobjects": {
-      "file": "ontology/kcro-abox-kubeobjects-v052.ttl",
+      "file": "ontology/kcro-abox-kubeobjects-v053.ttl",
       "in_repository": false,
-      "triples": 998286
+      "triples": 1000846
     },
     "rahman": {
-      "file": "ontology/kcro-abox-rahman-v052.ttl",
+      "file": "ontology/kcro-abox-rahman-v053.ttl",
       "in_repository": true,
-      "triples": 31004
+      "triples": 31162
     },
     "gitops": {
-      "file": "ontology/kcro-abox-gitops-v052.ttl",
+      "file": "ontology/kcro-abox-gitops-v053.ttl",
       "in_repository": true,
-      "triples": 115611
+      "triples": 115677
     },
     "stack": {
-      "file": "ontology/kcro-abox-stack-v052.nt",
+      "file": "ontology/kcro-abox-stack-v053.nt",
       "in_repository": false,
-      "triples": 4841868
+      "triples": 4960517
     }
   },
   "questions": [
@@ -44,7 +44,7 @@
         "kubeobjects": 296,
         "rahman": 16,
         "gitops": 15,
-        "stack": 3879
+        "stack": 3962
       }
     },
     {
@@ -54,10 +54,10 @@
       "level": "one bearer",
       "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?container WHERE {\n  ?finding a kcro:AbsentResourceLimit ; gufo:inheresIn ?container .\n}",
       "gold_count": {
-        "kubeobjects": 11755,
-        "rahman": 376,
+        "kubeobjects": 11759,
+        "rahman": 379,
         "gitops": 508,
-        "stack": 87260
+        "stack": 89540
       }
     },
     {
@@ -67,10 +67,10 @@
       "level": "one bearer",
       "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?pod WHERE {\n  ?finding a kcro:DefaultServiceAccount ; gufo:inheresIn ?pod .\n}",
       "gold_count": {
-        "kubeobjects": 8130,
-        "rahman": 358,
+        "kubeobjects": 8134,
+        "rahman": 361,
         "gitops": 600,
-        "stack": 75732
+        "stack": 78222
       }
     },
     {
@@ -81,9 +81,9 @@
       "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?finding ?container WHERE {\n  ?finding a ?tag ; gufo:inheresIn ?container .\n  VALUES ?tag { kcro:ImageTagLatest kcro:ImageTagMissing }\n}",
       "gold_count": {
         "kubeobjects": 4054,
-        "rahman": 233,
+        "rahman": 236,
         "gitops": 210,
-        "stack": 50042
+        "stack": 51253
       }
     },
     {
@@ -148,7 +148,7 @@
         "kubeobjects": 6,
         "rahman": 2,
         "gitops": 0,
-        "stack": 83
+        "stack": 90
       }
     },
     {
@@ -158,10 +158,10 @@
       "level": "several references",
       "sparql": "PREFIX kcro: <https://w3id.org/kcro#>\nPREFIX gufo: <http://purl.org/nemo/gufo#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?pod ?secret WHERE {\n  ?mount a kcro:VolumeMount ; gufo:mediates ?pod, ?secret .\n  ?pod a kcro:Pod .\n  ?secret a kcro:Secret .\n  ?routing a kcro:ServiceRouting ; gufo:mediates ?service, ?pod .\n  ?e a ?exposure ; gufo:inheresIn ?service .\n  VALUES ?exposure { kcro:NodePortExposure kcro:LoadBalancerExposure }\n}",
       "gold_count": {
-        "kubeobjects": 78,
-        "rahman": 12,
+        "kubeobjects": 80,
+        "rahman": 13,
         "gitops": 9,
-        "stack": 83
+        "stack": 86
       }
     },
     {
@@ -187,7 +187,7 @@
         "kubeobjects": 179,
         "rahman": 4,
         "gitops": 4,
-        "stack": 2501
+        "stack": 2548
       }
     },
     {

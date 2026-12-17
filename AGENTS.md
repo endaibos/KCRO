@@ -2,7 +2,7 @@
 
 This file gives an assistant (or a person in a hurry) what it needs to write correct
 SPARQL over the KCRO graphs without reading the whole ontology. It describes release
-0.5.2. The full definitions are in [`ontology/kcro.ttl`](ontology/kcro.ttl) and the
+0.5.3. The full definitions are in [`ontology/kcro.ttl`](ontology/kcro.ttl) and the
 [documentation](https://w3id.org/kcro); the reasons behind the design are in
 [`DECISIONS.md`](DECISIONS.md). Every query in this file runs on the graphs in the
 repository.
@@ -15,15 +15,15 @@ running cluster.
 
 | Graph | File | Triples |
 |---|---|---:|
-| Rahman et al. | `ontology/kcro-abox-rahman-v052.ttl` | 31,004 |
-| GitOps repositories | `ontology/kcro-abox-gitops-v052.ttl` | 115,611 |
-| KubeObjects | rebuilt with `src/rebuild_v052.sh` | 998,286 |
-| the-stack-yaml-k8s | rebuilt with `src/rebuild_v052.sh` | 4,841,868 |
+| Rahman et al. | `ontology/kcro-abox-rahman-v053.ttl` | 31,162 |
+| GitOps repositories | `ontology/kcro-abox-gitops-v053.ttl` | 115,677 |
+| KubeObjects | rebuilt with `src/rebuild_v053.sh` | 1,000,846 |
+| the-stack-yaml-k8s | rebuilt with `src/rebuild_v053.sh` | 4,960,517 |
 
 ```python
 from pyoxigraph import Store, RdfFormat
 store = Store()
-store.bulk_load(path="ontology/kcro-abox-gitops-v052.ttl", format=RdfFormat.TURTLE)
+store.bulk_load(path="ontology/kcro-abox-gitops-v053.ttl", format=RdfFormat.TURTLE)
 for row in store.query(query): ...
 ```
 
@@ -55,7 +55,8 @@ Every Kubernetes object is an individual typed with its most specific class.
      kcro:sourcePath "deploy/web.yaml" ; kcro:sourceCommit "d0cf…" .
 ```
 
-Native kinds: `Pod`, `Deployment`, `StatefulSet`, `DaemonSet`, `ReplicaSet`, `Job`,
+Native kinds: `Pod`, `Deployment`, `StatefulSet`, `DaemonSet`, `ReplicaSet`,
+`ReplicationController`, `Job`,
 `CronJob`, `Container`, `ContainerImage`, `Service`, `Ingress`, `NetworkPolicy`,
 `ConfigMap`, `Secret`, `ServiceAccount`, `Role`, `ClusterRole`,
 `CustomResourceDefinition`. Flux and Argo CD kinds: `HelmRelease`, `FluxKustomization`,
@@ -81,7 +82,7 @@ by its class and follow `gufo:inheresIn` to the object.
 | Bearer | Finding classes |
 |---|---|
 | Container | `PrivilegedContainer`, `PrivilegeEscalationAllowed`, `AddedLinuxCapabilities`, `ContainerRunAsRoot`, `AbsentResourceLimit`, `ImageTagLatest`, `ImageTagMissing` |
-| Pod | `HostNetworkPod`, `HostPIDPod`, `HostIPCPod`, `PodRunAsRoot`, `RunAsNonRootDisabled`, `AbsentRunAsNonRoot`, `AutomountTokenEnabled`, `DefaultServiceAccount` |
+| Pod | `HostNetworkPod`, `HostPIDPod`, `HostIPCPod`, `HostPathVolume`, `PodRunAsRoot`, `RunAsNonRootDisabled`, `AbsentRunAsNonRoot`, `AutomountTokenEnabled`, `DefaultServiceAccount` |
 | Role, ClusterRole | `WildcardVerbs`, `WildcardResources`, `WildcardAPIGroups` (one per offending rule) |
 | RoleBinding, ClusterRoleBinding | `ClusterAdminBinding` |
 | Ingress | `AbsentIngressTLS` |

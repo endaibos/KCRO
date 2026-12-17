@@ -1,0 +1,20 @@
+{
+  "abox": "ontology/kcro-abox-rahman-v053.ttl",
+  "triples": 31162,
+  "answers": {
+    "CQ1": 16,
+    "CQ2": 379,
+    "CQ3": 361,
+    "CQ4": 236,
+    "CQ5": 65,
+    "CQ6": 5,
+    "CQ7": 119,
+    "CQ8": 38,
+    "CQ9": 2,
+    "CQ10": 13,
+    "CQ11": 0,
+    "CQ12": 4,
+    "CQ13": 0,
+    "CQ14": 0
+  }
+}

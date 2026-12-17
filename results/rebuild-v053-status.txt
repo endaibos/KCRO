@@ -1,0 +1,35 @@
+13:54:33 start
+13:54:38 build rahman: ok, 5 s
+13:55:12 build gitops-topic: ok, 39 s
+13:55:29 build gitops-crd: ok, 56 s
+13:56:07 build gitops: ok, 94 s
+13:57:58 build kubeobjects: ok, 205 s
+14:05:01 hermit kubeobjects by parts: ok, 628 s
+14:05:16 build stack: ok, 643 s
+14:05:17 hermit tbox: ok, 1 s
+14:05:17 cqs rahman: ok, 1 s
+14:05:19 cqs gitops: ok, 3 s
+14:05:22 report rahman: ok, 6 s
+14:05:36 hermit rahman: ok, 20 s
+14:05:43 cqs kubeobjects: ok, 27 s
+14:05:46 crosscheck rahman: ok, 5 s
+14:05:47 hermit gitops-topic: ok, 31 s
+14:05:50 precision items: ok, 34 s
+14:06:03 hermit gitops-crd: ok, 47 s
+14:06:04 report gitops-topic: ok, 48 s
+14:06:23 report gitops-crd: ok, 67 s
+14:07:02 report gitops: ok, 106 s
+14:07:18 crosscheck gitops: ok, 97 s
+14:07:22 cqs stack: ok, 126 s
+14:07:23 hermit gitops: ok, 127 s
+14:08:47 crosscheck kubeobjects: ok, 186 s
+14:08:48 report kubeobjects: ok, 212 s
+14:16:44 report stack: ok, 688 s
+14:45:15 hermit stack by parts: ok, 3042 s
+14:50:49 hermit kubeobjects one graph: FAILED (1), 2733 s
+14:50:50 sparql rahman: ok, 1 s
+14:50:50 sparql gitops: ok, 0 s
+14:50:51 sparql kubeobjects: ok, 1 s
+14:50:59 sparql stack: ok, 8 s
+14:50:59 all steps done
+15:02:45 clean timings done

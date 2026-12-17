@@ -28,9 +28,10 @@ the corpus into machine-reasonable facts. **This repository is that layer.**
 | 0.4.0 | branch `v0.4.0-provenance` | Experimental. Adds instance-level provenance (source repository, namespace) and the graph explorer. Superseded by 0.5.0, which contains it. |
 | 0.5.0 | tag [`v0.5.0`](https://github.com/endaibos/KCRO/releases/tag/v0.5.0), DOI [10.5281/zenodo.24981012](https://doi.org/10.5281/zenodo.24981012) | Extends the ontology to Kubernetes custom resources (87 classes) and evaluates it on four corpora. |
 | 0.5.1 | tag [`v0.5.1`](https://github.com/endaibos/KCRO/releases/tag/v0.5.1), DOI [10.5281/zenodo.25207397](https://doi.org/10.5281/zenodo.25207397) | 0.5.0 with fuller ontology metadata (creation date, citation, status, source, logo) and a corrected description. Same classes, axioms and graphs. |
-| **0.5.2** | branch `main`, tag [`v0.5.2`](https://github.com/endaibos/KCRO/releases/tag/v0.5.2), DOI [10.5281/zenodo.25214857](https://doi.org/10.5281/zenodo.25214857) | Revised modelling after an ontological review (below). All graphs and results rebuilt. The current release. |
+| 0.5.2 | tag [`v0.5.2`](https://github.com/endaibos/KCRO/releases/tag/v0.5.2), DOI [10.5281/zenodo.25214857](https://doi.org/10.5281/zenodo.25214857) | Revised modelling after an ontological review. All graphs and results rebuilt. |
+| **0.5.3** | branch `main`, tag [`v0.5.3`](https://github.com/endaibos/KCRO/releases/tag/v0.5.3) | Adds ReplicationController and a hostPath finding after an independent check (below); two definitions corrected; validation experiments, test set and decision record. All graphs and results rebuilt. The current release. |
 
-- Persistent ontology IRI: <https://w3id.org/kcro>. With content negotiation it returns the [documentation](https://endaibos.github.io/KCRO/) to a browser and Turtle, RDF/XML, JSON-LD or N-Triples to a client; `https://w3id.org/kcro/0.5.0`, `/0.5.1` and `/0.5.2` return those releases.
+- Persistent ontology IRI: <https://w3id.org/kcro>. With content negotiation it returns the [documentation](https://endaibos.github.io/KCRO/) to a browser and Turtle, RDF/XML, JSON-LD or N-Triples to a client; `https://w3id.org/kcro/0.5.0`, `/0.5.1`, `/0.5.2` and `/0.5.3` return those releases.
 - Code and artefacts: <https://github.com/endaibos/KCRO>
 - Built on KubeObjects: <https://github.com/TheGrella/KubeObjects>
 - Licence: CC BY 4.0 for the ontology and graphs, MIT for the code; see [`LICENSE.md`](LICENSE.md)
@@ -50,6 +51,18 @@ the corpus into machine-reasonable facts. **This repository is that layer.**
 
 The 72 classes of 0.3.0 and the IRIs of their individuals are unchanged. The 0.3.0
 graph `ontology/kcro-abox.ttl` is kept as released.
+
+### What 0.5.3 changes
+
+- `ReplicationController`, the core-group predecessor of ReplicaSet, is a workload kind (2,979 objects in the Stack corpus).
+- `HostPathVolume`: a pod that mounts a volume from the node's file system (forbidden by the Pod Security Standards' baseline profile).
+  791 findings on KubeObjects, 7,926 on the Stack.
+- Both were added after a check against independently labelled manifests (Bad Pods) found the gaps; with them, KCRO reports all 192
+  documented settings of Bad Pods and no other. A second experiment compares `ServiceRouting` with the EndpointSlices of a
+  running cluster. See [`experiments/`](experiments/).
+- The definitions of `ServiceRouting` (declared routing, derived from manifests) and `kcro:namespace` (cluster-scoped kinds) are corrected.
+- 90 classes. GitOps results are unchanged; the other corpora change slightly, the Stack most
+  ([`results/portability-table-v053.md`](results/portability-table-v053.md)).
 
 ### What 0.5.2 changes
 
@@ -74,17 +87,18 @@ relators and competency-question answers are unchanged; see
 
 ### Results on four corpora
 
-| Corpus | Objects | Coverage, 0.3.0 | Coverage, 0.5.x | Original relators resolved | Graph, 0.5.2 (triples) |
+| Corpus | Objects | Coverage, 0.3.0 | Coverage, 0.5.3 | Original relators resolved | Graph, 0.5.3 (triples) |
 |---|---:|---:|---:|---:|---:|
-| KubeObjects | 75,340 | 80.7% | 94.7% | 99.1% | 998,286 |
-| Rahman et al. | 2,697 | 69.1% | 84.8% | 98.7% | 31,004 |
-| the-stack-yaml-k8s | 276,520 | 84.1% | 87.0% | 97.0% | 4,841,868 |
-| GitOps repositories | 16,284 | 38.3% | 83.0% | 96.5% | 115,611 |
+| KubeObjects | 75,340 | 80.7% | 94.7% | 99.1% | 1,000,846 |
+| Rahman et al. | 2,697 | 69.1% | 84.9% | 98.7% | 31,162 |
+| the-stack-yaml-k8s | 276,520 | 84.1% | 88.1% | 97.1% | 4,960,517 |
+| GitOps repositories | 16,284 | 38.3% | 83.0% | 96.5% | 115,677 |
 
 Coverage is the share of objects that KCRO assigns a class. The full figures, with
 the gain of each step, the new relators and the consistency checks, are in
 [`results/portability-table-v050.md`](results/portability-table-v050.md), and what 0.5.2 changed in
-[`results/portability-table-v052.md`](results/portability-table-v052.md). How each
+[`results/portability-table-v052.md`](results/portability-table-v052.md) and 0.5.3 in
+[`results/portability-table-v053.md`](results/portability-table-v053.md). How each
 corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 
 ---
@@ -95,7 +109,7 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 |---|---|
 | [`ontology/kcro.ttl`](ontology/kcro.ttl) | The ontology (OWL 2 DL, 88 classes plus 2 deprecated, grounded in [gUFO](http://purl.org/nemo/gufo)). |
 | [`ontology/kcro-abox.ttl`](ontology/kcro-abox.ttl) | The released 0.3.0 knowledge graph (537,947 triples). |
-| `ontology/kcro-abox-*-v052.ttl` | The 0.5.2 graphs of the Rahman and GitOps corpora (the 0.5.0 graphs, `*-v050.ttl`, are kept). The KubeObjects and Stack graphs are too large for the repository and are rebuilt (see below). |
+| `ontology/kcro-abox-*-v053.ttl` | The 0.5.3 graphs of the Rahman and GitOps corpora (the 0.5.2 and 0.5.0 graphs, `*-v052.ttl` and `*-v050.ttl`, are kept). The KubeObjects and Stack graphs are too large for the repository and are rebuilt (see below). |
 | [`src/`](src/) | The mapper and the evaluation scripts (table below). |
 | [`results/`](results/) | Outputs of the evaluation. Start with [`results/README.md`](results/README.md). |
 | [`data/k8s_dataset/`](data/k8s_dataset/) | The KubeObjects corpus (Arrow, stored with Git LFS). |
@@ -120,12 +134,13 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 | [`make_cq_benchmark.py`](src/make_cq_benchmark.py) | Builds `benchmark/` and checks every gold query against the published answers. |
 | [`crosscheck_cqs.py`](src/crosscheck_cqs.py) | Recomputes CQ1 to CQ8 from the raw manifests, without the ontology. |
 | [`reference_resolution.py`](src/reference_resolution.py) | Share of original references that find a target, counted per reference rather than per relator. |
-| [`sample_relators.py`](src/sample_relators.py), [`check_precision_v052.py`](src/check_precision_v052.py) | Random relator samples for judging by hand (run once), and the check that every judged link is in the 0.5.2 graphs. |
+| [`sample_relators.py`](src/sample_relators.py), [`check_precision_v053.py`](src/check_precision_v053.py) | Random relator samples for judging by hand (run once), and the check that every judged link is in the 0.5.2 graphs. |
 | [`consistency_check.py`](src/consistency_check.py), [`consistency_by_parts.py`](src/consistency_by_parts.py) | HermiT consistency of the ontology with one graph, or with a large graph split by repository. |
 | [`survey.py`](src/survey.py), [`srq3.py`](src/srq3.py), [`verify_counts.py`](src/verify_counts.py) | The 0.3.0 analysis: security-field survey, full report, and a check that the released graph still has its published counts. |
 | [`kcro_server.py`](src/kcro_server.py), [`compute_layout.py`](src/compute_layout.py) | Local SPARQL server and layout for the graph explorer. |
 | [`make_docs.py`](src/make_docs.py) | Builds the HTML documentation and serialisations in `docs/` with WIDOCO. |
-| [`rebuild_v052.sh`](src/rebuild_v052.sh), [`rebuild_v050.sh`](src/rebuild_v050.sh) | Rebuild every graph and result file of a release. |
+| [`rebuild_v053.sh`](src/rebuild_v053.sh), [`rebuild_v052.sh`](src/rebuild_v052.sh), [`rebuild_v050.sh`](src/rebuild_v050.sh) | Rebuild every graph and result file of a release (0.5.3 runs independent steps in parallel, about an hour on 16 cores). |
+| [`experiments/`](experiments/) | Two validation experiments: KCRO against independently labelled manifests, and declared routing against a running cluster. |
 
 ---
 
@@ -138,22 +153,22 @@ Always pass `--out` to the mapper. Without it the mapper writes to
 `ontology/kcro-abox.ttl` and replaces the released 0.3.0 graph.
 
 ```bash
-# 1. Build the 0.5.2 graph of KubeObjects
+# 1. Build the 0.5.3 graph of KubeObjects
 python src/instantiate_kcro.py --arrow data/k8s_dataset \
-    --out ontology/kcro-abox-kubeobjects-v052.ttl --verify
+    --out ontology/kcro-abox-kubeobjects-v053.ttl --verify
 
 # 2. Coverage and relator resolution
 python src/portability_report.py --corpus kubeobjects --arrow data/k8s_dataset \
-    --abox ontology/kcro-abox-kubeobjects-v052.ttl \
-    --out results/portability-kubeobjects-v052.json
+    --abox ontology/kcro-abox-kubeobjects-v053.ttl \
+    --out results/portability-kubeobjects-v053.json
 
 # 3. The 14 competency questions
-python src/cq_runner.py --cqs --abox ontology/kcro-abox-kubeobjects-v052.ttl \
-    --out results/cqs-kubeobjects-v052.json
+python src/cq_runner.py --cqs --abox ontology/kcro-abox-kubeobjects-v053.ttl \
+    --out results/cqs-kubeobjects-v053.json
 
 # 4. Consistency (HermiT): a graph that ships with the repository, then KubeObjects by parts
-python src/consistency_check.py --abox ontology/kcro-abox-rahman-v052.ttl --corpus rahman-v052
-python src/consistency_by_parts.py --arrow data/k8s_dataset --corpus kubeobjects-v052
+python src/consistency_check.py --abox ontology/kcro-abox-rahman-v053.ttl --corpus rahman-v053
+python src/consistency_by_parts.py --arrow data/k8s_dataset --corpus kubeobjects-v053
 
 # 5. Check that the released 0.3.0 graph is unchanged (reads only)
 python src/verify_counts.py
@@ -173,7 +188,7 @@ the same graph.
 To browse a graph locally:
 
 ```bash
-KCRO_ABOX=ontology/kcro-abox-gitops-v052.ttl python src/kcro_server.py   # http://localhost:8000
+KCRO_ABOX=ontology/kcro-abox-gitops-v053.ttl python src/kcro_server.py   # http://localhost:8000
 ```
 
 ---

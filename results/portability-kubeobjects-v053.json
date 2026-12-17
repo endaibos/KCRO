@@ -1,0 +1,265 @@
+{
+  "corpus": "kubeobjects",
+  "source": "data/k8s_dataset",
+  "abox": "ontology/kcro-abox-kubeobjects-v053.ttl",
+  "rows": 75390,
+  "documents": 75390,
+  "parse_failures": 0,
+  "no_kind": 50,
+  "objects": 75340,
+  "in_scope": 71330,
+  "in_scope_without_name": 22,
+  "unnamed_legacy_kinds": 20,
+  "unnamed_new_classes": 2,
+  "distinct_kinds": 541,
+  "unmapped_kinds_n": 41,
+  "unmapped_objects": 4010,
+  "unmapped_kinds": [
+    [
+      "PersistentVolumeClaim",
+      1031
+    ],
+    [
+      "policy/PodDisruptionBudget",
+      756
+    ],
+    [
+      "admissionregistration.k8s.io/ValidatingWebhookConfiguration",
+      375
+    ],
+    [
+      "Namespace",
+      300
+    ],
+    [
+      "autoscaling/HorizontalPodAutoscaler",
+      291
+    ],
+    [
+      "admissionregistration.k8s.io/MutatingWebhookConfiguration",
+      283
+    ],
+    [
+      "policy/PodSecurityPolicy",
+      232
+    ],
+    [
+      "PersistentVolume",
+      172
+    ],
+    [
+      "storage.k8s.io/StorageClass",
+      131
+    ],
+    [
+      "kustomize.config.k8s.io/Kustomization",
+      69
+    ],
+    [
+      "networking.k8s.io/IngressClass",
+      65
+    ],
+    [
+      "apiregistration.k8s.io/APIService",
+      64
+    ],
+    [
+      "scheduling.k8s.io/PriorityClass",
+      52
+    ],
+    [
+      "storage.k8s.io/CSIDriver",
+      41
+    ],
+    [
+      "List",
+      34
+    ],
+    [
+      "ResourceQuota",
+      17
+    ],
+    [
+      "admissionregistration.k8s.io/ValidatingAdmissionPolicy",
+      14
+    ],
+    [
+      "admissionregistration.k8s.io/ValidatingAdmissionPolicyBinding",
+      14
+    ],
+    [
+      "Endpoints",
+      11
+    ],
+    [
+      "skaffold/Config",
+      10
+    ]
+  ],
+  "in_scope_by_class": {
+    "ArgoApplication": 139,
+    "ArgoApplicationSet": 7,
+    "ClusterRole": 4080,
+    "ClusterRoleBinding": 3640,
+    "ConfigMap": 9629,
+    "CronJob": 230,
+    "CustomResourceDefinition": 1244,
+    "DaemonSet": 649,
+    "Deployment": 9906,
+    "FluxKustomization": 4,
+    "GeneratedKind": 9102,
+    "GitRepository": 30,
+    "HelmRelease": 46,
+    "HelmRepository": 11,
+    "Ingress": 954,
+    "Job": 1185,
+    "NetworkPolicy": 735,
+    "OCIRepository": 2,
+    "Pod": 1152,
+    "ReplicaSet": 4,
+    "ReplicationController": 5,
+    "Role": 1957,
+    "RoleBinding": 2070,
+    "Secret": 3314,
+    "Service": 13202,
+    "ServiceAccount": 6123,
+    "StatefulSet": 1910
+  },
+  "custom_resources": 9341,
+  "crd_in_same_repo": 132,
+  "crd_in_corpus": 6768,
+  "crd_in_same_repo_rate": 0.0141,
+  "crd_in_corpus_rate": 0.7245,
+  "source_refs_found": 50,
+  "source_refs_resolved": 47,
+  "source_refs_resolved_rate": 0.94,
+  "coverage_pct": 94.68,
+  "generated_kinds": 564,
+  "generated_kind_instances": 9100,
+  "unresolved_references": 2093,
+  "triples": 1000846,
+  "class_census": {
+    "AbsentIngressTLS": 607,
+    "AbsentResourceLimit": 11759,
+    "AbsentRunAsNonRoot": 11001,
+    "AddedLinuxCapabilities": 359,
+    "ArgoApplication": 139,
+    "ArgoApplicationSet": 7,
+    "AutomountTokenEnabled": 13373,
+    "ClusterAdminBinding": 101,
+    "ClusterIPExposure": 11989,
+    "ClusterRole": 4080,
+    "ClusterRoleBinding": 3640,
+    "ConfigMap": 9629,
+    "Container": 16415,
+    "ContainerImage": 8127,
+    "ContainerRunAsRoot": 102,
+    "CronJob": 230,
+    "CustomResourceDefinition": 1244,
+    "DaemonSet": 649,
+    "DefaultServiceAccount": 8134,
+    "Deployment": 9906,
+    "EnvReference": 1478,
+    "ExternalNameExposure": 21,
+    "FluxKustomization": 4,
+    "GitRepository": 30,
+    "HelmRelease": 46,
+    "HelmRepository": 11,
+    "HostIPCPod": 8,
+    "HostNetworkPod": 503,
+    "HostPIDPod": 260,
+    "HostPathVolume": 791,
+    "IdentityAssignment": 6727,
+    "ImageReference": 16336,
+    "ImageTagLatest": 1571,
+    "ImageTagMissing": 2483,
+    "Ingress": 954,
+    "IngressBackend": 1011,
+    "Job": 1185,
+    "LoadBalancerExposure": 599,
+    "NetworkPolicy": 735,
+    "NetworkPolicyScope": 701,
+    "NodePortExposure": 590,
+    "OCIRepository": 2,
+    "Pod": 15041,
+    "PodRunAsRoot": 230,
+    "PrivilegeEscalationAllowed": 98,
+    "PrivilegedContainer": 296,
+    "ReplicaSet": 4,
+    "ReplicationController": 5,
+    "Repository": 3533,
+    "Role": 1957,
+    "RoleBinding": 2070,
+    "RunAsNonRootDisabled": 69,
+    "Secret": 3314,
+    "Service": 13202,
+    "ServiceAccount": 6123,
+    "ServiceRouting": 13360,
+    "SourceReference": 47,
+    "StatefulSet": 1910,
+    "VolumeMount": 6942,
+    "WildcardAPIGroups": 287,
+    "WildcardResources": 566,
+    "WildcardVerbs": 1682,
+    "WorkloadManagement": 13889
+  },
+  "empty_classes": [
+    "CompromisedContainer",
+    "CustomResource",
+    "DataResource",
+    "ExtensionResource",
+    "ExternalAttacker",
+    "HelmChart",
+    "IdentityResource",
+    "ImageTagPolicy",
+    "InformationObject",
+    "KubernetesObject",
+    "KubernetesRelation",
+    "LossEvent",
+    "NetworkResource",
+    "PermissionResource",
+    "Person",
+    "Risk",
+    "SchemaConformance",
+    "SecurityDisposition",
+    "SecurityQuality",
+    "ServiceExposureLevel",
+    "ThreatAgent",
+    "ThreatCapability",
+    "ThreatEvent",
+    "ThreatIntelDescriptor",
+    "UnmodelledCustomResource",
+    "Vulnerability",
+    "VulnerabilityByCommission",
+    "VulnerabilityByOmission",
+    "WorkloadResource"
+  ],
+  "open_category": 0,
+  "open_category_classes": {
+    "KubernetesObject": 0,
+    "CustomResource": 0
+  },
+  "relators_total": 66154,
+  "relators_under_mediated": 620,
+  "resolution_rate": 0.9906,
+  "relators_by_class": {
+    "ClusterRoleBinding": 3640,
+    "EnvReference": 1478,
+    "IdentityAssignment": 6727,
+    "ImageReference": 16336,
+    "IngressBackend": 1011,
+    "NetworkPolicyScope": 701,
+    "RoleBinding": 2070,
+    "ServiceRouting": 13360,
+    "SourceReference": 47,
+    "VolumeMount": 6942,
+    "WorkloadManagement": 13889
+  },
+  "new_relators": {
+    "SourceReference": 47
+  },
+  "under_mediated_by_class": {
+    "ClusterRoleBinding": 368,
+    "RoleBinding": 252
+  }
+}

@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/kcro#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/kcro#","name":"KCRO: Kubernetes Cybersecurity Research Ontology", "headline":"KCRO is an OWL 2 DL ontology of Kubernetes configuration security, grounded in the gUFO foundational ontology. It types Kubernetes resources, models security findings as aspects that inhere in their bearer (so that a missing field is a fact in the graph), and models resolved references between resources as relators. A deterministic pipeline maps manifests into knowledge graphs; see the repository.", "datePublished":"2026-06-10", "dateModified":"2026-12-15", "version":"0.5.2", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Andrei Cristian Dorneanu","url":"https://orcid.org/0009-0000-0969-772X"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/kcro#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/kcro#","name":"KCRO: Kubernetes Cybersecurity Research Ontology", "headline":"KCRO is an OWL 2 DL ontology of Kubernetes configuration security, grounded in the gUFO foundational ontology. It types Kubernetes resources, models security findings as aspects that inhere in their bearer (so that a missing field is a fact in the graph), and models resolved references between resources as relators. A deterministic pipeline maps manifests into knowledge graphs; see the repository.", "datePublished":"2026-06-10", "dateModified":"2026-12-17", "version":"0.5.3", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Andrei Cristian Dorneanu","url":"https://orcid.org/0009-0000-0969-772X"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
@@ -76,19 +76,19 @@ $(function(){
 <div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
 <h1>KCRO: Kubernetes Cybersecurity Research Ontology</h1>
 <img src="https://endaibos.github.io/KCRO/kcro-logo.svg" width="50/">
-<h2>Release: 2026-12-15</h2>
+<h2>Release: 2026-12-17</h2>
 
 
 <dl>
-<dt>Modified on: 2026-12-15</dt>
+<dt>Modified on: 2026-12-17</dt>
 <dt>This version:</dt>
-<dd><a href="https://w3id.org/kcro/0.5.2">https://w3id.org/kcro/0.5.2</a></dd>
+<dd><a href="https://w3id.org/kcro/0.5.3">https://w3id.org/kcro/0.5.3</a></dd>
 <dt>Latest version:</dt>
 <dd><a href="https://w3id.org/kcro">https://w3id.org/kcro</a></dd>
 <dt>Previous version:</dt>
-<dd><a href="https://w3id.org/kcro/0.5.1">https://w3id.org/kcro/0.5.1</a></dd>
+<dd><a href="https://w3id.org/kcro/0.5.2">https://w3id.org/kcro/0.5.2</a></dd>
 <dt>Revision:</dt>
-<dd>0.5.2</dd>
+<dd>0.5.3</dd>
 <dt>Issued on:</dt>
 <dd>2026-06-10</dd>
 <dt>Authors:</dt>
@@ -236,6 +236,9 @@ This ontology has the following classes and properties.</span>
       <a href="#HostNetworkPod" title="https://w3id.org/kcro#HostNetworkPod">Host Network Pod</a>
    </li>
    <li>
+      <a href="#HostPathVolume" title="https://w3id.org/kcro#HostPathVolume">Host Path Volume</a>
+   </li>
+   <li>
       <a href="#HostPIDPod" title="https://w3id.org/kcro#HostPIDPod">Host PID Pod</a>
    </li>
    <li>
@@ -316,6 +319,9 @@ This ontology has the following classes and properties.</span>
    </li>
    <li>
       <a href="#ReplicaSet" title="https://w3id.org/kcro#ReplicaSet">ReplicaSet</a>
+   </li>
+   <li>
+      <a href="#ReplicationController" title="https://w3id.org/kcro#ReplicationController">ReplicationController</a>
    </li>
    <li>
       <a href="#Repository" title="https://w3id.org/kcro#Repository">Repository</a>
@@ -617,6 +623,7 @@ This section provides details for each class and property defined by KCRO: Kuber
   <li><a href="#HelmRepository" title="https://w3id.org/kcro#HelmRepository">HelmRepository</a></li>
   <li><a href="#HostIPCPod" title="https://w3id.org/kcro#HostIPCPod">Host IPC Pod</a></li>
   <li><a href="#HostNetworkPod" title="https://w3id.org/kcro#HostNetworkPod">Host Network Pod</a></li>
+  <li><a href="#HostPathVolume" title="https://w3id.org/kcro#HostPathVolume">Host Path Volume</a></li>
   <li><a href="#HostPIDPod" title="https://w3id.org/kcro#HostPIDPod">Host PID Pod</a></li>
   <li><a href="#IdentityAssignment" title="https://w3id.org/kcro#IdentityAssignment">Identity Assignment</a></li>
   <li><a href="#IdentityResource" title="https://w3id.org/kcro#IdentityResource">Identity Resource</a></li>
@@ -644,6 +651,7 @@ This section provides details for each class and property defined by KCRO: Kuber
   <li><a href="#PrivilegeEscalationAllowed" title="https://w3id.org/kcro#PrivilegeEscalationAllowed">Privilege Escalation Allowed</a></li>
   <li><a href="#PrivilegedContainer" title="https://w3id.org/kcro#PrivilegedContainer">Privileged Container</a></li>
   <li><a href="#ReplicaSet" title="https://w3id.org/kcro#ReplicaSet">ReplicaSet</a></li>
+  <li><a href="#ReplicationController" title="https://w3id.org/kcro#ReplicationController">ReplicationController</a></li>
   <li><a href="#Repository" title="https://w3id.org/kcro#Repository">Repository</a></li>
   <li><a href="#Risk" title="https://w3id.org/kcro#Risk">Risk</a></li>
   <li><a href="#Role" title="https://w3id.org/kcro#Role">Role</a></li>
@@ -1237,6 +1245,25 @@ This section provides details for each class and property defined by KCRO: Kuber
    </dd>
   </dl>
  </div>
+ <div class="entity" id="HostPathVolume">
+  <h3>Host Path Volume<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#HostPathVolume</p>
+  <div class="comment">
+   <span class="markdown">A pod that mounts a file or directory of the node's file system as a volume (spec.volumes[].hostPath), giving its containers access to the host outside the container. One finding per pod, however many such volumes it declares. gUFO meta-type: Kind.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>Source</dt>
+   <dd>
+    <a href="https://w3id.org/kcro#PodSecurityStandards">https://w3id.org/kcro#PodSecurityStandards</a>
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#VulnerabilityByCommission" title="https://w3id.org/kcro#VulnerabilityByCommission">Vulnerability by Commission</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="HostPIDPod">
   <h3>Host PID Pod<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/kcro#HostPIDPod</p>
@@ -1699,6 +1726,19 @@ This section provides details for each class and property defined by KCRO: Kuber
    </dd>
   </dl>
  </div>
+ <div class="entity" id="ReplicationController">
+  <h3>ReplicationController<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/kcro#ReplicationController</p>
+  <div class="comment">
+   <span class="markdown">A workload kind of the core API group that keeps a set number of replica pods; the predecessor of ReplicaSet, still accepted by the API and common in older material. Its pod template is at spec.template. Modelled as a workload-management resource kind since release 0.5.3. gUFO meta-type: Kind.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#WorkloadResource" title="https://w3id.org/kcro#WorkloadResource">Workload Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="Repository">
   <h3>Repository<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/kcro#Repository</p>
@@ -1894,7 +1934,7 @@ This section provides details for each class and property defined by KCRO: Kuber
   <h3>Service Routing<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/kcro#ServiceRouting</p>
   <div class="comment">
-   <span class="markdown">A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod. The relationship is the Service's endpoint membership: the endpoints controller lists each selected pod in the Service's EndpointSlices, an entry with its own properties (readiness, ports) that exists while both the Service and the pod do. Matching labels is the condition under which it is created, not the relationship itself, so it is reified as a relator and not as a comparative relation. gUFO meta-type: Kind.</span>
+   <span class="markdown">A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod. In a running cluster the relationship is the Service's endpoint membership: the endpoints controller lists each selected pod in the Service's EndpointSlices, an entry with its own properties (readiness, ports) that exists while both the Service and the pod do, which is why it is reified as a relator and not as a comparative relation. KCRO reads manifests, not clusters: an instance states the routing a configuration declares, derived by matching the selector against pod-template labels within one repository and namespace, not routing observed in a cluster. gUFO meta-type: Kind.</span>
   </div>
   <dl>
    <dt>scope note</dt>
@@ -2125,7 +2165,7 @@ This section provides details for each class and property defined by KCRO: Kuber
    </dd>
    <dt>has sub-classes</dt>
    <dd>
-    <a href="#AddedLinuxCapabilities" title="https://w3id.org/kcro#AddedLinuxCapabilities">Added Linux Capabilities</a> <sup class="type-c" title="class">c</sup>, <a href="#ContainerRunAsRoot" title="https://w3id.org/kcro#ContainerRunAsRoot">Container Runs As Root</a> <sup class="type-c" title="class">c</sup>, <a href="#HostIPCPod" title="https://w3id.org/kcro#HostIPCPod">Host IPC Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#HostNetworkPod" title="https://w3id.org/kcro#HostNetworkPod">Host Network Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#HostPIDPod" title="https://w3id.org/kcro#HostPIDPod">Host PID Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#PodRunAsRoot" title="https://w3id.org/kcro#PodRunAsRoot">Pod Runs As Root</a> <sup class="type-c" title="class">c</sup>, <a href="#PrivilegeEscalationAllowed" title="https://w3id.org/kcro#PrivilegeEscalationAllowed">Privilege Escalation Allowed</a> <sup class="type-c" title="class">c</sup>, <a href="#PrivilegedContainer" title="https://w3id.org/kcro#PrivilegedContainer">Privileged Container</a> <sup class="type-c" title="class">c</sup>, <a href="#WildcardAPIGroups" title="https://w3id.org/kcro#WildcardAPIGroups">Wildcard RBAC API Groups</a> <sup class="type-c" title="class">c</sup>, <a href="#WildcardResources" title="https://w3id.org/kcro#WildcardResources">Wildcard RBAC Resources</a> <sup class="type-c" title="class">c</sup>, <a href="#WildcardVerbs" title="https://w3id.org/kcro#WildcardVerbs">Wildcard RBAC Verbs</a> <sup class="type-c" title="class">c</sup>, <a href="#ClusterAdminBinding" title="https://w3id.org/kcro#ClusterAdminBinding">cluster-admin Binding</a> <sup class="type-c" title="class">c</sup>, <a href="#RunAsNonRootDisabled" title="https://w3id.org/kcro#RunAsNonRootDisabled">runAsNonRoot Explicitly False</a> <sup class="type-c" title="class">c</sup>
+    <a href="#AddedLinuxCapabilities" title="https://w3id.org/kcro#AddedLinuxCapabilities">Added Linux Capabilities</a> <sup class="type-c" title="class">c</sup>, <a href="#ContainerRunAsRoot" title="https://w3id.org/kcro#ContainerRunAsRoot">Container Runs As Root</a> <sup class="type-c" title="class">c</sup>, <a href="#HostIPCPod" title="https://w3id.org/kcro#HostIPCPod">Host IPC Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#HostNetworkPod" title="https://w3id.org/kcro#HostNetworkPod">Host Network Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#HostPIDPod" title="https://w3id.org/kcro#HostPIDPod">Host PID Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#HostPathVolume" title="https://w3id.org/kcro#HostPathVolume">Host Path Volume</a> <sup class="type-c" title="class">c</sup>, <a href="#PodRunAsRoot" title="https://w3id.org/kcro#PodRunAsRoot">Pod Runs As Root</a> <sup class="type-c" title="class">c</sup>, <a href="#PrivilegeEscalationAllowed" title="https://w3id.org/kcro#PrivilegeEscalationAllowed">Privilege Escalation Allowed</a> <sup class="type-c" title="class">c</sup>, <a href="#PrivilegedContainer" title="https://w3id.org/kcro#PrivilegedContainer">Privileged Container</a> <sup class="type-c" title="class">c</sup>, <a href="#WildcardAPIGroups" title="https://w3id.org/kcro#WildcardAPIGroups">Wildcard RBAC API Groups</a> <sup class="type-c" title="class">c</sup>, <a href="#WildcardResources" title="https://w3id.org/kcro#WildcardResources">Wildcard RBAC Resources</a> <sup class="type-c" title="class">c</sup>, <a href="#WildcardVerbs" title="https://w3id.org/kcro#WildcardVerbs">Wildcard RBAC Verbs</a> <sup class="type-c" title="class">c</sup>, <a href="#ClusterAdminBinding" title="https://w3id.org/kcro#ClusterAdminBinding">cluster-admin Binding</a> <sup class="type-c" title="class">c</sup>, <a href="#RunAsNonRootDisabled" title="https://w3id.org/kcro#RunAsNonRootDisabled">runAsNonRoot Explicitly False</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>is disjoint with</dt>
    <dd>
@@ -2241,7 +2281,7 @@ This section provides details for each class and property defined by KCRO: Kuber
    </dd>
    <dt>has sub-classes</dt>
    <dd>
-    <a href="#Container" title="https://w3id.org/kcro#Container">Container</a> <sup class="type-c" title="class">c</sup>, <a href="#ContainerImage" title="https://w3id.org/kcro#ContainerImage">Container Image</a> <sup class="type-c" title="class">c</sup>, <a href="#CronJob" title="https://w3id.org/kcro#CronJob">CronJob</a> <sup class="type-c" title="class">c</sup>, <a href="#DaemonSet" title="https://w3id.org/kcro#DaemonSet">DaemonSet</a> <sup class="type-c" title="class">c</sup>, <a href="#Deployment" title="https://w3id.org/kcro#Deployment">Deployment</a> <sup class="type-c" title="class">c</sup>, <a href="#Job" title="https://w3id.org/kcro#Job">Job</a> <sup class="type-c" title="class">c</sup>, <a href="#Pod" title="https://w3id.org/kcro#Pod">Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#ReplicaSet" title="https://w3id.org/kcro#ReplicaSet">ReplicaSet</a> <sup class="type-c" title="class">c</sup>, <a href="#StatefulSet" title="https://w3id.org/kcro#StatefulSet">StatefulSet</a> <sup class="type-c" title="class">c</sup>
+    <a href="#Container" title="https://w3id.org/kcro#Container">Container</a> <sup class="type-c" title="class">c</sup>, <a href="#ContainerImage" title="https://w3id.org/kcro#ContainerImage">Container Image</a> <sup class="type-c" title="class">c</sup>, <a href="#CronJob" title="https://w3id.org/kcro#CronJob">CronJob</a> <sup class="type-c" title="class">c</sup>, <a href="#DaemonSet" title="https://w3id.org/kcro#DaemonSet">DaemonSet</a> <sup class="type-c" title="class">c</sup>, <a href="#Deployment" title="https://w3id.org/kcro#Deployment">Deployment</a> <sup class="type-c" title="class">c</sup>, <a href="#Job" title="https://w3id.org/kcro#Job">Job</a> <sup class="type-c" title="class">c</sup>, <a href="#Pod" title="https://w3id.org/kcro#Pod">Pod</a> <sup class="type-c" title="class">c</sup>, <a href="#ReplicaSet" title="https://w3id.org/kcro#ReplicaSet">ReplicaSet</a> <sup class="type-c" title="class">c</sup>, <a href="#ReplicationController" title="https://w3id.org/kcro#ReplicationController">ReplicationController</a> <sup class="type-c" title="class">c</sup>, <a href="#StatefulSet" title="https://w3id.org/kcro#StatefulSet">StatefulSet</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>is disjoint with</dt>
    <dd>
@@ -2465,7 +2505,7 @@ This section provides details for each class and property defined by KCRO: Kuber
   <h3>namespace<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/kcro#namespace</p>
   <div class="comment">
-   <span class="markdown">The Kubernetes namespace the object is declared in, as written in metadata.namespace, defaulting to 'default' where the manifest omits it. Scopes reference resolution: the mapper resolves inter-resource references within one (repository, namespace) pair. Domain is gufo:Endurant, not kcro:KubernetesObject: RoleBinding and ClusterRoleBinding are namespaced yet are modelled as kcro:KubernetesRelation (a gufo:Relator), and gUFO declares gufo:Aspect disjoint from gufo:Object, so the narrower domain would make every binding both an Object and an Aspect.</span>
+   <span class="markdown">The Kubernetes namespace the object is declared in, as written in metadata.namespace, defaulting to 'default' where the manifest omits it. Scopes reference resolution: the mapper resolves inter-resource references within one (repository, namespace) pair. Cluster-scoped kinds (ClusterRole, ClusterRoleBinding, CustomResourceDefinition) have no namespace in Kubernetes; for them the mapper also records 'default', which carries no meaning. Domain is gufo:Endurant, not kcro:KubernetesObject: RoleBinding (namespaced) and ClusterRoleBinding (cluster-scoped) carry this property yet are modelled as kcro:KubernetesRelation (a gufo:Relator), and gUFO declares gufo:Aspect disjoint from gufo:Object, so the narrower domain would make every binding both an Object and an Aspect.</span>
   </div>
   <div class="description">
    <dl>
@@ -2767,7 +2807,7 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Added: rdfs:comment "The disposition of a pod to run a container as root, grounded in a missing setting: for at least one container, neither the container's securityContext nor the pod's sets runAsNonRoot (a container's own value overrides the pod's). The absence itself does not inhere in anything; what inheres in the pod is the disposition it leaves. Recording it as an individual is a pragmatic choice so that queries about omissions need no negation. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A pod whose securityContext does not set runAsNonRoot, so nothing prevents its containers from running as root. An omission: the vulnerability is the absence of the field."@en</li>
+<li>Deleted: rdfs:comment "The disposition of a pod to run a container as root, grounded in a missing setting: for at least one container, neither the container's securityContext nor the pod's sets runAsNonRoot (a container's own value overrides the pod's). The absence itself does not inhere in anything; what inheres in the pod is the disposition it leaves. Recording it as an individual is a pragmatic choice so that queries about omissions need no negation."@en</li>
 </ul>
 </li>
 <li><a href="#AddedLinuxCapabilities">https://w3id.org/kcro#AddedLinuxCapabilities</a>
@@ -2834,6 +2874,14 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Deleted: rdfs:comment "Cluster-scoped binding relator mediating subjects and a ClusterRole."@en</li>
 </ul>
 </li>
+<li><a href="#CompromisedContainer">https://w3id.org/kcro#CompromisedContainer</a>
+<ul>
+<li>Added: rdfs:comment "The role a container plays while it bears a threat capability, for example after an attacker gained code execution in it. A gufo:Role specialising the kind Container and the role mixin ThreatAgent. gUFO meta-type: Role."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "The role a container plays while it bears a threat capability, for example after an attacker gained code execution in it. A gufo:Role specialising the kind Container and the role mixin ThreatAgent."@en</li>
+</ul>
+</li>
 <li><a href="#ConfigMap">https://w3id.org/kcro#ConfigMap</a>
 <ul>
 <li>Added: rdfs:comment "A Kubernetes object holding non-confidential configuration data as key-value pairs, consumed by pods as environment variables or mounted files. Modelled as a data resource kind. gUFO meta-type: Kind."@en</li>
@@ -2879,7 +2927,7 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Added: rdfs:comment "An instance of a resource type added to the Kubernetes API by a CustomResourceDefinition. A gufo:Category: it is rigid and groups kinds, the eight typed GitOps kinds and one kind per other custom resource type, generated from the data in the namespace https://w3id.org/kcro/type/ and keyed on API group and kind (e.g. https://w3id.org/kcro/type/cert-manager.io/Certificate). Every instance of it instantiates exactly one of those kinds, as UFO requires, and the CustomResourceDefinition that declares the type kcro:definesType that kind. Deliberately NOT disjoint from the five functional groupings, so a specific custom-resource kind may be refined into one of them later. gUFO meta-type: Category."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "An instance of a resource type added to the Kubernetes API by a CustomResourceDefinition. A gufo:Category: it is rigid and groups kinds, the eight typed GitOps kinds and kcro:UnmodelledCustomResource. Every instance of it instantiates one of those kinds, as UFO requires. Deliberately NOT disjoint from the five functional groupings, so a specific custom-resource kind may be refined into one of them later."@en</li>
+<li>Deleted: rdfs:comment "An instance of a resource type added to the Kubernetes API by a CustomResourceDefinition. A gufo:Category: it is rigid and groups kinds, the eight typed GitOps kinds and one kind per other custom resource type, generated from the data in the namespace https://w3id.org/kcro/type/ and keyed on API group and kind (e.g. https://w3id.org/kcro/type/cert-manager.io/Certificate). Every instance of it instantiates exactly one of those kinds, as UFO requires, and the CustomResourceDefinition that declares the type kcro:definesType that kind. Deliberately NOT disjoint from the five functional groupings, so a specific custom-resource kind may be refined into one of them later."@en</li>
 </ul>
 </li>
 <li><a href="#CustomResourceDefinition">https://w3id.org/kcro#CustomResourceDefinition</a>
@@ -2927,7 +2975,7 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Added: rdfs:comment "A relator reifying a pod's consumption of a ConfigMap or Secret as environment variables; encodes containers[].envFrom[].configMapRef / .secretRef. Mediates the pod and the referenced data resource. Created when the kubelet injects the data into a container at start, and holds while both exist. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A relator reifying a pod's consumption of a ConfigMap or Secret as environment variables; encodes containers[].envFrom[].configMapRef / .secretRef. Mediates the pod and the referenced data resource."@en</li>
+<li>Deleted: rdfs:comment "A relator reifying a pod's consumption of a ConfigMap or Secret as environment variables; encodes containers[].envFrom[].configMapRef / .secretRef. Mediates the pod and the referenced data resource. Created when the kubelet injects the data into a container at start, and holds while both exist."@en</li>
 </ul>
 </li>
 <li><a href="#ExtensionResource">https://w3id.org/kcro#ExtensionResource</a>
@@ -2936,6 +2984,14 @@ Add your references here. It is recommended to have them as a list.</span>
 </ul>
 <ul>
 <li>Deleted: rdfs:comment "Abstract grouping of native Kubernetes kinds that extend the API surface itself instead of carrying workload, data, network, permission or identity semantics. CustomResourceDefinition today; APIService and the admission-webhook configurations are the obvious future members."@en</li>
+</ul>
+</li>
+<li><a href="#ExternalAttacker">https://w3id.org/kcro#ExternalAttacker</a>
+<ul>
+<li>Added: rdfs:comment "The role a person plays while bearing a threat capability against the cluster from outside it. A gufo:Role specialising the kind Person and the role mixin ThreatAgent. gUFO meta-type: Role."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "The role a person plays while bearing a threat capability against the cluster from outside it. A gufo:Role specialising the kind Person and the role mixin ThreatAgent."@en</li>
 </ul>
 </li>
 <li><a href="#ExternalNameExposure">https://w3id.org/kcro#ExternalNameExposure</a>
@@ -3015,7 +3071,7 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Added: rdfs:comment "A relator reifying the assignment of a ServiceAccount identity to a pod; encodes spec.serviceAccountName. Mediates the pod and the ServiceAccount. Created when the pod is admitted with the ServiceAccount's identity, and holds while both exist. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A relator reifying the assignment of a ServiceAccount identity to a pod; encodes spec.serviceAccountName. Mediates the pod and the ServiceAccount."@en</li>
+<li>Deleted: rdfs:comment "A relator reifying the assignment of a ServiceAccount identity to a pod; encodes spec.serviceAccountName. Mediates the pod and the ServiceAccount. Created when the pod is admitted with the ServiceAccount's identity, and holds while both exist."@en</li>
 </ul>
 </li>
 <li><a href="#IdentityResource">https://w3id.org/kcro#IdentityResource</a>
@@ -3031,7 +3087,7 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Added: rdfs:comment "A relator reifying a container's use of a container image; encodes containers[].image. Mediates the container and the ContainerImage. Created when the kubelet pulls the image for the container. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A relator reifying a container's use of a container image; encodes containers[].image. Mediates the container and the ContainerImage."@en</li>
+<li>Deleted: rdfs:comment "A relator reifying a container's use of a container image; encodes containers[].image. Mediates the container and the ContainerImage. Created when the kubelet pulls the image for the container."@en</li>
 </ul>
 </li>
 <li><a href="#ImageTagLatest">https://w3id.org/kcro#ImageTagLatest</a>
@@ -3079,7 +3135,7 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Added: rdfs:comment "A relator reifying an Ingress rule routing to a backend Service; encodes spec.rules[].http.paths[].backend.service.name. Mediates the Ingress and the Service. Created when the ingress controller configures the route to the Service, and holds while both exist. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A relator reifying an Ingress rule routing to a backend Service; encodes spec.rules[].http.paths[].backend.service.name. Mediates the Ingress and the Service."@en</li>
+<li>Deleted: rdfs:comment "A relator reifying an Ingress rule routing to a backend Service; encodes spec.rules[].http.paths[].backend.service.name. Mediates the Ingress and the Service. Created when the ingress controller configures the route to the Service, and holds while both exist."@en</li>
 </ul>
 </li>
 <li><a href="#Job">https://w3id.org/kcro#Job</a>
@@ -3135,7 +3191,7 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Added: rdfs:comment "A relator reifying the set of pods a NetworkPolicy applies to; encodes spec.podSelector.matchLabels resolved against pod labels. Mediates the NetworkPolicy and each selected pod. Created when the network plugin enforces the policy on a selected pod, and holds while both exist; as for ServiceRouting, matching labels is the condition and not the relationship. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A relator reifying the set of pods a NetworkPolicy applies to; encodes spec.podSelector.matchLabels resolved against pod labels. Mediates the NetworkPolicy and each selected pod."@en</li>
+<li>Deleted: rdfs:comment "A relator reifying the set of pods a NetworkPolicy applies to; encodes spec.podSelector.matchLabels resolved against pod labels. Mediates the NetworkPolicy and each selected pod. Created when the network plugin enforces the policy on a selected pod, and holds while both exist; as for ServiceRouting, matching labels is the condition and not the relationship."@en</li>
 </ul>
 </li>
 <li><a href="#NetworkResource">https://w3id.org/kcro#NetworkResource</a>
@@ -3168,6 +3224,14 @@ Add your references here. It is recommended to have them as a list.</span>
 </ul>
 <ul>
 <li>Deleted: rdfs:comment "RBAC rules and their bindings."@en</li>
+</ul>
+</li>
+<li><a href="#Person">https://w3id.org/kcro#Person</a>
+<ul>
+<li>Added: rdfs:comment "A human being. In KCRO only the bearer of the role ExternalAttacker; not a Kubernetes object. gUFO meta-type: Kind."@en</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:comment "A human being. In KCRO only the bearer of the role ExternalAttacker; not a Kubernetes object."@en</li>
 </ul>
 </li>
 <li><a href="#Pod">https://w3id.org/kcro#Pod</a>
@@ -3250,17 +3314,6 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Deleted: rdfs:comment "A pod whose securityContext sets runAsNonRoot to false, explicitly switching the protection off."@en</li>
 </ul>
 </li>
-<li><a href="#SchemaConformance">https://w3id.org/kcro#SchemaConformance</a>
-<ul>
-<li>Added: rdfs:seeAlso https://w3id.org/kcro#definesType</li>
-<li>Added: rdfs:comment "Deprecated in 0.5.2. Until 0.5.1 a relator between a custom resource and the CustomResourceDefinition of its type. Since 0.5.2 this is instantiation: the resource instantiates a kind, and the CRD kcro:definesType that kind; see kcro:definesType."@en</li>
-<li>Added: owl:deprecated "true"^^xsd:boolean</li>
-</ul>
-<ul>
-<li>Deleted: <http://www.w3.org/2004/02/skos/core#scopeNote> "CustomResource -> CustomResourceDefinition, matching the resource's apiVersion group and kind against the CRD's spec.group and spec.names.kind. Reported as crd_linkage_rate rather than folded into the relator resolution rate."^^xsd:string</li>
-<li>Deleted: rdfs:comment "A relator reifying the conformance of a custom resource to the CustomResourceDefinition that admits its type to the API server. Mediates the custom resource and the CRD. Materialised only where the declaring CRD is present in the same repository, following the mapper's mint-on-resolve convention, so a custom resource whose CRD is installed elsewhere adds no under-mediated relator."@en</li>
-</ul>
-</li>
 <li><a href="#Secret">https://w3id.org/kcro#Secret</a>
 <ul>
 <li>Added: rdfs:comment "A Kubernetes object holding confidential data such as credentials or tokens, consumed by pods as environment variables or mounted files. Modelled as a data resource kind. gUFO meta-type: Kind."@en</li>
@@ -3311,10 +3364,10 @@ Add your references here. It is recommended to have them as a list.</span>
 </li>
 <li><a href="#ServiceRouting">https://w3id.org/kcro#ServiceRouting</a>
 <ul>
-<li>Added: rdfs:comment "A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod. The relationship is the Service's endpoint membership: the endpoints controller lists each selected pod in the Service's EndpointSlices, an entry with its own properties (readiness, ports) that exists while both the Service and the pod do. Matching labels is the condition under which it is created, not the relationship itself, so it is reified as a relator and not as a comparative relation. gUFO meta-type: Kind."@en</li>
+<li>Added: rdfs:comment "A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod. In a running cluster the relationship is the Service's endpoint membership: the endpoints controller lists each selected pod in the Service's EndpointSlices, an entry with its own properties (readiness, ports) that exists while both the Service and the pod do, which is why it is reified as a relator and not as a comparative relation. KCRO reads manifests, not clusters: an instance states the routing a configuration declares, derived by matching the selector against pod-template labels within one repository and namespace, not routing observed in a cluster. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod."@en</li>
+<li>Deleted: rdfs:comment "A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod. The relationship is the Service's endpoint membership: the endpoints controller lists each selected pod in the Service's EndpointSlices, an entry with its own properties (readiness, ports) that exists while both the Service and the pod do. Matching labels is the condition under which it is created, not the relationship itself, so it is reified as a relator and not as a comparative relation."@en</li>
 </ul>
 </li>
 <li><a href="#SourceReference">https://w3id.org/kcro#SourceReference</a>
@@ -3322,7 +3375,7 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Added: rdfs:comment "A relator reifying the dependency of a Flux delivery resource on the source it pulls content from. Mediates the referring resource and the referenced source object. Materialised only where that source is declared in the same repository, following the mapper's mint-on-resolve convention, so a reference to a source installed elsewhere adds no under-mediated relator. Created when the Flux controller fetches the artifact from the source, and holds while both exist. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A relator reifying the dependency of a Flux delivery resource on the source it pulls content from. Mediates the referring resource and the referenced source object. Materialised only where that source is declared in the same repository, following the mapper's mint-on-resolve convention, so a reference to a source installed elsewhere adds no under-mediated relator."@en</li>
+<li>Deleted: rdfs:comment "A relator reifying the dependency of a Flux delivery resource on the source it pulls content from. Mediates the referring resource and the referenced source object. Materialised only where that source is declared in the same repository, following the mapper's mint-on-resolve convention, so a reference to a source installed elsewhere adds no under-mediated relator. Created when the Flux controller fetches the artifact from the source, and holds while both exist."@en</li>
 </ul>
 </li>
 <li><a href="#StatefulSet">https://w3id.org/kcro#StatefulSet</a>
@@ -3336,9 +3389,9 @@ Add your references here. It is recommended to have them as a list.</span>
 <li><a href="#ThreatAgent">https://w3id.org/kcro#ThreatAgent</a>
 <ul>
 <li>Added: rdfs:comment "An object that bears a threat capability. A gufo:RoleMixin: it is played through roles of different kinds, kcro:CompromisedContainer (a Container) and kcro:ExternalAttacker (a Person), and the relation that confers it is bearing a kcro:ThreatCapability. The risk layer is not instantiated by the mapper; the graphs contain no threat agents. gUFO meta-type: RoleMixin."@en</li>
-<li></ul>
+</ul>
 <ul>
-<li>Deleted: rdfs:comment "An entity (e.g. a compromised container, an external attacker) bearing a threat capability. RoleMixin: 'threat agent' is a relational role played by objects of various kinds."@en</li>
+<li>Deleted: rdfs:comment "An object that bears a threat capability. A gufo:RoleMixin: it is played through roles of different kinds, kcro:CompromisedContainer (a Container) and kcro:ExternalAttacker (a Person), and the relation that confers it is bearing a kcro:ThreatCapability. The risk layer is not instantiated by the mapper; the graphs contain no threat agents."@en</li>
 </ul>
 </li>
 <li><a href="#ThreatCapability">https://w3id.org/kcro#ThreatCapability</a>
@@ -3365,22 +3418,12 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Deleted: rdfs:comment "An information object that describes a KCRO entity in terms of an external threat-intelligence vocabulary (UCO, STIX, CWE), providing an attachment point for alignment without asserting class equivalence."@en</li>
 </ul>
 </li>
-<li><a href="#UnmodelledCustomResource">https://w3id.org/kcro#UnmodelledCustomResource</a>
-<ul>
-<li>Added: rdfs:seeAlso https://w3id.org/kcro#CustomResource</li>
-<li>Added: owl:deprecated "true"^^xsd:boolean</li>
-<li>Added: rdfs:comment "Deprecated in 0.5.2. Until 0.5.1 the single kind of every custom resource of a type KCRO does not model by hand. Since 0.5.2 such a resource instantiates a kind generated for its API group and kind, under kcro:CustomResource; see that class."@en</li>
-</ul>
-<ul>
-<li>Deleted: rdfs:comment "A custom resource of a type that KCRO does not model specifically: an instance of a resource type added to the Kubernetes API by a CustomResourceDefinition, other than the eight typed GitOps kinds. A gufo:Kind. Its identity principle is the one the Kubernetes API applies to every object: API group, kind, namespace and name. The type the manifest states is kept in kcro:apiGroup, kcro:apiVersion and kcro:resourceKind."@en</li>
-</ul>
-</li>
 <li><a href="#VolumeMount">https://w3id.org/kcro#VolumeMount</a>
 <ul>
 <li>Added: rdfs:comment "A relator reifying a pod's mounting of a ConfigMap or Secret as a volume; encodes spec.volumes[].secret/.configMap. Mediates the pod and the referenced data resource. Created when the kubelet mounts the data into the pod, and holds while both exist. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A relator reifying a pod's mounting of a ConfigMap or Secret as a volume; encodes spec.volumes[].secret/.configMap. Mediates the pod and the referenced data resource."@en</li>
+<li>Deleted: rdfs:comment "A relator reifying a pod's mounting of a ConfigMap or Secret as a volume; encodes spec.volumes[].secret/.configMap. Mediates the pod and the referenced data resource. Created when the kubelet mounts the data into the pod, and holds while both exist."@en</li>
 </ul>
 </li>
 <li><a href="#Vulnerability">https://w3id.org/kcro#Vulnerability</a>
@@ -3436,7 +3479,7 @@ Add your references here. It is recommended to have them as a list.</span>
 <li>Added: rdfs:comment "A relator reifying a controller's management of a pod template; encodes spec.template. Mediates the workload controller and the managed pod. Created when the controller creates or adopts the pod (recorded in its ownerReferences), and holds while both exist. gUFO meta-type: Kind."@en</li>
 </ul>
 <ul>
-<li>Deleted: rdfs:comment "A relator reifying a controller's management of a pod template; encodes spec.template. Mediates the workload controller and the managed pod."@en</li>
+<li>Deleted: rdfs:comment "A relator reifying a controller's management of a pod template; encodes spec.template. Mediates the workload controller and the managed pod. Created when the controller creates or adopts the pod (recorded in its ownerReferences), and holds while both exist."@en</li>
 </ul>
 </li>
 <li><a href="#WorkloadResource">https://w3id.org/kcro#WorkloadResource</a>
@@ -3448,23 +3491,14 @@ Add your references here. It is recommended to have them as a list.</span>
 </ul>
 </li>
 </ul></details><details><summary><u>Added classes</u></summary>
-<ul><li><a href="#http://purl.org/nemo/gufo#FunctionalComplex">http://purl.org/nemo/gufo#FunctionalComplex</a>
-</li>
-<li><a href="#CompromisedContainer">https://w3id.org/kcro#CompromisedContainer</a>
+<ul><li><a href="#HostPathVolume">https://w3id.org/kcro#HostPathVolume</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/kcro#Container</li>
-<li>Added: SubClass of https://w3id.org/kcro#ThreatAgent</li>
+<li><li>Added: SubClass of https://w3id.org/kcro#VulnerabilityByCommission</li>
 </ul>
 </li>
-<li><a href="#ExternalAttacker">https://w3id.org/kcro#ExternalAttacker</a>
+<li><a href="#ReplicationController">https://w3id.org/kcro#ReplicationController</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/kcro#Person</li>
-<li>Added: SubClass of https://w3id.org/kcro#ThreatAgent</li>
-</ul>
-</li>
-<li><a href="#Person">https://w3id.org/kcro#Person</a>
-<ul>
-<li>Added: SubClass of http://purl.org/nemo/gufo#FunctionalComplex</li>
+<li>Added: SubClass of https://w3id.org/kcro#WorkloadResource</li>
 </ul>
 </li>
 </ul></details><details><summary><u>Deleted classes</u></summary>
@@ -3474,34 +3508,11 @@ Add your references here. It is recommended to have them as a list.</span>
 </li>
 <li><a href="#http://purl.org/nemo/gufo#Phase">http://purl.org/nemo/gufo#Phase</a>
 </li>
+<li><a href="#http://purl.org/nemo/gufo#Role">http://purl.org/nemo/gufo#Role</a>
+</li>
 <li><a href="#http://purl.org/nemo/gufo#RoleMixin">http://purl.org/nemo/gufo#RoleMixin</a>
 </li>
 <li><a href="#http://purl.org/nemo/gufo#SubKind">http://purl.org/nemo/gufo#SubKind</a>
-</li>
-</ul></details><h3 id="changeProp" class="list">Object Properties</h3>
-<details><summary><u>Added object properties</u></summary>
-<ul><li><a href="#definesType">https://w3id.org/kcro#definesType</a>
-<ul>
-<li>Added: domain https://w3id.org/kcro#CustomResourceDefinition</li>
-<li>Added: Range http://purl.org/nemo/gufo#Kind</li>
-</ul>
-</li>
-</ul></details><h3 id="changeDataProp" class="list">Data Properties</h3>
-<details><summary><u>Modified data properties</u></summary>
-<ul><li><a href="#resourceKind">https://w3id.org/kcro#resourceKind</a>
-<ul>
-<li>Added: rdfs:comment "The manifest's kind string. On a CustomResourceDefinition this is spec.names.kind, the kind the CRD declares. Carrying (apiGroup, resourceKind) on both a custom resource and its CRD makes them joinable in SPARQL even where the CRD is not in the corpus."@en</li>
-</ul>
-<ul>
-<li>Deleted: rdfs:comment "The manifest's kind string. On a CustomResourceDefinition this is spec.names.kind, the kind the CRD declares. Carrying (apiGroup, resourceKind) on both a custom resource and its CRD makes them joinable in SPARQL even where the kcro:SchemaConformance relator could not be minted."@en</li>
-</ul>
-</li>
-</ul></details><details><summary><u>Added data properties</u></summary>
-<ul><li><a href="#unresolvedReference">https://w3id.org/kcro#unresolvedReference</a>
-<ul>
-<li>Added: Domain http://purl.org/nemo/gufo#Endurant</li>
-<li>Added: Range http://www.w3.org/2001/XMLSchema#string</li>
-</ul>
 </li>
 </ul></details></div>
 </div>

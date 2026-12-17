@@ -24,7 +24,7 @@ where single counts the relators of those two classes. It is a sensitivity
 figure over the same graph units, not a count per source reference: one selector
 can give several relators, and a selector that matches nothing gives none.
 
-Usage: python src/reference_resolution.py  -> results/reference-resolution-v052.json
+Usage: python src/reference_resolution.py [--version v053]  -> results/reference-resolution-<version>.json
 """
 import json
 import re
@@ -41,10 +41,10 @@ SINGLE_DECLARATION = ("ImageReference", "WorkloadManagement")
 FLUX_SOURCES = {"GitRepository", "OCIRepository", "HelmRepository", "Bucket",
                 "ExternalArtifact", "HelmChart"}
 CORPORA = {
-    "kubeobjects": "ontology/kcro-abox-kubeobjects-v052.ttl",
-    "rahman": "ontology/kcro-abox-rahman-v052.ttl",
-    "gitops": "ontology/kcro-abox-gitops-v052.ttl",
-    "stack": "ontology/kcro-abox-stack-v052.nt",
+    "kubeobjects": "ontology/kcro-abox-kubeobjects-{v}.ttl",
+    "rahman": "ontology/kcro-abox-rahman-{v}.ttl",
+    "gitops": "ontology/kcro-abox-gitops-{v}.ttl",
+    "stack": "ontology/kcro-abox-stack-{v}.nt",
 }
 
 NT = re.compile(r'^<([^>]*)> <([^>]*)> (<[^>]*>|"(?:[^"\\]|\\.)*")')
@@ -75,10 +75,14 @@ def facts_from_ttl(path):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--version", default="v053")
+    v = ap.parse_args().version
     out = {}
     for corpus, rel in CORPORA.items():
+        rel = rel.format(v=v)
         path = ROOT / rel
-        port = json.load(open(ROOT / f"results/portability-{corpus}-v052.json"))
+        port = json.load(open(ROOT / f"results/portability-{corpus}-{v}.json"))
         total, under = port["relators_total"], port["relators_under_mediated"]
         bindings, unres = (facts_from_nt if rel.endswith(".nt") else facts_from_ttl)(path)
         missed = Counter(k for s, k in unres if s not in bindings and k not in FLUX_SOURCES)
@@ -102,7 +106,7 @@ def main():
               f"missed {n_missed:>6} -> relator rate {resolved/total:.1%}, "
               f"reference rate {resolved/refs:.1%}, lookup rate {(resolved-single)/(refs-single):.1%}  "
               f"{dict(missed.most_common())}")
-    dest = ROOT / "results/reference-resolution-v052.json"
+    dest = ROOT / f"results/reference-resolution-{v}.json"
     dest.write_text(json.dumps(out, indent=2) + "\n")
     print("wrote", dest.relative_to(ROOT))
 

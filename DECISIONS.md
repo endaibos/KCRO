@@ -2,7 +2,7 @@
 
 This file records the decisions behind KCRO, the Kubernetes Cybersecurity Research Ontology,
 its mapping pipeline and its knowledge graphs, from the first commit (November 2025) to
-release 0.5.2 (15 December 2026). For each decision it says what the problem was, what was
+release 0.5.3 (17 December 2026). For each decision it says what the problem was, what was
 decided, what was rejected, and what followed from it, with the commits and files that
 show it.
 
@@ -43,6 +43,8 @@ Status values: **Accepted** (in force), **Superseded** (replaced by a later reco
 | 2026-12-14 | 0.5.1 | Fuller metadata; prefix.cc; LOV submission; FOOPS! 92%; DOI 10.5281/zenodo.25207397 | `af262b4`, `53f1a20`, tag `v0.5.1` |
 | 2026-12-14 | | Ontological (UFO) review received | |
 | 2026-12-15 | 0.5.2 | Modelling revised after that review; full rebuild; DOI 10.5281/zenodo.25214857 | `4376131`, `c5810e2`, tag `v0.5.2` |
+| 2026-12-15 | | Two peer reviews of the paper draft; resolution counted per reference, Stack answers compared, test set and query guide | `0b8c9da`, `b094553`, `ca578c6` |
+| 2026-12-17 | 0.5.3 | Validation experiments; ReplicationController and hostPath added; two definitions corrected; parallel full rebuild | tag `v0.5.3` |
 
 ---
 
@@ -495,6 +497,35 @@ and the pipeline, not explained away in text, and every graph and result was reb
   an evaluation. Whether grounding in KCRO improves an assistant's answers is a
   question for a later experiment that uses this test set.
 
+### ADR-31. Test against independent evidence, and fix what it finds
+
+- **Date:** 2026-12-17. **Status:** Accepted.
+- **Context.** Both reviews of the paper draft noted that every check so far (a second
+  implementation, SPARQL against Python, the judged relators) shared KCRO's own reading of
+  Kubernetes, and asked for evidence KCRO did not produce.
+- **Decision.** Two experiments (`experiments/`). (1) Bad Pods: 128 public manifests whose
+  authors document which of privileged, hostPID, hostNetwork, hostIPC and hostPath each sets,
+  mapped one per repository and compared with KCRO's findings; Kubernetes Goat as a smaller
+  second set. (2) Online Boutique deployed to a local kind cluster: KCRO's `ServiceRouting`
+  links compared with the cluster's EndpointSlices, mapping either the deployed file or the
+  whole repository. The deliberately vulnerable apps are only read, never run.
+- **What it found.** Release 0.5.2 missed every hostPath volume (no rule) and every
+  ReplicationController (kind not modelled); otherwise it matched the labels exactly, and its
+  two extra findings were a mislabelled file in Bad Pods. Routing: 12 of 12 links equal on the
+  deployed file; the whole repository adds 2 links from optional components (the
+  repository-as-a-whole assumption, measured); a LoadBalancer Service KCRO marks as exposed got
+  no external address.
+- **Fix (release 0.5.3).** `kcro:HostPathVolume` (a finding on the pod, grounded in the Pod
+  Security Standards' baseline profile) and `kcro:ReplicationController` (a workload kind of
+  the core group). Both were frequent enough to matter: 5.2% of pod specs on KubeObjects and 8.0% on
+  the Stack mount a hostPath volume, and the Stack has 2,979 ReplicationControllers. With them,
+  KCRO reports all 192 documented Bad Pods settings and no other.
+- **Consequences.** A full rebuild; GitOps is unchanged except for 22 hostPath findings, the
+  Stack changes most (coverage 87.0 → 88.1%, seven CQ answers). For hostPath and
+  ReplicationController the check is no longer independent, since it motivated the fix.
+  `src/rebuild_v053.sh` runs independent steps in parallel (about an hour instead of 2.5);
+  reasoner and SPARQL timings are taken from runs repeated alone.
+
 ---
 
 ## Part F. Open questions and known gaps
@@ -511,5 +542,6 @@ and the pipeline, not explained away in text, and every graph and result was reb
 | Archived copy of the corpora | Needs a redaction decision (ADR-10) |
 | Selectors that match nothing | Not recorded; would complete the rate of ADR-29 |
 | Pod templates vs running Pods; one individual per manifest occurrence | Not separated; the graph describes declared configuration |
+| Omission rules and RBAC findings against labelled data | Not yet tested independently (ADR-31 covers four pod settings, hostPath and one RBAC case) |
 | Visualizer | Checked over HTTP only; layout file predates 0.5.x (ADR-07) |
 | CQ9 | Candidates declared in the configuration, not a bound on a deployed system; KubeObjects deduplicated within, not across, repositories |

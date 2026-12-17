@@ -1,6 +1,6 @@
 # Results
 
-Start with [`portability-table-v052.md`](portability-table-v052.md), which lists what release 0.5.2 changed, and [`portability-table-v050.md`](portability-table-v050.md). It is the summary
+Start with [`portability-table-v053.md`](portability-table-v053.md) and [`portability-table-v052.md`](portability-table-v052.md), which list what releases 0.5.3 and 0.5.2 changed, and [`portability-table-v050.md`](portability-table-v050.md). It is the summary
 of the 0.5.0 evaluation: coverage, relators, graph sizes, consistency and competency
 questions on the four corpora. Every figure in it comes from one of the files below.
 
@@ -19,11 +19,11 @@ questions on the four corpora. Every figure in it comes from one of the files be
 | `crosscheck-<corpus>-v05x.json` | `src/crosscheck_cqs.py` | CQ1 to CQ8 recomputed from the raw manifests without the mapper, next to the graph's answers. |
 | `precision/relators-<corpus>.md`, `.json` | `src/sample_relators.py` | Random samples of relators, each with the two manifests it links, for judging by hand. Verdicts are filled in on the `.md` sheets. |
 | `precision/README.md` | sheets above | Precision per corpus with 95% Wilson lower bounds: 91 of 91 correct. |
-| `reference-resolution-v052.json` | `src/reference_resolution.py` | Resolution per reference: relators plus the references recorded as `kcro:unresolvedReference` (KubeObjects 96.9%, Rahman 95.8%, GitOps 90.3%, Stack 72.4%), and `lookup_rate`, the same without ImageReference and WorkloadManagement, which never need a second manifest (94.4%, 90.6%, 79.5%, 31.7%). |
+| `reference-resolution-v05x.json` | `src/reference_resolution.py --version v05x` | Resolution per reference: relators plus the references recorded as `kcro:unresolvedReference` (KubeObjects 96.9%, Rahman 95.8%, GitOps 90.3%, Stack 72.4%), and `lookup_rate`, the same without ImageReference and WorkloadManagement, which never need a second manifest (94.4%, 90.6%, 79.5%, 31.7%). |
 | `foops-v050.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-09 | FAIR assessment of the published ontology: overall score 0.8125 and every check. |
 | `foops-v051.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-14 | FOOPS! assessment of release 0.5.1: 91.7%. Only the two public-registry checks fail (LOV submission under review). |
 | `foops-v052.json` | FOOPS! (foops.linkeddata.es), run on `https://w3id.org/kcro` on 2026-12-15 | FOOPS! assessment of release 0.5.2: 91.7%. Only the two public-registry checks fail (LOV submission under review). |
-| `rebuild-v05x-status.txt` | `src/rebuild_v050.sh`, `src/rebuild_v052.sh` | One line per step of the last full rebuild, with its outcome and duration. |
+| `rebuild-v05x-status.txt` | `src/rebuild_v050.sh`, `src/rebuild_v052.sh`, `src/rebuild_v053.sh` | One line per step of the last full rebuild, with its outcome and duration. |
 | `census-stack-v05x.json` | `src/build_abox_partitioned.py` | Individuals per class in the Stack graph. |
 
 `<corpus>` is one of `kubeobjects`, `rahman`, `stack`, `gitops`. The GitOps corpus
@@ -59,4 +59,4 @@ used by the summary table.
 
 The matching graphs are in `ontology/earlier-runs/`.
 
-File names ending in `-v052` are the results of release 0.5.2 (rebuilt with `src/rebuild_v052.sh`); `-v050` files are kept as the record of release 0.5.0, which the 0.5.2 results reproduce except for graph sizes and run-as-root findings (`portability-table-v052.md`). `precision/check-v052.json` (`src/check_precision_v052.py`) confirms that every judged relator is in the 0.5.2 graphs.
+File names ending in `-v053` are the results of release 0.5.3 (rebuilt with `src/rebuild_v053.sh`; `precision/check-v053.json` confirms that all 91 judged relators are in its graphs); `-v052` files are the results of release 0.5.2 (rebuilt with `src/rebuild_v052.sh`); `-v050` files are kept as the record of release 0.5.0, which the 0.5.2 results reproduce except for graph sizes and run-as-root findings (`portability-table-v052.md`). `precision/check-v052.json` (`src/check_precision_v052.py`) confirms that every judged relator is in the 0.5.2 graphs.

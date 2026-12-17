@@ -30,9 +30,9 @@ vulnerability as a special disposition."""@en ;
 literature grounding are the author's. Claude (Anthropic) was used as an assistant for ontology review
 and refactoring (the v0.3.0 meta-typing and existential bearer restrictions), for formalising and
 executing the competency-question SPARQL queries, and for documentation. All AI-assisted changes were reviewed by the author; OWL 2 DL consistency was verified by the author with HermiT in Protege."""@en ;
-                         owl:versionIRI <https://w3id.org/kcro/0.5.2> ;
-                         owl:priorVersion <https://w3id.org/kcro/0.5.1> ;
-                         owl:versionInfo "0.5.2" ;
+                         owl:versionIRI <https://w3id.org/kcro/0.5.3> ;
+                         owl:priorVersion <https://w3id.org/kcro/0.5.2> ;
+                         owl:versionInfo "0.5.3" ;
                          dcterms:identifier "https://doi.org/10.5281/zenodo.24981011" ;
                          dcterms:bibliographicCitation "Dorneanu, A. C. (2026). KCRO: Kubernetes Cybersecurity Research Ontology. Zenodo. https://doi.org/10.5281/zenodo.24981011" ;
                          dcterms:created "2026-05" ;
@@ -40,8 +40,8 @@ executing the competency-question SPARQL queries, and for documentation. All AI-
                          foaf:logo <https://endaibos.github.io/KCRO/kcro-logo.svg> ;
                          dcterms:source <https://doi.org/10.1145/3793302.3793317> , <https://github.com/TheGrella/KubeObjects> ;
                          dcterms:issued "2026-06-10"^^xsd:date ;
-                         dcterms:modified "2026-12-15"^^xsd:date ;
-                         dcterms:description "An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 26 in-scope resource kinds (the 17 of v0.3.0, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 24 empirically grounded security-field patterns (split into omission and commission vulnerabilities), and 18 inter-resource reference types, modelled through nine relator classes, the two RBAC binding kinds and the instantiation of the type a CRD defines. Every custom resource of a type KCRO does not model by hand instantiates a kind generated for its API group and kind, with a COVER-style risk layer."@en ;
+                         dcterms:modified "2026-12-17"^^xsd:date ;
+                         dcterms:description "An OWL 2 DL ontology of Kubernetes security misconfigurations, grounded in gUFO and the KubeObjects corpus of 75,390 real-world manifests. KCRO models 27 in-scope resource kinds (the 17 of v0.3.0, ReplicationController, CustomResourceDefinition and eight Flux/Argo CD delivery kinds) plus an open CustomResource category for other third-party kinds, 25 security-field patterns (split into omission and commission vulnerabilities), and 18 inter-resource reference types, modelled through nine relator classes, the two RBAC binding kinds and the instantiation of the type a CRD defines. Every custom resource of a type KCRO does not model by hand instantiates a kind generated for its API group and kind, with a COVER-style risk layer."@en ;
                          dcterms:publisher "University of Twente"@en ;
                          vann:preferredNamespacePrefix "kcro" ;
                          vann:preferredNamespaceUri "https://w3id.org/kcro#" ;
@@ -216,7 +216,7 @@ kcro:namespace rdf:type owl:DatatypeProperty ;
                rdfs:domain gufo:Endurant ;
                rdfs:range xsd:string ;
                rdfs:label "namespace"@en ;
-               rdfs:comment "The Kubernetes namespace the object is declared in, as written in metadata.namespace, defaulting to 'default' where the manifest omits it. Scopes reference resolution: the mapper resolves inter-resource references within one (repository, namespace) pair. Domain is gufo:Endurant, not kcro:KubernetesObject: RoleBinding and ClusterRoleBinding are namespaced yet are modelled as kcro:KubernetesRelation (a gufo:Relator), and gUFO declares gufo:Aspect disjoint from gufo:Object, so the narrower domain would make every binding both an Object and an Aspect."@en .
+               rdfs:comment "The Kubernetes namespace the object is declared in, as written in metadata.namespace, defaulting to 'default' where the manifest omits it. Scopes reference resolution: the mapper resolves inter-resource references within one (repository, namespace) pair. Cluster-scoped kinds (ClusterRole, ClusterRoleBinding, CustomResourceDefinition) have no namespace in Kubernetes; for them the mapper also records 'default', which carries no meaning. Domain is gufo:Endurant, not kcro:KubernetesObject: RoleBinding (namespaced) and ClusterRoleBinding (cluster-scoped) carry this property yet are modelled as kcro:KubernetesRelation (a gufo:Relator), and gUFO declares gufo:Aspect disjoint from gufo:Object, so the narrower domain would make every binding both an Object and an Aspect."@en .
 
 
 ###  https://w3id.org/kcro#sourceCommit
@@ -1746,7 +1746,7 @@ kcro:IdentityAssignment rdfs:comment "A relator reifying the assignment of a Ser
 kcro:ImageReference rdfs:comment "A relator reifying a container's use of a container image; encodes containers[].image. Mediates the container and the ContainerImage. Created when the kubelet pulls the image for the container."@en .
 kcro:IngressBackend rdfs:comment "A relator reifying an Ingress rule routing to a backend Service; encodes spec.rules[].http.paths[].backend.service.name. Mediates the Ingress and the Service. Created when the ingress controller configures the route to the Service, and holds while both exist."@en .
 kcro:NetworkPolicyScope rdfs:comment "A relator reifying the set of pods a NetworkPolicy applies to; encodes spec.podSelector.matchLabels resolved against pod labels. Mediates the NetworkPolicy and each selected pod. Created when the network plugin enforces the policy on a selected pod, and holds while both exist; as for ServiceRouting, matching labels is the condition and not the relationship."@en .
-kcro:ServiceRouting rdfs:comment "A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod. The relationship is the Service's endpoint membership: the endpoints controller lists each selected pod in the Service's EndpointSlices, an entry with its own properties (readiness, ports) that exists while both the Service and the pod do. Matching labels is the condition under which it is created, not the relationship itself, so it is reified as a relator and not as a comparative relation."@en .
+kcro:ServiceRouting rdfs:comment "A relator reifying a Service's selector-based routing to pods; encodes spec.selector resolved against pod labels (many-to-many, resolved at ingestion). Mediates the Service and each routed pod. In a running cluster the relationship is the Service's endpoint membership: the endpoints controller lists each selected pod in the Service's EndpointSlices, an entry with its own properties (readiness, ports) that exists while both the Service and the pod do, which is why it is reified as a relator and not as a comparative relation. KCRO reads manifests, not clusters: an instance states the routing a configuration declares, derived by matching the selector against pod-template labels within one repository and namespace, not routing observed in a cluster."@en .
 kcro:VolumeMount rdfs:comment "A relator reifying a pod's mounting of a ConfigMap or Secret as a volume; encodes spec.volumes[].secret/.configMap. Mediates the pod and the referenced data resource. Created when the kubelet mounts the data into the pod, and holds while both exist."@en .
 kcro:WorkloadManagement rdfs:comment "A relator reifying a controller's management of a pod template; encodes spec.template. Mediates the workload controller and the managed pod. Created when the controller creates or adopts the pod (recorded in its ownerReferences), and holds while both exist."@en .
 kcro:ClusterIPExposure rdfs:comment "The exposure quality of a Service of type ClusterIP, reachable only within the cluster. A value-neutral fact, not a vulnerability."@en .
@@ -1780,3 +1780,33 @@ kcro:WildcardVerbs rdfs:comment "A Role or ClusterRole with a rule whose verbs c
 kcro:repoStars rdfs:comment "GitHub star count of the source repository at corpus collection time, where the corpus provides it."@en .
 kcro:repoForks rdfs:comment "GitHub fork count of the source repository at corpus collection time, where the corpus provides it."@en .
 kcro:repoLanguage rdfs:comment "Primary language GitHub reports for the source repository, where the corpus provides it."@en .
+
+
+#################################################################
+#    Added in release 0.5.3
+#################################################################
+
+###  https://w3id.org/kcro#ReplicationController
+kcro:ReplicationController rdf:type owl:Class , owl:NamedIndividual , gufo:Kind ;
+    rdfs:subClassOf kcro:WorkloadResource ;
+    rdfs:label "ReplicationController"@en ;
+    rdfs:comment "A workload kind of the core API group that keeps a set number of replica pods; the predecessor of ReplicaSet, still accepted by the API and common in older material. Its pod template is at spec.template. Modelled as a workload-management resource kind since release 0.5.3."@en .
+
+###  https://w3id.org/kcro#HostPathVolume
+kcro:HostPathVolume rdf:type owl:Class , owl:NamedIndividual , gufo:Kind ;
+    rdfs:subClassOf kcro:VulnerabilityByCommission ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty gufo:inheresIn ;
+          owl:someValuesFrom kcro:Pod
+        ] ;
+    dcterms:source kcro:PodSecurityStandards ;
+    rdfs:label "Host Path Volume"@en ;
+    rdfs:comment "A pod that mounts a file or directory of the node's file system as a volume (spec.volumes[].hostPath), giving its containers access to the host outside the container. One finding per pod, however many such volumes it declares."@en ;
+    kcro:corpusCount 791 ;
+    kcro:datasetKey "pod.volumes.hostPath=set" ;
+    kcro:groundingNote "NOT in Rahman 2024. Grounded in the Kubernetes Pod Security Standards, Baseline profile (control 'HostPath Volumes': must be forbidden). Added in release 0.5.3, after a check against the independently labelled Bad Pods manifests showed the gap." .
+
+###  https://w3id.org/kcro#PodSecurityStandards
+kcro:PodSecurityStandards rdf:type owl:NamedIndividual ;
+    dcterms:bibliographicCitation "Kubernetes Documentation. Pod Security Standards, Baseline profile. https://kubernetes.io/docs/concepts/security/pod-security-standards/ (accessed 17 December 2026)."@en ;
+    rdfs:label "Kubernetes Pod Security Standards"@en .
