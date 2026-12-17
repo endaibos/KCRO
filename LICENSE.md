@@ -5,6 +5,7 @@ This repository contains material under three licences.
 | Part | Files | Licence | Copyright |
 |---|---|---|---|
 | KCRO ontology and knowledge graphs | `ontology/` | CC BY 4.0 | © 2026 Andrei Cristian Dorneanu |
+| KCRO competency-question test set | `benchmark/` | CC BY 4.0 | © 2026 Andrei Cristian Dorneanu |
 | KCRO code and results | `src/`, `results/`, `figures/`, `web/`, and the other files not listed below | MIT | © 2026 Andrei Cristian Dorneanu |
 | KubeObjects collection code | `corpus/scraper.py`, `corpus/metadata.py` | MIT | © 2025 Matteo Grella |
 | KubeObjects dataset | `data/k8s_dataset/` | CC BY 4.0 | © 2025 Matteo Grella |

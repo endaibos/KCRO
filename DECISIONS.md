@@ -557,6 +557,27 @@ and the pipeline, not explained away in text, and every graph and result was reb
   release; the paper can cite the concept DOI (10.5281/zenodo.24981011), which resolves to the
   latest version, together with the version IRI.
 
+### ADR-33. Corrections after a third review; the concept DOI (2026-12-17)
+
+- **Context.** A third review checked the paper's claims against the repository. Its
+  checks were reproduced: an object declared in several files carries every path, so
+  23.6% of the findings on Rahman (419 of 1,774) and 33.4% on GitOps (1,006 of 3,008) have
+  more than one candidate file; the ontology has 21 existential restrictions on
+  `gufo:inheresIn`, not 20; the API group enters the IRI only for CRDs and the eight Flux and
+  Argo CD kinds, so not for ReplicationController; no competency question uses the risk
+  layer; and CQ7 is a one-bearer question that also counts ExternalName Services.
+- **Decision.** The paper states these facts as measured. CQ7 is labelled by the three
+  Service types it counts and listed with the one-bearer questions; Table 4 names its
+  columns by what they include ("With M", "Non-local"); undefined rates are shown as
+  dashes; the Bad Pods result separates the 192 documented settings from the two further
+  findings on the mislabelled file; the precision paragraph says who judged the samples and
+  that three GitOps links join examples not meant to be deployed together. The paper cites
+  the concept DOI (10.5281/zenodo.24981011), since the 0.5.3 deposit was still being
+  processed; `CITATION.cff` does the same. The test set in `benchmark/` is CC BY 4.0, as
+  its JSON states, and `LICENSE.md` now says so. `src/rebuild_v053.sh` exits with 1 when a
+  step fails, other than the expected timeout of the reasoner on the whole KubeObjects graph.
+- **Consequences.** No number in the graphs or result files changed.
+
 ---
 
 ## Part F. Open questions and known gaps

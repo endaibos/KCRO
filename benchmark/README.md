@@ -25,14 +25,14 @@ Last generated on all four graphs.
 | CQ4 | one bearer | Which containers use an image without a pinned tag? | image-tag finding |
 | CQ5 | one bearer | Which RBAC rules use a wildcard for verbs, resources or API groups? | wildcard finding |
 | CQ6 | one reference | Which ServiceAccounts are granted cluster-admin, and by which binding? | (binding, ServiceAccount) |
-| CQ7 | one bearer | Which Services are exposed outside the cluster? | Service |
+| CQ7 | one bearer | Which Services are declared as NodePort, LoadBalancer or ExternalName? | Service |
 | CQ8 | one bearer | Which Ingresses do not configure TLS? | Ingress |
 | CQ9 | several references | Which privileged containers run in a pod that an exposed Service routes to? | container |
 | CQ10 | several references | Which exposed pods mount a Secret, and which Secret? | (pod, Secret) |
 | CQ11 | several references | Which ServiceAccounts of privileged pods are bound to a role with a wildcard permission? | ServiceAccount |
 | CQ12 | provenance | Which source repositories contain a privileged container? | repository |
 | CQ13 | custom resources | Which custom resources have the CRD of their type in the same repository? | custom resource |
-| CQ14 | custom resources | Which sources do Flux delivery resources pull from? | source object |
+| CQ14 | custom resources | Which distinct Flux source objects do delivery resources pull from? | source object |
 
 The full wording, which states the unit where it matters, is in the JSON.
 

@@ -107,7 +107,7 @@ corpus was obtained is in [`CHANGELOG-CORPORA.md`](CHANGELOG-CORPORA.md).
 
 | Path | Content |
 |---|---|
-| [`ontology/kcro.ttl`](ontology/kcro.ttl) | The ontology (OWL 2 DL, 88 classes plus 2 deprecated, grounded in [gUFO](http://purl.org/nemo/gufo)). |
+| [`ontology/kcro.ttl`](ontology/kcro.ttl) | The ontology (OWL 2 DL, 90 classes plus 2 deprecated, grounded in [gUFO](http://purl.org/nemo/gufo)). |
 | [`ontology/kcro-abox.ttl`](ontology/kcro-abox.ttl) | The released 0.3.0 knowledge graph (537,947 triples). |
 | `ontology/kcro-abox-*-v053.ttl` | The 0.5.3 graphs of the Rahman and GitOps corpora (the 0.5.2 and 0.5.0 graphs, `*-v052.ttl` and `*-v050.ttl`, are kept). The KubeObjects and Stack graphs are too large for the repository and are rebuilt (see below). |
 | [`src/`](src/) | The mapper and the evaluation scripts (table below). |

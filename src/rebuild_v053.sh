@@ -8,7 +8,7 @@
 # from the corpora); the graphs are built in parallel; then reports, indexed CQs,
 # cross-checks and the reasoner runs in parallel; the SPARQL runs come last and alone,
 # so that their timings are taken on an otherwise idle machine. Each step logs its
-# outcome; a failed step does not stop the others. ontology/kcro-abox.ttl is never written.
+# outcome; a failed step does not stop the others, but makes the script exit with 1. ontology/kcro-abox.ttl is never written.
 set -u
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}
@@ -80,3 +80,7 @@ for c in rahman gitops kubeobjects; do
 done
 step "sparql stack"        $PY src/sparql_cqs.py --abox $ONT/kcro-abox-stack-$V.nt --compare $RES/cqs-stack-$V.json --out $RES/sparql-stack-$V.json
 echo "$(date '+%H:%M:%S') all steps done" | tee -a "$STATUS"
+# The reasoner run on the whole KubeObjects graph is expected to time out (paper, Table 7);
+# any other failed step makes the script exit with status 1.
+n=$(grep FAILED "$STATUS" | grep -vc "kubeobjects one graph")
+if [ "$n" -gt 0 ]; then echo "$n step(s) failed; see $LOG" | tee -a "$STATUS"; exit 1; fi
